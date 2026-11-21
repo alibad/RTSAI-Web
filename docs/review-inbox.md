@@ -45,9 +45,12 @@ its live page still had the layout the owner rejected. One inbox for the owner, 
 3. Once a front has moved, its new clips go live with plain `add` (no `--emulator`).
 4. When every front has moved, the preview is stopped (its data stays in its folder).
 
-Until step 1, keep everything in the preview: add `--emulator`.
+**Done on 21 November 2026.** The one-screen page went live at 09:09 (5ea939b), and every front moved its chosen
+clips by the late morning: 107 clips are live, with the owner's answers. Then the preview was stopped. Its last state
+and a backup from just before the move are in `D:\Generated\RTSAI\battle-review-20261120\preview`. Since then,
+`add`, `feedback`, `fixed` and the rest run against the live inbox, without `--emulator`.
 
-### Before the inbox is released
+### Before the inbox is released (history: released on 20 November 2026)
 
 Putting the inbox on rtsai.net is the owner's call (the page, its Firestore rule, the clip host). Until the owner has
 said go, add `--emulator` to every command below: the clips then go to the preview running on this PC ("Trying it
