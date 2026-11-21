@@ -36,6 +36,9 @@ const MIME: Record<string, string> = { ".png": "image/png", ".ogg": "audio/ogg",
 /** The pictures the stories folder may serve (nothing else in it is fetchable). */
 const PICTURES: Record<string, string> = { ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg" };
 const FACTION_IDS = new Set(["iran", "china", "turkey", "saudi-arabia", "yemen", "israel", "lebanon"]);
+/** Whose stories the Forge tells: the seven factions and the campaign's enemy, the Obsidian Directorate (21 Nov 2026),
+ *  which has its own drafts but is never a faction a concept can be given to. */
+const STORY_IDS = [...FACTION_IDS, "directorate"];
 const VERDICTS = new Set(["keep", "rework", "drop"]);
 
 export type Routing = Record<string, { factions: string[]; verdict: string | null; note: string; at: string }>;
@@ -50,7 +53,7 @@ function send(res: ServerResponse, status: number, body: unknown) {
 }
 
 export function createConceptForgeMiddleware(root = forgeRoot(), stories = storiesRoot()) {
-  const storyFiles = () => [...FACTION_IDS].map(f => [f, resolve(stories, `${f}.json`)] as const).filter(([, file]) => existsSync(file));
+  const storyFiles = () => STORY_IDS.map(f => [f, resolve(stories, `${f}.json`)] as const).filter(([, file]) => existsSync(file));
   return async (req: IncomingMessage, res: ServerResponse) => {
     const url = new URL(req.url ?? "/", "http://127.0.0.1");
     const path = url.pathname.replace(/^\/api\/concept-forge/, "");

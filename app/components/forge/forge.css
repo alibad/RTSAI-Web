@@ -216,3 +216,7 @@ body:has(.cf) { font-family: Arial, sans-serif; }   /* the pickers' lists open o
   .cf-info { overflow: visible; padding-top: 4px; }
   .cf-filters input { width: 150px; }
 }
+/* The Obsidian Directorate has no flag: a black glass tile with its one cold strobe (story bible). */
+.lab-flag.cf-mark-dir { background: linear-gradient(135deg, #2b2f35, #141a22 60%); position: relative; }
+.lab-flag.cf-mark-dir::after { content: ""; position: absolute; right: 18%; top: 22%; width: 18%; aspect-ratio: 1; border-radius: 50%;
+  background: #e9f7ff; box-shadow: 0 0 4px #7fe8ff; }

@@ -66,6 +66,10 @@ const WEAPONS = [["any", "Any weapon", "#8a8f80"], ["shell", "Guns", "#e0b84a"],
 const WEAPON_OPTIONS = WEAPONS.map(([value, label, colour]) => ({ value, label, leading: <i className="cf-wdot" style={{ background: colour }} /> }));
 /** The flag table keys Saudi Arabia as "saudi". */
 const flagId = (faction: string) => (faction === "saudi-arabia" ? "saudi" : faction);
+/** A faction's flag; the Obsidian Directorate has none (story bible), so it shows a black glass mark with its strobe. */
+function FactionMark({ f, size }: { f: string; size: "s" | "l" }) {
+  return f === "directorate" ? <span className={`lab-flag is-${size} cf-mark-dir`} aria-hidden="true" /> : <Flag id={flagId(f)} size={size} />;
+}
 const KIND_GROUP: Record<string, string> = { infantry: "Concepts: soldiers", vehicle: "Concepts: vehicles", defence: "Concepts: defences", building: "Concepts: buildings" };
 const PLAYER = "F21818";   // the stage's red (houseColors)
 const STEP = 240;          // pictures added to the wall each time its end comes into view
@@ -466,7 +470,7 @@ export function ConceptForge() {
             <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search" aria-label="Search by name or role" />
             {ofStory ? <div className="cf-chips cf-tellers" aria-label="Whose war">{Object.keys(stories).map(f => (
               <button key={f} className={told === f ? "on" : ""} onClick={() => { setStoryFaction(f); setPerson(""); }} title={stories[f].title}>
-                <Flag id={flagId(f)} size="s" />{pal.factions[f]?.name ?? f}<em>{Object.keys(stories[f].units ?? {}).length}</em></button>
+                <FactionMark f={f} size="s" />{pal.factions[f]?.name ?? f}<em>{Object.keys(stories[f].units ?? {}).length}</em></button>
             ))}</div> : null}
             {!ofGame && !ofStory ? <div className="cf-chips">{KINDS.filter(([id]) => !(source === "mixes" && !sentTo && NOT_MIXES.has(id))).map(([id, label]) => (
               <button key={id} className={kind === id ? "on" : ""} onClick={() => setKind(id)}>{label}</button>
@@ -485,7 +489,7 @@ export function ConceptForge() {
             <span className="cf-found"><b>{count(entries.length)}</b> {what}</span>
           </div>
           <div className="cf-scroll" ref={wallRef}>
-            {ofStory && tale ? <header className="cf-arc"><Flag id={flagId(told)} size="l" /><div><h2>{tale.title}</h2><p>{tale.line}</p></div></header> : null}
+            {ofStory && tale ? <header className="cf-arc"><FactionMark f={told} size="l" /><div><h2>{tale.title}</h2><p>{tale.line}</p></div></header> : null}
             {ofStory && tale?.cast?.length ? <div className="cf-cast" aria-label="The people in this war">{tale.cast.map(p => (
               <button key={p.id} className={p.id === who?.id ? "on" : ""} onClick={() => setPerson(x => (x === p.id ? "" : p.id))}
                 title={p.id === who?.id ? "Show the whole war again" : `Follow ${p.name} through the war`}>
