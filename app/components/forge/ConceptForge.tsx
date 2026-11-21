@@ -427,7 +427,7 @@ export function ConceptForge() {
   const pal = index.palettes;
   const r = routeId ? index.routing[routeId] : undefined;
   const routed = r?.factions ?? [];
-  const facIds = Object.keys(pal.factions);
+  const facIds = Object.keys(pal.factions).filter(f => f !== "directorate");      // the enemy has a palette and stories, but nothing is given to it
   const sent = facIds.map(f => [f, Object.values(index.routing).filter(x => x.factions?.includes(f)).length] as const).filter(([f, n]) => n > 0 || f === sentTo);
   const info = concept ? { role: concept.role, name: concept.name, idea: concept.idea, stats: concept.stats }
     : mix ? { role: mix.r, name: mix.n, idea: mix.i, stats: { armour: mix.s[0], firepower: mix.s[1], speed: mix.s[2], range: mix.s[3] } } : null;
