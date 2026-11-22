@@ -50,6 +50,13 @@ export function spriteAnimations(sprite: SpriteArt | null): SpriteAnimation[] {
     out.push({ id: "body", label: spins.length ? spinLabel(spins.map(spinKind)) : "Idle", body, note: null });
     const make = by("WithMakeAnimation");
     if (make) out.push({ id: "make", label: "Build-up", body: make, note: "Build-up: the turret and overlays appear once construction completes." });
+    // Moving, and what is left when it falls: its move sequence (tracks, wheels, wake), its burnt husk and a building's rubble.
+    const move = by("WithMoveAnimation") ?? seqs.find(s => s.name === "move") ?? null;
+    if (move) out.push({ id: "move", label: "Move", body: move, note: "Moving: the game plays it while the unit drives, sails or flies." });
+    const husk = seqs.find(s => s.name === "husk" || s.usedBy.some(u => u.split("@")[0] === "Husk")) ?? null;
+    if (husk) out.push({ id: "husk", label: "Wreck", body: husk, note: "What is left when it falls." });
+    const rubble = seqs.find(s => s.name === "dead" || s.name === "rubble") ?? null;
+    if (rubble) out.push({ id: rubble.name, label: "Rubble", body: rubble, note: "What is left when it is destroyed." });
     // A defence fires by swapping its turret sequence (WithTurretAttackAnimation); the body stays as it is.
     const fire = seqs.find(s => s.usedBy.some(u => u === "WithTurretAttackAnimation"));
     if (fire && out[0]?.body) out.push({ id: fire.name, label: "Fire", body: out[0].body, turret: fire, note: "Turret fire: the game plays it each time the defence attacks." });

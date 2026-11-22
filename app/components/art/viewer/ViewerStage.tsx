@@ -28,7 +28,22 @@ export type ViewerAction = { id: string; label: string };
 /** What the unit can do on the stage: its sprite sequences, or the voxel model's own cycle (rotors, radars). */
 export function actionsFor(item: StageItem): ViewerAction[] {
   if (item.spec.voxel) return voxelAnimationParts(item.spec).length ? [{ id: "body", label: voxelCycleLabel(item.spec) }] : [];
-  return spriteAnimations(item.sprite).map(a => ({ id: a.id, label: a.label }));
+  // A sprite unit's Move says how it moves: it drives, sails or flies its lap of the stage.
+  const go = item.spec.category === "ship" ? "Sail" : item.spec.category === "aircraft" ? "Fly" : "Drive";
+  return spriteAnimations(item.sprite).map(a => ({ id: a.id, label: a.id === "move" && a.label === "Move" ? go : a.label }));
+}
+/** The facing (0-1023) whose screen direction is closest to (dx, dy). */
+function facingToward(dx: number, dy: number) {
+  let best = 0, score = -Infinity;
+  for (let f = 0; f < 1024; f += 32) { const [x, y] = facingVector(f), s = (x * dx + y * dy) / (Math.hypot(x, y) || 1); if (s > score) { score = s; best = f; } }
+  return best;
+}
+/** A lap of the stage while a unit moves: an oval around its ground point, turning along the way (1x px, radians per second). */
+const LAP = { vehicle: 0.55, ship: 0.4, aircraft: 0.85 } as const;
+function lapAt(category: string, radius: number, ms: number) {
+  const w = (LAP as Record<string, number>)[category] ?? 0.55, a = (ms / 1000) * w;
+  const rx = Math.max(18, radius * 1.15), ry = rx * 0.5;
+  return { x: rx * Math.cos(a), y: ry * Math.sin(a), facing: facingToward(-rx * Math.sin(a), ry * Math.cos(a)) };
 }
 /** A building whose standing picture loops (a dish that sweeps, blades that turn, a beacon that blinks) plays from
  *  the start: standing still is when it is most alive. */
@@ -88,7 +103,7 @@ export type Opponent = { id: string; name: string; group?: string; item: StageIt
   /** Its list picture (a cameo), shown in the Versus picker. */
   cameo?: string | null };
 /** What the stage needs to know to move a unit: its actions by kind, its attack shape and its flying height (1x px). */
-type Described = { first: string; fireA: string | null; runA: string | null; dieA: string | null; shape: UnitShape; lift: number };
+type Described = { first: string; fireA: string | null; runA: string | null; dieA: string | null; huskA: string | null; shape: UnitShape; lift: number };
 type Geo = { reach: number; height: number };
 /** The opponent's side of a duel: its plan (it firing at the unit), sound clock, gun geometry and last frames drawn. */
 type DuelSide = { opp: Opponent; plan: AttackPlan; t: number; fired: number; landed: number; lastReport: number; geo: Geo; color: string; me: Described; them: Described; frames: [Frame | null, Frame | null] };
@@ -193,7 +208,8 @@ export function ViewerStage({ frames, item, color, onColor, tag, children, onAct
     const kind: UnitShape["kind"] = it.spec.category === "infantry" ? "infantry" : building ? "building" : it.spec.category === "aircraft" ? "aircraft" : it.spec.category === "ship" ? "ship" : "vehicle";
     const fireAnimMs = fireA ? frames.animationInfo(it, fireA)?.durationMs ?? 400 : 0;
     const up = it.spec.category === "aircraft" && !voxel && it.spec.airAltitude ? (30 * it.spec.airAltitude) / 1448 : 0;
-    return { first: acts[0]?.id ?? "stand", fireA, runA, dieA: acts.find(a => a.id === "die")?.id ?? null, shape: { turreted, defenceTurret, kind, fireAnimMs, canRun: Boolean(runA) }, lift: up };
+    return { first: acts[0]?.id ?? "stand", fireA, runA, dieA: acts.find(a => a.id === "die")?.id ?? null,
+      huskA: acts.find(a => a.id === "husk" || a.label === "Rubble")?.id ?? null, shape: { turreted, defenceTurret, kind, fireAnimMs, canRun: Boolean(runA) }, lift: up };
   };
   /** Gun height and reach from the art: infantry hold their weapons at chest height; vehicles fire from the turret. */
   const geoFor = (it: StageItem, d: Described, facing: number): Geo => {
@@ -239,10 +255,14 @@ export function ViewerStage({ frames, item, color, onColor, tag, children, onAct
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, w, h); ctx.imageSmoothingEnabled = false;
     const d = demo.current;
     if (attack && d) { if (d.duel) drawDuel(ctx, dpr, d, d.duel); else drawScene(ctx, dpr, d); return; }
-    const f = frames.get(item, pose(view.current.facing, view.current.time));
+    // Moving: a lap of the stage, turning along the way (vehicles, ships and aircraft; soldiers walk on the spot).
+    const lapping = animation === "move" && runAction === "move" && ["vehicle", "ship", "aircraft"].includes(item.spec.category);
+    const lap = lapping ? lapAt(item.spec.category, radius ?? 24, view.current.time) : null;
+    const f = frames.get(item, pose(lap ? lap.facing : view.current.facing, view.current.time));
     const up = f ? lift : 0;
-    const cx = size.width / 2, cy = Math.round(size.height * (rings ? 0.5 : 0.56) + (up * zoom) / 2);
-    put(ctx, dpr, groundTile(groundFor(item.spec.category, "sand"), [1, 1, 1], groundWidth(radius)), cx, cy, zoom);
+    const cx0 = size.width / 2, cy0 = Math.round(size.height * (rings ? 0.5 : 0.56) + (up * zoom) / 2);
+    put(ctx, dpr, groundTile(groundFor(item.spec.category, "sand"), [1, 1, 1], groundWidth(lap ? (radius ?? 24) * 2.4 : radius)), cx0, cy0, zoom);
+    const cx = cx0 + (lap ? lap.x * zoom : 0), cy = cy0 + (lap ? lap.y * zoom : 0);
     if (rings && weapons.length) {
       const v: FxView = { ctx, z: scaleFor(zoom, dpr), ax: Math.round(cx * dpr), ay: Math.round(cy * dpr), calm: true, dpr, width: w, height: h };
       const rgb = accent();
@@ -328,7 +348,9 @@ export function ViewerStage({ frames, item, color, onColor, tag, children, onAct
       const up = unitPoseAt(own, dead ? killer.deathAt! : t);
       let action = up.action === "fire" && desc.fireA ? desc.fireA : up.action === "run" && desc.runA ? desc.runA : desc.first;
       let time = up.action === "base" ? 0 : up.actionMs, loop = up.action === "run", tint: readonly number[] = [1, 1, 1];
-      if (dead) { if (desc.dieA) { action = desc.dieA; time = t - killer.deathAt!; loop = false; } else tint = [0.34, 0.31, 0.28]; }
+      // A fallen soldier plays its death; a vehicle or ship leaves its own wreck and a building its rubble when the art
+      // has them (else it darkens where it stood).
+      if (dead) { if (desc.dieA) { action = desc.dieA; time = t - killer.deathAt!; loop = false; } else if (desc.huskA) { action = desc.huskA; time = 0; loop = false; } else tint = [0.34, 0.31, 0.28]; }
       const turret = it.spec.voxel ? Math.round(up.turret / 16) * 16 & 1023 : up.turret;
       const f = frames.get(it, poseOf(it, up.facing, time, action, turret, loop, tint, b ? side.color : color)) ?? side.frames[b];
       if (f) side.frames[b] = f;
