@@ -88,6 +88,7 @@ function ability(a: Ability): string {
     case "repair-building": return "Repairs buildings";
     case "repair-bridge": return "Repairs bridges";
     case "long-sight": return `Sees far${r}`;
+    case "deploy-yard": return "Deploys into a Construction Yard";
     default: return a.note ?? a.kind;
   }
 }
