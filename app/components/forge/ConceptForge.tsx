@@ -31,6 +31,7 @@ import { OptionSelect } from "../ui/fields";
 import { Flag } from "../art/review/Chrome";
 import { initials, portraitSrc, storyOf, type Chapter, type Person, type Stories, type UnitStory } from "./stories";
 import { PlayCard, type Play } from "./PlayCard";
+import { RadioLines, VoicePanel, voiceModel } from "./VoicePanel";
 import "../art/viewer/viewer.css";
 import "./forge.css";
 
@@ -150,8 +151,8 @@ const seconds = (ticks: number) => `${(ticks * 0.04).toFixed(1).replace(/\.0$/, 
 
 /** A unit's own story beside the stage: its chapter (a click opens the faction's war there), the moment it is
  *  remembered for, who built it, its crew on the radio and the Directorate's file on it. */
-function StoryCard({ story, chapter, onChapter, people, paint, onPerson }: { story: UnitStory; chapter: Chapter | null; onChapter: () => void;
-  people: Person[]; paint?: string; onPerson: (id: string) => void }) {
+function StoryCard({ story, chapter, onChapter, people, paint, onPerson, voice = null, voiceFaction = "" }: { story: UnitStory; chapter: Chapter | null;
+  onChapter: () => void; people: Person[]; paint?: string; onPerson: (id: string) => void; voice?: string | null; voiceFaction?: string }) {
   return (
     <section className="cf-story">
       {chapter ? <button className={`cf-chapterchip${chapter.art ? " art" : ""}`} onClick={onChapter} title="Read this chapter of the war, with every unit in it">
@@ -164,7 +165,7 @@ function StoryCard({ story, chapter, onChapter, people, paint, onPerson }: { sto
       ))}</div> : null}
       <p className="cf-tale">{story.story}</p>
       <p className="cf-origin">{story.origin}</p>
-      {story.crew.length ? <ul className="cf-radio" aria-label="Its crew on the radio">{story.crew.map(l => <li key={l}>{l}</li>)}</ul> : null}
+      {story.crew.length ? <RadioLines lines={story.crew} model={voice} faction={voiceFaction} /> : null}
       {story.broker ? <blockquote className="cf-broker"><i aria-hidden="true" /><b>The Broker&apos;s file</b>{story.broker}</blockquote> : null}
     </section>
   );
@@ -573,11 +574,13 @@ export function ConceptForge() {
               <p className="cf-idea">{info.idea}</p>
               {onStage && mix ? <p className="cf-refit">A field refit of the {byId.get(mix.h)?.name ?? mix.h}, the one its crews call <q>{onStage.story.callsign}</q>.</p> : null}
               {onStage ? <StoryCard story={onStage.story} chapter={onStage.chapter} onChapter={() => openChapter(onStage.faction)}
-                people={onStage.people} paint={pal.factions[onStage.faction]?.paint} onPerson={id => openPerson(onStage.faction, id)} /> : null}
+                people={onStage.people} paint={pal.factions[onStage.faction]?.paint} onPerson={id => openPerson(onStage.faction, id)}
+                voice={art ? voiceModel(index?.voices, paintAs, art.kind) : null} voiceFaction={paintAs} /> : null}
               <Bars stats={info.stats} />
               {art ? <p className="cf-meta">{art.health} HP · {art.armor} armor</p> : null}
               {concept?.play ? <PlayCard play={concept.play} faction={concept.play.faction ?? concept.faction} known={originals}
                 thumb={k => <Thumb id={k.id} kind={k.kind} faction={k.faction} />} onOpen={id => show(id, true)} /> : null}
+              {art ? <VoicePanel art={art} voices={index?.voices} faction={paintAs} /> : null}
               <ul className="cf-weapons">{weapons.map(w => (
                 <li key={w.id}><b>{w.label}</b><span>{w.damage} damage{w.burst > 1 ? ` ×${w.burst}` : ""} · {w.range} cells · {seconds(w.reloadTicks)}{w.targets.includes("Air") ? " · hits aircraft" : ""}</span></li>
               ))}</ul>

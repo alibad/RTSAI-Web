@@ -190,6 +190,24 @@ body:has(.cf) { font-family: Arial, sans-serif; }   /* the pickers' lists open o
 .cf-tale { margin: 0; font-size: 14px; line-height: 1.5; color: #eee8d8; }
 .cf-origin { margin: 0; font-size: 13px; color: #b9b3a2; }
 .cf-radio { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.cf-radio li.say { padding: 0; }
+.cf-radio li.say::before { display: none; }
+.cf-radio li.say button { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 7px; cursor: pointer; color: inherit; font: inherit; }
+.cf-radio li.say button:hover { background: #22301f; }
+.cf-radio li.say button:focus-visible { outline: 2px solid #7fc46b; }
+.cf-radio li.say svg { flex: none; color: #7fc46b; }
+.cf-radio li.say small { margin-left: auto; font: 11px/1 system-ui, sans-serif; color: #8fa883; }
+.cf-radio li.say[data-state="busy"] svg { animation: cf-pulse 0.9s ease-in-out infinite; }
+.cf-radio li.say[data-state="error"] small { color: #d79a7a; }
+@keyframes cf-pulse { 50% { opacity: 0.3; } }
+.cf-voice { display: grid; gap: 6px; }
+.cf-voice h3 { margin: 4px 0 2px; }
+.cf-voice-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.cf-voice-row em { font-style: normal; font-size: 12px; color: var(--mute); width: 92px; flex: none; }
+.cf-voice-note { margin: 0; font-size: 12px; color: var(--mute); }
+.cf-voice-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 3px 9px 3px 7px; border-radius: 999px; background: #262a23; border: 1px solid var(--line); color: var(--ink); cursor: pointer; }
+.cf-voice-chip:hover { border-color: #6d7b5c; }
+.cf-voice-chip[data-playing] { border-color: #7fc46b; color: #bfe0a8; }
 .cf-radio li { position: relative; padding: 5px 10px 5px 28px; border-radius: 7px; background: #1a2219; color: #bfe0a8; font: 13px/1.35 "Consolas", "Courier New", monospace; }
 .cf-radio li::before { content: ""; position: absolute; left: 10px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: #7fc46b; box-shadow: 0 0 6px #7fc46b; }
 .cf-broker { position: relative; margin: 0; padding: 9px 12px 10px 30px; border-radius: 8px; background: linear-gradient(160deg, #0b0c0d, #1b1e22); border: 1px solid #2a2e33; color: #d9dde2; font-size: 13px; }
