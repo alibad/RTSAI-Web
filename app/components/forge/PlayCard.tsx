@@ -15,6 +15,8 @@ export type Play = {
   queue?: string; producer?: string; prerequisites?: string[]; tier?: number; cost?: number; buildSeconds?: number; power?: number;
   speed?: number; sight?: number; health?: number; armor?: string; provides?: string[]; looksLike?: string; unlocks?: Record<string, number>;
   abilities: Ability[]; death: string; deathKind: string; survivors?: number; goodAgainst: string[];
+  /** In the local game build (forge_install.py): its abilities that work there, and those only described so far. */
+  game?: { actor: string; live: string[]; shown: string[] } | null;
 };
 type Known = { id: string; kind: string; faction: string; name: string; play?: Play | null };
 
@@ -31,6 +33,11 @@ const SHAPE_OF: Record<string, string> = { yard: "yard-crane", power: "power-tur
   air: "airfield-strip", radar: "command-dish", factory: "factory-hall", naval: "coast-shipyard", depot: "repair-pad", tech: "lab-dome", drones: "drone-works" };
 /** Orion Group's own buildings stand in for the base roles it has. */
 const ORION: Record<string, string> = { barracks: "og-compound", naval: "og-boatyard", radar: "dir-uplink", tech: "dir-coil-vault" };
+const STOCK_NAME: Record<string, string> = { gacnst: "Construction Yard", nacnst: "Construction Yard", gapowr: "Power Plant",
+  napowr: "Tesla Reactor", gapile: "Barracks", nahand: "Barracks", garefn: "Refinery", narefn: "Refinery", gaairc: "Air Force Command",
+  naradr: "Radar Tower", gaweap: "War Factory", naweap: "War Factory", gayard: "Naval Yard", nayard: "Naval Yard", gadept: "Service Depot",
+  nadept: "Service Depot", gatech: "Battle Lab", natech: "Battle Lab", caairp: "tech Airport", caoild: "tech Oil Derrick",
+  cahosp: "tech Hospital", caoutp: "tech Outpost" };
 const ARMOUR: Record<string, string> = { none: "Infantry", flak: "Armoured infantry", plate: "Plate", light: "Light vehicles", medium: "Medium armour",
   heavy: "Heavy armour", wood: "Buildings", concrete: "Bunkers", steel: "Steel" };
 
@@ -114,8 +121,14 @@ export function PlayCard({ play, faction, known, thumb, onOpen }: { play: Play; 
   const tile = (k: Known | undefined, label: string) => k
     ? <button key={label} className="cf-play-tile" onClick={() => onOpen(k.id)} title={`Open the ${k.name}`}>{thumb(k)}<span>{label}</span></button>
     : <span key={label} className="cf-play-tile none"><span>{label}</span></span>;
+  const shownOnly = new Set(play.game?.shown ?? []);
+  const playsAs = play.game?.live.find(l => l.startsWith("plays as "))?.slice(9);
   return (
     <section className="cf-play" aria-label="How it plays">
+      <p className={`cf-play-game ${play.game ? "in" : "out"}`}>
+        {play.game ? <>In the local game{playsAs ? <span>Works exactly like the {STOCK_NAME[playsAs] ?? playsAs}</span> : null}</>
+          : <>Not in a game build yet</>}
+      </p>
       {play.owner === "Neutral" || play.owner === "Orion Group"
         ? <p className={`cf-play-owner ${play.owner === "Neutral" ? "neutral" : "enemy"}`}>{play.owner === "Neutral" ? "Neutral" : "Orion Group, the enemy"}
             {play.note ? <span>{play.note}</span> : null}</p> : null}
@@ -132,7 +145,9 @@ export function PlayCard({ play, faction, known, thumb, onOpen }: { play: Play; 
         <div className="cf-play-tiles">{unlocked.slice(0, 7).map(k => tile(k, k.name))}{unlocked.length > 7 ? <span className="cf-play-more">+{unlocked.length - 7}</span> : null}</div>
       </div> : null}
       {chips.length ? <div className="cf-play-chips">{chips.map(c => <span key={c}>{c}</span>)}</div> : null}
-      {play.abilities.length ? <div className="cf-play-chips ab">{play.abilities.map((a, i) => <span key={i}>{ability(a)}</span>)}</div> : null}
+      {play.abilities.length ? <div className="cf-play-chips ab">{play.abilities.map((a, i) => play.game && shownOnly.has(a.kind)
+        ? <span key={i} className="off" title="Described only: this does not work in the game yet">{ability(a)}</span>
+        : <span key={i}>{ability(a)}</span>)}</div> : null}
       {play.goodAgainst.length ? <p className="cf-play-line"><b>Good against</b> {play.goodAgainst.slice(0, 3).map(a => ARMOUR[a] ?? a).join(", ")}</p> : null}
       <p className="cf-play-line"><b>When it falls</b> {play.death}</p>
     </section>

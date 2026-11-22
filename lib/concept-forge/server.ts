@@ -61,11 +61,14 @@ export function createConceptForgeMiddleware(root = forgeRoot(), stories = stori
       if (req.method === "GET" && path === "/index") {
         const index = readJson<{ palettes: unknown; concepts: string[]; fx: unknown; sounds: string[] }>(resolve(root, "index.json"), { palettes: null, concepts: [], fx: {}, sounds: [] });
         // How each concept plays (RTSAI-Art tools/forge/forge_gameplay.py, 22 Nov 2026): cost, needs, unlocks, abilities, death.
-        const plays = readJson<{ concepts?: Record<string, unknown> }>(resolve(root, "gameplay.json"), {}).concepts ?? {};
+        const plays = readJson<{ concepts?: Record<string, Record<string, unknown>> }>(resolve(root, "gameplay.json"), {}).concepts ?? {};
+        // Which pieces are in the local game build and which abilities work there (forge_install.py, 22 Nov 2026).
+        const installed = readJson<{ concepts?: Record<string, unknown> }>(resolve(root, "installed.json"), {}).concepts ?? {};
         const concepts = index.concepts
           .map(id => {
             const c = readJson<Record<string, unknown> | null>(resolve(root, "concepts", id, "concept.json"), null);
-            return c && { ...c, art: readJson<unknown>(resolve(root, "concepts", id, "art.json"), null), play: plays[id] ?? null };
+            return c && { ...c, art: readJson<unknown>(resolve(root, "concepts", id, "art.json"), null),
+              play: plays[id] ? { ...plays[id], game: installed[id] ?? null } : null };
           })
           .filter(Boolean);
         send(res, 200, { ...index, concepts, game: readJson<unknown>(resolve(root, "game.json"), null), dummies: viewerDummies(),
