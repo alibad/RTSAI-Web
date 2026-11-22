@@ -126,8 +126,8 @@ export function PlayCard({ play, faction, known, thumb, onOpen }: { play: Play; 
   return (
     <section className="cf-play" aria-label="How it plays">
       <p className={`cf-play-game ${play.game ? "in" : "out"}`}>
-        {play.game ? <>In the local game{playsAs ? <span>Works exactly like the {STOCK_NAME[playsAs] ?? playsAs}</span> : null}</>
-          : <>Not in a game build yet</>}
+        {play.game ? <>Experimental: pick it in the Battle simulator{playsAs ? <span>Works exactly like the {STOCK_NAME[playsAs] ?? playsAs}</span> : null}</>
+          : <>Not in the simulator yet</>}
       </p>
       {play.owner === "Neutral" || play.owner === "Orion Group"
         ? <p className={`cf-play-owner ${play.owner === "Neutral" ? "neutral" : "enemy"}`}>{play.owner === "Neutral" ? "Neutral" : "Orion Group, the enemy"}
