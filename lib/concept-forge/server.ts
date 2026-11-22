@@ -60,10 +60,12 @@ export function createConceptForgeMiddleware(root = forgeRoot(), stories = stori
     try {
       if (req.method === "GET" && path === "/index") {
         const index = readJson<{ palettes: unknown; concepts: string[]; fx: unknown; sounds: string[] }>(resolve(root, "index.json"), { palettes: null, concepts: [], fx: {}, sounds: [] });
+        // How each concept plays (RTSAI-Art tools/forge/forge_gameplay.py, 22 Nov 2026): cost, needs, unlocks, abilities, death.
+        const plays = readJson<{ concepts?: Record<string, unknown> }>(resolve(root, "gameplay.json"), {}).concepts ?? {};
         const concepts = index.concepts
           .map(id => {
             const c = readJson<Record<string, unknown> | null>(resolve(root, "concepts", id, "concept.json"), null);
-            return c && { ...c, art: readJson<unknown>(resolve(root, "concepts", id, "art.json"), null) };
+            return c && { ...c, art: readJson<unknown>(resolve(root, "concepts", id, "art.json"), null), play: plays[id] ?? null };
           })
           .filter(Boolean);
         send(res, 200, { ...index, concepts, game: readJson<unknown>(resolve(root, "game.json"), null), dummies: viewerDummies(),

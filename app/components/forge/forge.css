@@ -220,3 +220,27 @@ body:has(.cf) { font-family: Arial, sans-serif; }   /* the pickers' lists open o
 .lab-flag.cf-mark-dir { background: linear-gradient(135deg, #2b2f35, #141a22 60%); position: relative; }
 .lab-flag.cf-mark-dir::after { content: ""; position: absolute; right: 18%; top: 22%; width: 18%; aspect-ratio: 1; border-radius: 50%;
   background: #e9f7ff; box-shadow: 0 0 4px #7fe8ff; }
+/* How it plays (PlayCard): pictures of what it is built at and needs, and of what it unlocks; chips under them. */
+.cf-play { margin: 4px 0 12px; padding: 10px 0 2px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+.cf-play-owner { margin: 0; display: grid; gap: 2px; font-weight: 700; font-size: 13px; }
+.cf-play-owner span { font-weight: 400; color: var(--mute); font-size: 12px; }
+.cf-play-owner.neutral { color: #b9d7a8; }
+.cf-play-owner.enemy { color: #9fdcef; }
+.cf-play-role { margin: 0; color: var(--gold); font-size: 13px; font-weight: 700; }
+.cf-play-row { display: grid; gap: 4px; }
+.cf-play-row > em { font-style: normal; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); }
+.cf-play-tiles { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.cf-play-tile { display: grid; justify-items: center; gap: 1px; width: 74px; background: var(--sand); border: 2px solid transparent; border-radius: 7px; padding: 2px 2px 4px;
+  transition: border-color .12s, transform .12s; }
+.cf-play-tile .cf-thumb { width: 66px; height: auto; }
+.cf-play-tile span { font-size: 10.5px; line-height: 1.15; font-weight: 700; color: #1b1a14; text-align: center; }
+.cf-play-tile.none { min-height: 40px; align-content: center; background: #2b2f27; }
+.cf-play-tile.none span { color: var(--mute); }
+button.cf-play-tile:hover { border-color: var(--gold); transform: translateY(-2px); }
+.cf-play-plus { font-style: normal; color: var(--mute); font-weight: 700; }
+.cf-play-more { font-size: 12px; color: var(--gold); font-weight: 700; padding: 0 4px; }
+.cf-play-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.cf-play-chips span { font-size: 11.5px; padding: 3px 7px; border-radius: 999px; background: #262a23; border: 1px solid var(--line); color: var(--ink); }
+.cf-play-chips.ab span { border-color: #4b5a3e; background: #222b1f; }
+.cf-play-line { margin: 0; font-size: 12px; color: var(--mute); }
+.cf-play-line b { color: var(--ink); font-weight: 700; margin-right: 4px; }

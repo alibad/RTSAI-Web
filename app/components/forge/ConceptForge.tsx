@@ -30,6 +30,7 @@ import { MakerBar, useSiteBeside } from "../MakerBar";
 import { OptionSelect } from "../ui/fields";
 import { Flag } from "../art/review/Chrome";
 import { initials, portraitSrc, storyOf, type Chapter, type Person, type Stories, type UnitStory } from "./stories";
+import { PlayCard, type Play } from "./PlayCard";
 import "../art/viewer/viewer.css";
 import "./forge.css";
 
@@ -40,6 +41,8 @@ type Concept = {
   layers: Record<string, { count: number }>; art: ConceptArt | null;
   /** Ships sail and aircraft fly (forge_build): they get their own filters. */
   naval?: boolean; air?: boolean;
+  /** How it plays (forge_gameplay.py): cost, what it needs and unlocks, abilities, how it dies. */
+  play?: Play | null;
 };
 /** A mix in catalogue.json (forge_mix.py): n name, r role, k kind, f faction, ff fits, h hull donor, t turret donor,
  *  s [armour, firepower, speed, range], w weapon kinds, i idea, d description. */
@@ -573,6 +576,8 @@ export function ConceptForge() {
                 people={onStage.people} paint={pal.factions[onStage.faction]?.paint} onPerson={id => openPerson(onStage.faction, id)} /> : null}
               <Bars stats={info.stats} />
               {art ? <p className="cf-meta">{art.health} HP · {art.armor} armor</p> : null}
+              {concept?.play ? <PlayCard play={concept.play} faction={concept.play.faction ?? concept.faction} known={originals}
+                thumb={k => <Thumb id={k.id} kind={k.kind} faction={k.faction} />} onOpen={id => show(id, true)} /> : null}
               <ul className="cf-weapons">{weapons.map(w => (
                 <li key={w.id}><b>{w.label}</b><span>{w.damage} damage{w.burst > 1 ? ` ×${w.burst}` : ""} · {w.range} cells · {seconds(w.reloadTicks)}{w.targets.includes("Air") ? " · hits aircraft" : ""}</span></li>
               ))}</ul>
