@@ -503,6 +503,22 @@ export function drawDeath(v: FxView, plan: AttackPlan, t: number) {
     case "sub": splash(v, g, age, 6); explosion(v, g, age, 6, seed, false); break;
   }
 }
+/**
+ * A unit destroyed where it stands (the stage's Destroyed action): the same blasts, fire, dust and splash as a target's
+ * death in the Attack demo, sized by the unit's own height (1x px from its ground point to its top).
+ */
+export function drawDestruction(v: FxView, kind: "infantry" | "vehicle" | "building" | "aircraft" | "ship", g: P, height: number, age: number, seed: number) {
+  const center = { x: g.x, y: g.y - height * 0.4 }, s = Math.max(9, Math.min(16, Math.round(height / 2.4)));
+  switch (kind) {
+    case "infantry": dust(v, { x: g.x + 3, y: g.y }, age - 200, 5); break;
+    case "building":
+      explosion(v, center, age, s + 1, seed); explosion(v, { x: g.x - s * 0.8, y: g.y - s * 0.5 }, age - 160, s - 3, seed + 1);
+      explosion(v, { x: g.x + s * 0.9, y: g.y - s * 0.9 }, age - 300, s - 2, seed + 2); burning(v, { x: g.x, y: g.y - 10 }, age - 400, seed); break;
+    case "aircraft": explosion(v, center, age, s - 2, seed, false); if (age > 650) explosion(v, { x: g.x, y: g.y + height * 0.2 }, age - 650, 7, seed + 3); break;
+    case "ship": explosion(v, center, age, s, seed); splash(v, g, age - 200, 6); break;
+    default: explosion(v, center, age, s, seed); burning(v, { x: g.x, y: g.y - 8 }, age - 300, seed);
+  }
+}
 function burning(v: FxView, p: P, age: number, seed: number) {
   if (age < 0) return;
   const f = Math.floor(age / 70);

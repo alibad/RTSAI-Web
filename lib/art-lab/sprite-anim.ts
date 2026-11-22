@@ -54,9 +54,9 @@ export function spriteAnimations(sprite: SpriteArt | null): SpriteAnimation[] {
     const move = by("WithMoveAnimation") ?? seqs.find(s => s.name === "move") ?? null;
     if (move) out.push({ id: "move", label: "Move", body: move, note: "Moving: the game plays it while the unit drives, sails or flies." });
     const husk = seqs.find(s => s.name === "husk" || s.usedBy.some(u => u.split("@")[0] === "Husk")) ?? null;
-    if (husk) out.push({ id: "husk", label: "Wreck", body: husk, note: "What is left when it falls." });
+    if (husk) out.push({ id: "husk", label: "Destroyed", body: husk, note: "Destroyed: the hit, the blast, then its own burnt wreck." });
     const rubble = seqs.find(s => s.name === "dead" || s.name === "rubble") ?? null;
-    if (rubble) out.push({ id: rubble.name, label: "Rubble", body: rubble, note: "What is left when it is destroyed." });
+    if (rubble) out.push({ id: rubble.name, label: "Destroyed", body: rubble, note: "Destroyed: the blasts, then its own rubble, burning." });
     // A defence fires by swapping its turret sequence (WithTurretAttackAnimation); the body stays as it is.
     const fire = seqs.find(s => s.usedBy.some(u => u === "WithTurretAttackAnimation"));
     if (fire && out[0]?.body) out.push({ id: fire.name, label: "Fire", body: out[0].body, turret: fire, note: "Turret fire: the game plays it each time the defence attacks." });

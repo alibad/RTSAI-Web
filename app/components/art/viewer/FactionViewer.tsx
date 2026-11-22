@@ -260,7 +260,7 @@ export function weaponSounds(unit: ViewerUnit, groups: ShownGroup[], snap: Snaps
 /** An action's sound: the attack order's acknowledgement, a weapon report when it fires, the death sound when it dies. */
 export function playAction(groups: ShownGroup[], action: string) {
   if (action === "attack-order") void soundEngine.playAny(groupSrcs(groups, "voice:Attack", "voice:Action"));
-  else if (/^die/.test(action)) void soundEngine.playAny(groupSrcs(groups, "voice:Die", "death:explosion", "damage:destroyed"));
+  else if (/^(die|husk|dead|rubble)/.test(action)) void soundEngine.playAny(groupSrcs(groups, "voice:Die", "death:explosion", "damage:destroyed"));
   else if (/^(attack|fire|shoot|prone-shoot)$/.test(action)) void soundEngine.playAny(groupSrcs(groups, "weapon:report"));
 }
 

@@ -12,7 +12,7 @@ import { frameRadius, type Frame, type FrameStore, type Pose, type StageItem } f
 import { groundFor, groundPath, groundTile, groundWidth } from "../review/ground";
 import { soundEngine } from "../review/sound";
 import { AIR_ALTITUDE, CELL, PX_X, PX_Y, duelLabel, facingVector, holdFire, planAttack, settleDuel, unitPoseAt, type AttackPlan, type Shot, type UnitShape } from "./attack";
-import { aimPoint, arcHeight, blit, drawDamage, drawDeath, drawHealth, drawRangeRing, drawReload, drawResult, drawShots, drawTarget, dummyHeight, type FxView } from "./attack-draw";
+import { aimPoint, arcHeight, blit, drawDamage, drawDeath, drawDestruction, drawHealth, drawRangeRing, drawReload, drawResult, drawShots, drawTarget, dummyHeight, type FxView } from "./attack-draw";
 import { EffectGlyph, TargetGlyph } from "./attack-icons";
 import { SearchSelect } from "../../ui/fields";
 
@@ -21,6 +21,10 @@ const SPIN_MS = 110;
 const MAX_ZOOM = 6;
 /** Actions that play once and hold their last frame (the game never loops them). */
 const ONE_SHOT = /(^die|^make$|deploy|takeoff|^land$|^liedown$|^standup$)/;
+/** The Destroyed action (a wreck or rubble sequence): the unit as it stood, its blast, then what is left, burning. */
+const DESTROYED = /^(husk|dead|rubble)$/;
+/** How long the unit still stands before its wreck or rubble shows through the blast (ms). */
+const STANDS_MS = 380;
 /** Directions the Attack demo may place its target in, most natural first (north-east is the default view). */
 const AIM_CANDIDATES = [896, 928, 864, 960, 832, 992, 800];
 
@@ -209,7 +213,7 @@ export function ViewerStage({ frames, item, color, onColor, tag, children, onAct
     const fireAnimMs = fireA ? frames.animationInfo(it, fireA)?.durationMs ?? 400 : 0;
     const up = it.spec.category === "aircraft" && !voxel && it.spec.airAltitude ? (30 * it.spec.airAltitude) / 1448 : 0;
     return { first: acts[0]?.id ?? "stand", fireA, runA, dieA: acts.find(a => a.id === "die")?.id ?? null,
-      huskA: acts.find(a => a.id === "husk" || a.label === "Rubble")?.id ?? null, shape: { turreted, defenceTurret, kind, fireAnimMs, canRun: Boolean(runA) }, lift: up };
+      huskA: acts.find(a => DESTROYED.test(a.id))?.id ?? null, shape: { turreted, defenceTurret, kind, fireAnimMs, canRun: Boolean(runA) }, lift: up };
   };
   /** Gun height and reach from the art: infantry hold their weapons at chest height; vehicles fire from the turret. */
   const geoFor = (it: StageItem, d: Described, facing: number): Geo => {
@@ -271,9 +275,20 @@ export function ViewerStage({ frames, item, color, onColor, tag, children, onAct
         if (wpn.minRange > 0) drawRangeRing(v, { x: 0, y: 0 }, wpn.minRange, "255,120,96", null, true);
       });
     }
-    if (!f) return;
-    if (up) { put(ctx, dpr, { ...f, canvas: silhouette(f.canvas) }, cx, cy, zoom); put(ctx, dpr, f, cx, cy - up * zoom, zoom); }
-    else put(ctx, dpr, f, cx, cy, zoom);
+    // Destroyed: the unit as it stood, a hit and its blast, then its own wreck or rubble left burning.
+    const destroying = DESTROYED.test(animation) && !item.spec.voxel, age = view.current.time;
+    const intact = destroying ? frames.get(item, pose(view.current.facing, 0, firstAction)) : null;
+    const shown = destroying && age < STANDS_MS ? intact ?? f : f;
+    if (!shown) return;
+    if (up) { put(ctx, dpr, { ...shown, canvas: silhouette(shown.canvas) }, cx, cy, zoom); put(ctx, dpr, shown, cx, cy - up * zoom, zoom); }
+    else put(ctx, dpr, shown, cx, cy, zoom);
+    if (destroying) {
+      const v: FxView = { ctx, z: scaleFor(zoom, dpr), ax: Math.round(cx * dpr), ay: Math.round(cy * dpr), dpr, width: w, height: h,
+        calm: typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches };
+      const c = item.spec.category;
+      const kind = c === "infantry" ? "infantry" : c === "structure" || c === "defense" ? "building" : c === "aircraft" ? "aircraft" : c === "ship" ? "ship" : "vehicle";
+      drawDestruction(v, kind, { x: 0, y: -up }, Math.max(10, -((intact ?? shown).top)), age, 7);
+    }
   };
 
   /** The Attack demo at its current time: ground to the target, rings, target, unit, shots, then the health bar. */

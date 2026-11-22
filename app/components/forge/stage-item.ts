@@ -116,7 +116,7 @@ export function actionSounds(art: ConceptArt, voices: Voices | undefined, factio
   const set = voices?.[faction]?.[art.kind === "infantry" ? "inf" : "veh"];
   const cue = (name: string | undefined) => (name ? [forgeFile(`sounds/${name}.ogg`)] : []);
   if (action === "make") return cue(art.sounds.build);
-  if (/^(die|dead|husk)/.test(action)) return cue(art.sounds.die);
+  if (/^(die|dead|husk|rubble)/.test(action)) return cue(art.sounds.die);
   if (art.kind === "building") return cue(art.sounds.select);      // a building hums; it has no crew voice
   const line = /move|run/.test(action) ? set?.move : /attack|shoot|fire/.test(action) ? set?.attack : set?.select;
   return (line ?? []).map(forgeFile).concat(line?.length ? [] : cue(art.sounds.select));
