@@ -47,7 +47,8 @@ export function spriteRig(sprite: SpriteArt | null, animationId: string): Sprite
 function buildRig(sprite: SpriteArt, animationId: string): SpriteRig | null {
   const animation = pickAnimation(sprite, animationId);
   if (!animation?.body) return null;
-  const make = animation.id === "make";
+  // Build-up draws no turret or overlays yet; a wreck or rubble (the Destroyed action) has none left: its art is all of it.
+  const make = animation.id === "make" || /^(husk|dead|rubble)$/.test(animation.id);
   const damaged = animation.id.startsWith("damaged-");
   const damagedLayer = (base: SpriteSequence | null) => damaged && base ? sprite?.sequences.find(s => s.name === `damaged-${base.name}` && s.file) ?? base : base;
   const overlays = make ? [] : spriteOverlays(sprite).filter(o => o.mode !== "activity" || animation.id === o.seq.name || animation.id === `damaged-${o.seq.name}`).map(o => ({
