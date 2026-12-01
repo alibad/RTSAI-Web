@@ -3,10 +3,11 @@
  * Every clip at once (owner, 1 December 2026: "why can't I basically view things as a gallery"): the Review inbox's
  * clips as pictures, each front on its own shelf, with how long each one runs and what the owner answered. Resting the
  * pointer on one plays it, silent, in place; a click opens it in the player. "To answer" shows only the clips still
- * waiting; "All" shows the answered ones too.
+ * waiting; "All" shows the answered ones too. When a front is done, the inbox shows this too, under "Up next" (the
+ * fronts still waiting), instead of a dead end.
  */
 /* eslint-disable @next/next/no-img-element -- posters are static files named by the clip. */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Check, MessageSquare, RotateCcw, SkipForward } from "lucide-react";
 import { clock, frontLabel, waiting, type ClipState, type ReviewClip } from "../../../lib/review/model";
 
@@ -37,7 +38,7 @@ function Tile({ clip, current, previewing, onOpen, onPreview }: {
   </button>;
 }
 
-export function ClipGallery({ clips, currentId, grouped, colour, onOpen }: {
+export function ClipGallery({ clips, currentId, grouped, colour, onOpen, lead }: {
   /** The clips of the front picked in the inbox, in the inbox's order. */
   clips: ReviewClip[];
   currentId: string | null;
@@ -45,6 +46,8 @@ export function ClipGallery({ clips, currentId, grouped, colour, onOpen }: {
   grouped: boolean;
   colour: (front: string) => string;
   onOpen: (id: string) => void;
+  /** Shown above the clips, in the same scroll (the inbox's "answered, up next" when a front is done). */
+  lead?: ReactNode;
 }) {
   const left = clips.filter(waiting).length;
   const [show, setShow] = useState<"waiting" | "all">(left ? "waiting" : "all");
@@ -66,16 +69,18 @@ export function ClipGallery({ clips, currentId, grouped, colour, onOpen }: {
   }, [grouped, shown]);
 
   return <section className="rv-gallery" data-testid="rv-gallery" aria-label="All clips">
-    <div className="rv-seg" role="group" aria-label="Which clips">
+    {lead}
+    {/* The choice matters only when some clips wait and some do not. */}
+    {left > 0 && left < clips.length && <div className="rv-seg" role="group" aria-label="Which clips">
       <button type="button" aria-pressed={show === "waiting"} onClick={() => setShow("waiting")}>To answer <b>{left}</b></button>
       <button type="button" aria-pressed={show === "all"} onClick={() => setShow("all")}>All <b>{clips.length}</b></button>
-    </div>
+    </div>}
     {shelves.map((shelf) => <div key={shelf.front || "all"} className="rv-shelf">
       {shelf.front && <h3><span className="rv-dot" style={{ background: colour(shelf.front) }} /> {frontLabel(shelf.front)} <small>{shelf.clips.length}</small></h3>}
       <div className="rv-tiles">
         {shelf.clips.map((c) => <Tile key={c.id} clip={c} current={c.id === currentId} previewing={previewing === c.id} onOpen={() => onOpen(c.id)} onPreview={(on) => preview(c.id, on)} />)}
       </div>
     </div>)}
-    {!shown.length && <p className="rv-gallery-empty">{clips.length ? <>Nothing waiting here. <button type="button" className="rv-mini" onClick={() => setShow("all")}>See the answered ones</button></> : "No clips yet."}</p>}
+    {!shown.length && !lead && <p className="rv-gallery-empty">{clips.length ? <>Nothing waiting here. <button type="button" className="rv-mini" onClick={() => setShow("all")}>See the answered ones</button></> : "No clips yet."}</p>}
   </section>;
 }

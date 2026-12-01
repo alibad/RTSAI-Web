@@ -220,6 +220,12 @@ export function ReviewInbox() {
     return ids.map((id) => ({ id, label: frontLabel(id), left: (clips ?? []).filter((c) => c.front === id && waiting(c)).length }));
   }, [clips]);
   const left = strip.filter(waiting).length;
+  // When a front is done: the other fronts still waiting, each with its first waiting clip's picture. Clips to check
+  // again come first, then the fronts with the most to go.
+  const upNext = useMemo(() => fronts.filter((f) => f.left > 0 && f.id !== front).map((f) => {
+    const first = order.map((id) => byId.get(id)).find((c) => !!c && c.front === f.id && waiting(c));
+    return { ...f, poster: first?.poster, first: first?.title ?? "", recheck: (clips ?? []).some((c) => c.front === f.id && c.state === "recheck") };
+  }).sort((a, b) => Number(b.recheck) - Number(a.recheck) || b.left - a.left), [fronts, front, order, byId, clips]);
   // The clip on screen, whole and from memory, and the clips around it fetched next: the next two waiting, the one before.
   const shownUrl = clip ? (showBefore && clip.before ? clip.before : clip.video) : undefined;
   const nearby = useMemo(() => {
@@ -628,10 +634,15 @@ export function ReviewInbox() {
   ];
 
   const gallery = view === "all";
+  // Nothing left to answer here: not a dead end, but the fronts still waiting and this front's clips (owner, 1 Dec 2026,
+  // on "All caught up": "look at this UX, it's so shit").
+  const done = !clip && !gallery;
+  const doneTitle = !clips.length ? "No clips yet" : front === "all" ? "All caught up" : `${frontLabel(front)}: all ${strip.length} answered`;
+  const tally = [counts.good && `${counts.good} look good`, counts.noted && `${counts.noted} with notes`, counts.skipped && `${counts.skipped} skipped`].filter(Boolean).join(" · ");
   return <main id="main-content" className="rv" data-testid="review-inbox">
-    <div className={`rv-grid${panel !== "watch" ? " is-talking" : ""}${gallery ? " is-gallery" : ""}`}>
+    <div className={`rv-grid${panel !== "watch" ? " is-talking" : ""}${gallery || done ? " is-gallery" : ""}`}>
       <header className="rv-head">
-        {gallery ? <div className="rv-name"><h2>All clips</h2></div> : <>
+        {gallery || done ? <div className="rv-name"><h2>{gallery ? "All clips" : "Review inbox"}</h2></div> : <>
           <div className="rv-nav" role="group" aria-label="Clips">
             <button type="button" aria-label="Previous clip (P)" title="Previous clip (P)" disabled={!strip.length} onClick={() => step(-1)}><ChevronLeft size={18} aria-hidden="true" /></button>
             <span data-testid="rv-pos">{clip ? <><b>{pos}</b> of {strip.length}</> : `${strip.length} clips`}</span>
@@ -644,8 +655,8 @@ export function ReviewInbox() {
           </div>}
         </>}
         <div className="rv-tools">
-          <button type="button" className="rv-mini rv-all" data-testid="rv-all" aria-pressed={gallery} disabled={panel !== "watch"} onClick={() => showAll(!gallery)}
-            title={gallery ? "Back to the clip (A or Esc)" : "See every clip at once (A)"}>{gallery ? <><Play size={13} aria-hidden="true" /> Back to the clip</> : <><LayoutGrid size={13} aria-hidden="true" /> All clips</>} <kbd>A</kbd></button>
+          {!done && <button type="button" className="rv-mini rv-all" data-testid="rv-all" aria-pressed={gallery} disabled={panel !== "watch"} onClick={() => showAll(!gallery)}
+            title={gallery ? "Back to the clip (A or Esc)" : "See every clip at once (A)"}>{gallery ? <><Play size={13} aria-hidden="true" /> Back to the clip</> : <><LayoutGrid size={13} aria-hidden="true" /> All clips</>} <kbd>A</kbd></button>}
           <span className="rv-left" data-testid="rv-left"><b>{left}</b> to go</span>
           {fronts.length > 1 && <OptionSelect<string> size="sm" aria-label="Front" value={front} onValueChange={pickFront} options={frontOptions} className="rv-front" />}
           {!gallery && clip?.repro?.link && <a className="rv-mini" href={clip.repro.link} target="_blank" rel="noreferrer" title={`Open this fight in the game. ${facts}`}><ExternalLink size={13} aria-hidden="true" /> Fight</a>}
@@ -710,15 +721,32 @@ Fixed: ${m.note.reply}` : m.text}>{m.kind === "suspect" ? <><em>Claude suspects<
           {actions}
           {clip.sides?.[1] && <SideMini side={clip.sides[1]} end />}
         </div>
-      </> : <section className="rv-done" data-testid="rv-done">
-        <CircleCheck size={54} aria-hidden="true" />
-        <h2>{clips.length ? "All caught up" : "No clips yet"}</h2>
-        {clips.length > 0 && <div className="rv-tally"><span className="is-good"><b>{counts.good}</b> look good</span><span className="is-noted"><b>{counts.noted}</b> with notes</span><span className="is-skip"><b>{counts.skipped}</b> skipped</span></div>}
-        <p>{clips.length ? "Your notes are read by the sessions working on the game. What they fix comes back here to check again." : "Clips appear here when a session films them."}</p>
-        {clips.length > 0 && <button type="button" className="rv-mini" onClick={() => showAll(true)}><LayoutGrid size={13} aria-hidden="true" /> See all clips <kbd>A</kbd></button>}
-        {error && <p className="rv-error" role="alert">{error}</p>}
-      </section>}
+      </> : null}
       {gallery && <ClipGallery clips={strip} currentId={currentId} grouped={front === "all"} colour={frontColour} onOpen={openFromGallery} />}
+      {done && <ClipGallery key={`done-${front}`} clips={strip} currentId={null} grouped={front === "all"} colour={frontColour} onOpen={openFromGallery} lead={
+        <div className="rv-done" data-testid="rv-done">
+          <div className="rv-done-head">
+            <CircleCheck size={30} aria-hidden="true" />
+            <div><h2>{doneTitle}</h2>{tally && <p>{tally}</p>}</div>
+          </div>
+          {error && <p className="rv-error" role="alert">{error}</p>}
+          {upNext.length > 0 ? <>
+            <h3 className="rv-sub">Up next</h3>
+            <div className="rv-fronts">
+              {upNext.map((f) => <button key={f.id} type="button" className="rv-front-card" data-testid="rv-up-next" onClick={() => pickFront(f.id)} title={`Open ${f.label}: ${f.first}`}>
+                <span className="rv-thumb">
+                  {f.poster ? <img src={f.poster} alt="" loading="lazy" decoding="async" /> : <span className="rv-thumb-none" />}
+                  <b className="rv-togo">{f.left} to go</b>
+                  {f.recheck && <i className="rv-badge is-recheck"><RotateCcw size={12} aria-hidden="true" /> Fixed, check again</i>}
+                </span>
+                <span className="rv-front-name"><span className="rv-dot" style={{ background: frontColour(f.id) }} /> {f.label}</span>
+                <small>{f.first}</small>
+              </button>)}
+            </div>
+          </> : clips.length > 0 && <p className="rv-done-note">Nothing waiting anywhere. What the sessions fix comes back here to check again.</p>}
+          {strip.length > 0 && <h3 className="rv-sub">{front === "all" ? "Every clip" : `${frontLabel(front)}: your answers`}</h3>}
+        </div>
+      } />}
     </div>
     {annotating && <ScreenshotAnnotator src={annotating.src} onSave={finishMarkup} onCancel={() => finishMarkup(null)} />}
   </main>;
