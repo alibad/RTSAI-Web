@@ -97,6 +97,38 @@ try {
   }
   step("one screen at 1426x445, 1280x720 and 1155x1063: no scroll, the whole clip and the answers in view");
 
+  // Seeking, speed and the gallery (owner, 1 Dec 2026). The clip plays from memory (the live clip host ignores byte
+  // ranges, so streaming it could not seek); keys move the playhead and the speed; A shows every clip as a picture.
+  const vid = () => page.evaluate(() => { const v = document.querySelector('[data-testid="rv-video"]'); return { src: v.src, t: v.currentTime, rate: v.playbackRate, dur: v.duration }; });
+  assert.match((await vid()).src, /^blob:/, "the clip plays from memory");
+  await page.evaluate(() => document.querySelector('[data-testid="rv-video"]').pause());
+  // The fixtures run 8 seconds.
+  await page.keyboard.press("Home");
+  await page.keyboard.press("ArrowRight");
+  assert.ok(Math.abs((await vid()).t - 5) < 0.3, `the right arrow jumps 5 seconds (${(await vid()).t})`);
+  await page.keyboard.press("Shift+ArrowLeft");
+  assert.ok(Math.abs((await vid()).t - 4) < 0.3, `Shift+left goes back 1 second (${(await vid()).t})`);
+  await page.keyboard.press("j");
+  assert.ok((await vid()).t < 0.3, `J goes back 10 seconds, to the start (${(await vid()).t})`);
+  await page.keyboard.press(">");
+  assert.equal((await vid()).rate, 1.5, "> plays faster");
+  assert.equal(await page.locator('[data-testid="rv-speed"] [aria-pressed="true"]').textContent(), "1.5×");
+  await page.keyboard.press("<");
+  assert.equal((await vid()).rate, 1, "< plays slower");
+  await page.keyboard.press("a");
+  await page.waitForSelector('[data-testid="rv-gallery"]');
+  assert.equal(await page.locator('[data-testid="rv-tile"]').count(), 4, "the gallery shows the four waiting clips");
+  assert.equal(await page.locator('[data-testid="rv-tile"].is-current .rv-tile-title').textContent(), "Fixture one", "on the clip the player was showing");
+  await page.locator('[data-testid="rv-tile"]').nth(1).click();
+  await page.waitForSelector('[data-testid="rv-gallery"]', { state: "detached" });
+  assert.equal(await title(), "Fixture two", "a picture opens its clip");
+  await playing();
+  await page.keyboard.press("p");
+  assert.equal(await title(), "Fixture one");
+  await playing();
+  await shot("1-gallery-back");
+  step("the clip plays from memory: arrows, Shift+arrows and J move the playhead; > and < change the speed; A shows every clip and a click opens one");
+
   await ready("rv-good");
   await page.keyboard.press("g");
   await page.waitForFunction(() => document.querySelector(".rv-name h2")?.textContent === "Fixture two");

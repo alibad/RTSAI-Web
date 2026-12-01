@@ -19,6 +19,13 @@
  * speaker turns it off, and the choice is remembered. A browser may refuse sound before the first click or key on the
  * page; the clip then plays silently and the first click or key turns the sound on.
  *
+ * Seeking, speed and the gallery (owner, 1 Dec 2026: "why can't I seek easily and play at speed, and why can't I
+ * view things as a gallery"). Each clip is played from memory, whole (useWholeClip.ts says why the clip host could not
+ * seek), and the next clips are fetched ahead. The scrubber shows the second under the pointer; -5 / +5, arrows (5 s,
+ * Shift 1 s), J / L (10 s), comma / full stop (a frame) and Home move the playhead. 0.5x to 3x plays slower or faster
+ * (< and > change it; remembered). "All clips" (A, or ?view=all) shows every clip as a picture, by front, a preview
+ * playing under the pointer and a click to open it (ClipGallery.tsx).
+ *
  * A clip belongs to a front (battles, campaign, AI, ...): every session can add clips (tools/review.mjs add) and read
  * the answers (tools/review.mjs feedback). Data and its owner-only rule: lib/review/model.ts, firestore.rules.
  */
@@ -26,7 +33,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Firestore } from "firebase/firestore";
 import {
-  Anchor, ArrowRight, Building2, Camera, Check, ChevronLeft, ChevronRight, CircleCheck, Crosshair, ExternalLink, Footprints, Image as ImageIcon, Keyboard, Mic, MoveRight, Pause, Plane, Play,
+  Anchor, ArrowRight, Building2, Camera, Check, ChevronLeft, ChevronRight, CircleCheck, Crosshair, ExternalLink, Footprints, Image as ImageIcon, Keyboard, LayoutGrid, Mic, MoveRight, Pause, Plane, Play,
   Radar, RotateCcw, Shield, Ship, SkipForward, Swords, Target, ThumbsDown, ThumbsUp, Truck, Undo2, Volume2, VolumeX, X, Zap,
 } from "lucide-react";
 import { useAuth } from "../AuthProvider";
@@ -39,7 +46,14 @@ import { OWNER_EMAILS } from "../../../lib/admin";
 import { clock, frontLabel, inboxOrder, waiting, type ClipSide, type ClipState, type ClipUnit, type NoteFile, type NoteState, type ReviewClip, type ReviewNote } from "../../../lib/review/model";
 import { addNote, answerClip, deleteNote, dismissSuspect, loadClips, loadNotes, noteAudio, noteFile, updateNote, type NoteAttachment } from "../../../lib/review/store";
 import { useVoiceNote } from "./useVoiceNote";
+import { useWholeClip } from "./useWholeClip";
+import { ClipGallery } from "./ClipGallery";
 import "./review.css";
+
+/** The speeds a clip plays at; < and > step through them. */
+const SPEEDS = [0.5, 1, 1.5, 2, 3];
+/** How far the playhead moves on a frame step (the clips are filmed at 25 or 30 frames a second). */
+const FRAME = 1 / 30;
 
 const CLASS_ICONS = { infantry: Footprints, vehicle: Truck, aircraft: Plane, ship: Ship, defence: Shield, building: Building2, special: Zap };
 const MODE_ICONS: Record<string, typeof Swords> = {
@@ -157,9 +171,15 @@ export function ReviewInbox() {
   const [sound, setSound] = useState(() => { try { return localStorage.getItem("rv-sound") !== "off"; } catch { return true; } });
   const [soundWaits, setSoundWaits] = useState(false);
   const soundOn = useRef(true);
+  // How fast clips play, remembered.
+  const [rate, setRate] = useState(() => { try { const r = Number(localStorage.getItem("rv-rate")); return SPEEDS.includes(r) ? r : 1; } catch { return 1; } });
+  // One clip at a time, or every clip as a picture (/admin/review?view=all opens on the pictures).
+  const [view, setView] = useState<"clip" | "all">(() => (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("view") === "all" ? "all" : "clip"));
+  const wasPlaying = useRef(false);
   const video = useRef<HTMLVideoElement | null>(null);
   const fill = useRef<HTMLElement | null>(null);
   const timeLabel = useRef<HTMLSpanElement | null>(null);
+  const hoverTip = useRef<HTMLSpanElement | null>(null);
   // A voice note at the ten-minute limit is saved, and the owner stays on the clip.
   const atLimit = useRef(() => {});
   const { words: voiceWords, seconds: voiceSeconds, limit: voiceLimit, problem: voiceProblem, meterRef, start: voiceStart, stop: voiceStop, cancel: voiceCancel } = useVoiceNote({ onLimit: () => atLimit.current() });
@@ -200,6 +220,15 @@ export function ReviewInbox() {
     return ids.map((id) => ({ id, label: frontLabel(id), left: (clips ?? []).filter((c) => c.front === id && waiting(c)).length }));
   }, [clips]);
   const left = strip.filter(waiting).length;
+  // The clip on screen, whole and from memory, and the clips around it fetched next: the next two waiting, the one before.
+  const shownUrl = clip ? (showBefore && clip.before ? clip.before : clip.video) : undefined;
+  const nearby = useMemo(() => {
+    if (!clip) return [];
+    const at = strip.findIndex((c) => c.id === clip.id);
+    const after = [...strip.slice(at + 1), ...strip.slice(0, Math.max(0, at))].filter(waiting).slice(0, 2);
+    return [...after, strip[at - 1]].filter((c): c is ReviewClip => !!c && c.id !== clip.id).map((c) => c.video);
+  }, [strip, clip]);
+  const whole = useWholeClip(shownUrl, nearby);
 
   useEffect(() => {
     if (!db || !clip || notes[clip.id]) return;
@@ -245,22 +274,31 @@ export function ReviewInbox() {
     return () => clearInterval(id);
   }, []);
   const seek = useCallback((t: number) => { const v = video.current; if (v) v.currentTime = Math.max(0, Math.min(v.duration || t, t)); }, []);
+  const nudge = useCallback((by: number) => seek((video.current?.currentTime ?? 0) + by), [seek]);
+  const frameStep = useCallback((dir: 1 | -1) => { video.current?.pause(); nudge(dir * FRAME); }, [nudge]);
   const togglePlay = useCallback(() => { const v = video.current; if (!v) return; if (v.paused) void v.play().catch(() => {}); else v.pause(); }, []);
+  const changeRate = useCallback((r: number) => { setRate(r); try { localStorage.setItem("rv-rate", String(r)); } catch { /* not remembered */ } }, []);
+  const stepRate = useCallback((dir: 1 | -1) => changeRate(SPEEDS[Math.max(0, Math.min(SPEEDS.length - 1, SPEEDS.indexOf(rate) + dir))]), [rate, changeRate]);
+  // A new file resets a video's speed, so it is set again whenever the clip or its file changes.
+  useEffect(() => { const v = video.current; if (v) { v.defaultPlaybackRate = rate; v.playbackRate = rate; } }, [rate, whole.src]);
 
   // ---- the clip's sound
   useEffect(() => { soundOn.current = sound; const v = video.current; if (v) v.muted = !sound || soundWaits; }, [sound, soundWaits]);
   // Each clip starts playing with its sound. Before the owner's first click or key a browser may refuse that: the clip
   // then plays silently, and the first click or key anywhere (not the speaker or M, which do it themselves) brings it in.
   const videoKey = clip ? `${clip.id}-${showBefore ? "before" : "now"}-${clip.round}` : "";
+  // It starts once its file is whole (useWholeClip), and not while the gallery is open.
+  const viewRef = useRef(view);
+  useEffect(() => { viewRef.current = view; }, [view]);
   useEffect(() => {
     const v = video.current;
-    if (!v || !videoKey) return;
+    if (!v || !videoKey || !whole.src || viewRef.current !== "clip") return;
     v.muted = !soundOn.current;
     v.play().catch((e: { name?: string }) => {
       if (e?.name !== "NotAllowedError" || v.muted || video.current !== v) return;
       v.muted = true; setSoundWaits(true); void v.play().catch(() => {});
     });
-  }, [videoKey]);
+  }, [videoKey, whole.src]);
   useEffect(() => {
     if (!soundWaits) return;
     const wake = (e: Event) => {
@@ -351,7 +389,7 @@ export function ReviewInbox() {
     const name = `frame-${clock(at).replace(":", "m")}s.jpg`;
     try {
       let blob: Blob | null;
-      try { blob = await clipFrame(showBefore && clip.before ? clip.before : clip.video, at); }
+      try { blob = await clipFrame(whole.src ?? (showBefore && clip.before ? clip.before : clip.video), at); }
       catch {
         // The clip's host does not let the page read its pixels: take this tab instead (the browser asks once).
         const frame = await withWidgetHidden(captureTab);
@@ -361,7 +399,7 @@ export function ReviewInbox() {
       setAnnotating({ src: URL.createObjectURL(blob), owned: true, name });
     } catch { setError("The frame could not be taken. Paste a screenshot instead (Ctrl+V)."); }
     finally { setGrabbing(false); }
-  }, [clip, grabbing, showBefore]);
+  }, [clip, grabbing, showBefore, whole.src]);
   const addFiles = useCallback(async (files: File[]) => {
     setError("");
     let left = MAX_SCREENSHOTS - picsRef.current.length;
@@ -394,7 +432,7 @@ export function ReviewInbox() {
     requestAnimationFrame(() => typeBox.current?.focus());
   }, [annotating, addAttachment, setAttachments]);
   // Ctrl+V anywhere: the picture goes into the open note, or opens a typed note at this second.
-  usePastedFiles(!!clip && !annotating && !busy, (files) => { if (panel === "watch" && startTyping() === null) return; void addFiles(files); });
+  usePastedFiles(!!clip && view === "clip" && !annotating && !busy, (files) => { if (panel === "watch" && startTyping() === null) return; void addFiles(files); });
 
   const removeNote = useCallback(async (note: ReviewNote) => {
     if (!db || !clip) return;
@@ -451,6 +489,25 @@ export function ReviewInbox() {
     openClip(ids[(at + dir + ids.length) % ids.length]);
   }, [strip, clip, openClip]);
   const jump = useCallback((m: Moment) => { setFocus(m.key); seek(Math.max(0, m.t - 1)); void video.current?.play().catch(() => {}); }, [seek]);
+  // The gallery: the clip pauses under it, and plays on when the owner comes back to it.
+  const showAll = useCallback((open: boolean) => {
+    const v = video.current;
+    if (open) {
+      if (panel !== "watch") return;
+      // A clip still loading counts as playing: it starts when the owner comes back to it.
+      wasPlaying.current = !!v && (!v.paused || !v.currentSrc);
+      v?.pause();
+      setView("all");
+    } else {
+      setView("clip");
+      if (wasPlaying.current) void v?.play().catch(() => {});
+    }
+  }, [panel]);
+  const openFromGallery = useCallback((id: string) => {
+    if (id === currentId) { wasPlaying.current = true; showAll(false); return; }
+    setView("clip");
+    openClip(id);
+  }, [currentId, showAll, openClip]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       // The markup editor has its own keys.
@@ -458,6 +515,10 @@ export function ReviewInbox() {
       const el = e.target as HTMLElement | null;
       if (el && (el.tagName === "TEXTAREA" || el.tagName === "INPUT" || el.isContentEditable)) return;
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (view === "all") {
+        if (key === "a" || key === "Escape") { e.preventDefault(); showAll(false); }
+        return;
+      }
       if (panel === "voice") {
         if (key === "Enter" || key === "v") { e.preventDefault(); void endVoice(false); }
         else if (key === "m") { e.preventDefault(); void endVoice(true); }
@@ -470,6 +531,9 @@ export function ReviewInbox() {
       if (key === "p") { e.preventDefault(); step(-1); return; }
       if (key === "z") { e.preventDefault(); void undo(); return; }
       if (key === "m") { e.preventDefault(); toggleSound(); return; }
+      if (key === "a") { e.preventDefault(); showAll(true); return; }
+      // < and > (some keyboards and tools report them as Shift with comma or full stop).
+      if (key === "<" || key === ">" || (e.shiftKey && (key === "," || key === "."))) { e.preventDefault(); stepRate(key === ">" || key === "." ? 1 : -1); return; }
       if (!clip) return;
       if (key === "v") { e.preventDefault(); void startVoice(); }
       else if (key === "t") { e.preventDefault(); startTyping(); }
@@ -478,15 +542,17 @@ export function ReviewInbox() {
       else if (key === "Enter") { e.preventDefault(); goNext(clip.id); }
       else if (key === "s") { e.preventDefault(); if (!hasOpen) void answer("skipped"); }
       else if (key === " " || key === "k") { e.preventDefault(); togglePlay(); }
-      else if (key === "ArrowLeft") { e.preventDefault(); seek((video.current?.currentTime ?? 0) - 1); }
-      else if (key === "ArrowRight") { e.preventDefault(); seek((video.current?.currentTime ?? 0) + 1); }
+      else if (key === "ArrowLeft" || key === "ArrowRight") { e.preventDefault(); nudge((key === "ArrowLeft" ? -1 : 1) * (e.shiftKey ? 1 : 5)); }
+      else if (key === "j" || key === "l") { e.preventDefault(); nudge(key === "j" ? -10 : 10); }
+      else if (key === "," || key === ".") { e.preventDefault(); frameStep(key === "," ? -1 : 1); }
+      else if (key === "Home") { e.preventDefault(); seek(0); }
       else if (key === "b" && clip.before) { e.preventDefault(); setShowBefore((b) => !b); }
       else if (key === "Escape") setFocus(null);
       else if (/^[1-9]$/.test(key) && numbered[Number(key) - 1]) { e.preventDefault(); jump(numbered[Number(key) - 1]); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [panel, clip, hasOpen, annotating, pinned, numbered, answer, startVoice, startTyping, endVoice, cancelNote, grabFrame, goNext, undo, togglePlay, toggleSound, seek, step, jump]);
+  }, [panel, clip, hasOpen, annotating, pinned, numbered, answer, startVoice, startTyping, endVoice, cancelNote, grabFrame, goNext, undo, togglePlay, toggleSound, seek, step, jump, view, showAll, stepRate, nudge, frameStep]);
 
   // ---- what to draw
   if (!user && !authLoading) return <main id="main-content" className="rv rv-empty"><div className="rv-card">
@@ -561,23 +627,28 @@ export function ReviewInbox() {
     ...fronts.map((f) => ({ value: f.id, label: f.label, description: f.left ? `${f.left} to go` : "done", leading: <span className="rv-dot" style={{ background: frontColour(f.id) }} /> })),
   ];
 
+  const gallery = view === "all";
   return <main id="main-content" className="rv" data-testid="review-inbox">
-    <div className={`rv-grid${panel !== "watch" ? " is-talking" : ""}`}>
+    <div className={`rv-grid${panel !== "watch" ? " is-talking" : ""}${gallery ? " is-gallery" : ""}`}>
       <header className="rv-head">
-        <div className="rv-nav" role="group" aria-label="Clips">
-          <button type="button" aria-label="Previous clip (P)" title="Previous clip (P)" disabled={!strip.length} onClick={() => step(-1)}><ChevronLeft size={18} aria-hidden="true" /></button>
-          <span data-testid="rv-pos">{clip ? <><b>{pos}</b> of {strip.length}</> : `${strip.length} clips`}</span>
-          <button type="button" aria-label="Next clip (N)" title="Next clip (N)" disabled={!strip.length} onClick={() => step(1)}><ChevronRight size={18} aria-hidden="true" /></button>
-        </div>
-        {clip && <div className="rv-name">
-          {clip.mode && <span className="rv-mode" title={clip.mode.label}><ModeIcon size={14} aria-hidden="true" /> {clip.mode.label}</span>}
-          <h2 title={clip.title}>{clip.title}</h2>
-          {clip.why && <p title={clip.why}>{clip.why}</p>}
-        </div>}
+        {gallery ? <div className="rv-name"><h2>All clips</h2></div> : <>
+          <div className="rv-nav" role="group" aria-label="Clips">
+            <button type="button" aria-label="Previous clip (P)" title="Previous clip (P)" disabled={!strip.length} onClick={() => step(-1)}><ChevronLeft size={18} aria-hidden="true" /></button>
+            <span data-testid="rv-pos">{clip ? <><b>{pos}</b> of {strip.length}</> : `${strip.length} clips`}</span>
+            <button type="button" aria-label="Next clip (N)" title="Next clip (N)" disabled={!strip.length} onClick={() => step(1)}><ChevronRight size={18} aria-hidden="true" /></button>
+          </div>
+          {clip && <div className="rv-name">
+            {clip.mode && <span className="rv-mode" title={clip.mode.label}><ModeIcon size={14} aria-hidden="true" /> {clip.mode.label}</span>}
+            <h2 title={clip.title}>{clip.title}</h2>
+            {clip.why && <p title={clip.why}>{clip.why}</p>}
+          </div>}
+        </>}
         <div className="rv-tools">
+          <button type="button" className="rv-mini rv-all" data-testid="rv-all" aria-pressed={gallery} disabled={panel !== "watch"} onClick={() => showAll(!gallery)}
+            title={gallery ? "Back to the clip (A or Esc)" : "See every clip at once (A)"}>{gallery ? <><Play size={13} aria-hidden="true" /> Back to the clip</> : <><LayoutGrid size={13} aria-hidden="true" /> All clips</>} <kbd>A</kbd></button>
           <span className="rv-left" data-testid="rv-left"><b>{left}</b> to go</span>
           {fronts.length > 1 && <OptionSelect<string> size="sm" aria-label="Front" value={front} onValueChange={pickFront} options={frontOptions} className="rv-front" />}
-          {clip?.repro?.link && <a className="rv-mini" href={clip.repro.link} target="_blank" rel="noreferrer" title={`Open this fight in the game. ${facts}`}><ExternalLink size={13} aria-hidden="true" /> Fight</a>}
+          {!gallery && clip?.repro?.link && <a className="rv-mini" href={clip.repro.link} target="_blank" rel="noreferrer" title={`Open this fight in the game. ${facts}`}><ExternalLink size={13} aria-hidden="true" /> Fight</a>}
           <button type="button" className="rv-mini" disabled={!history.length || busy} onClick={() => void undo()} title="Take back your last answer (Z)"><Undo2 size={13} aria-hidden="true" /> Undo</button>
         </div>
       </header>
@@ -585,8 +656,9 @@ export function ReviewInbox() {
       {clip ? <>
         <section className="rv-stage">
           {/* eslint-disable-next-line jsx-a11y/media-has-caption -- a clip of the game for the owner to judge; a clip with speech carries its words burnt in. */}
-          <video ref={video} key={`${clip.id}-${showBefore ? "before" : "now"}-${clip.round}`} src={showBefore && clip.before ? clip.before : clip.video} poster={clip.poster} loop playsInline
-            onClick={togglePlay} onLoadedMetadata={(e) => setLength(e.currentTarget.duration || 0)} onPlay={() => setPaused(false)} onPause={() => setPaused(true)} data-testid="rv-video" />
+          <video ref={video} key={videoKey} src={whole.src} poster={clip.poster} loop playsInline data-ready={whole.src ? "yes" : "no"}
+            onClick={togglePlay} onLoadedMetadata={(e) => { const v = e.currentTarget; setLength(v.duration || 0); v.defaultPlaybackRate = rate; v.playbackRate = rate; }} onPlay={() => setPaused(false)} onPause={() => setPaused(true)} data-testid="rv-video" />
+          {!whole.src && <span className="rv-loading" data-testid="rv-loading" role="status"><i style={{ width: `${Math.round(whole.loaded * 100)}%` }} /> Loading the clip{whole.loaded > 0 ? ` · ${Math.round(whole.loaded * 100)}%` : "…"}</span>}
           {recheck && <span className="rv-banner"><RotateCcw size={14} aria-hidden="true" /> Fixed · check again</span>}
           {(clip.state === "good" || clip.state === "skipped") && <span className="rv-banner is-done">{STATE_WORDS[clip.state]}</span>}
           {soundWaits && <button type="button" className="rv-sound rv-sound-wait" onClick={toggleSound}><VolumeX size={15} aria-hidden="true" /> Click anywhere for sound</button>}
@@ -614,14 +686,23 @@ Fixed: ${m.note.reply}` : m.text}>{m.kind === "suspect" ? <><em>Claude suspects<
           <button type="button" className="rv-play" onClick={togglePlay} aria-label={paused ? "Play" : "Pause"}>{paused ? <Play size={16} /> : <Pause size={16} />}</button>
           <button type="button" className="rv-play rv-sound" data-testid="rv-sound" onClick={toggleSound} aria-pressed={sound && !soundWaits}
             aria-label={sound && !soundWaits ? "Sound on (M)" : "Sound off (M)"} title={sound && !soundWaits ? "Sound on: M turns it off" : "Sound off: M turns it on"}>{sound && !soundWaits ? <Volume2 size={16} /> : <VolumeX size={16} />}</button>
+          <button type="button" className="rv-play rv-hop" onClick={() => nudge(-5)} aria-label="Back 5 seconds" title="Back 5 seconds (←; J for 10, Shift+← for 1, comma for a frame)">−5</button>
+          <button type="button" className="rv-play rv-hop" onClick={() => nudge(5)} aria-label="Forward 5 seconds" title="Forward 5 seconds (→; L for 10, Shift+→ for 1, full stop for a frame)">+5</button>
           <div className="rv-track" role="slider" tabIndex={-1} aria-label="Position in the clip" aria-valuemin={0} aria-valuemax={Math.round(total)} aria-valuenow={Math.round(now)}
+            onPointerMove={(e) => { const tip = hoverTip.current; if (!tip) return; const box = e.currentTarget.getBoundingClientRect(); const f = Math.max(0, Math.min(1, (e.clientX - box.left) / box.width)); tip.style.left = `${f * 100}%`; tip.textContent = clock(f * total); tip.classList.add("is-on"); }}
+            onPointerLeave={() => hoverTip.current?.classList.remove("is-on")}
             onPointerDown={(e) => { if ((e.target as HTMLElement).closest(".rv-mark")) return; const box = e.currentTarget.getBoundingClientRect(); const at = (x: number) => seek(((x - box.left) / box.width) * total); at(e.clientX); const move = (m: PointerEvent) => at(m.clientX); const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); }; window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); }}>
             <i ref={(el) => { fill.current = el; }} />
+            {!whole.src && <u style={{ width: `${Math.round(whole.loaded * 100)}%` }} />}
+            <span className="rv-tip" ref={hoverTip} aria-hidden="true" />
             {moments.map((m) => <button key={m.key} type="button" className={`rv-mark is-${m.kind === "note" ? m.note?.state ?? "open" : m.kind}`} style={mark(m.t)}
               data-testid={m.kind === "suspect" ? "rv-marker" : "rv-note-mark"} aria-label={`${clock(m.t)}: ${m.text}`} title={`${clock(m.t)} ${m.text}`} onClick={() => jump(m)}>{m.n ?? ""}</button>)}
             {panel !== "watch" && <span className="rv-mark is-pin" style={mark(pinned)} />}
           </div>
           <span className="rv-time" ref={timeLabel}>0:00 / {clock(total)}</span>
+          <div className="rv-speed" role="group" aria-label="Speed (< and > change it)" data-testid="rv-speed">
+            {SPEEDS.map((s) => <button key={s} type="button" aria-pressed={rate === s} onClick={() => changeRate(s)} title={`Play at ${s}× (< and > change the speed)`}>{s}×</button>)}
+          </div>
         </div>
 
         <div className="rv-bar">
@@ -634,8 +715,10 @@ Fixed: ${m.note.reply}` : m.text}>{m.kind === "suspect" ? <><em>Claude suspects<
         <h2>{clips.length ? "All caught up" : "No clips yet"}</h2>
         {clips.length > 0 && <div className="rv-tally"><span className="is-good"><b>{counts.good}</b> look good</span><span className="is-noted"><b>{counts.noted}</b> with notes</span><span className="is-skip"><b>{counts.skipped}</b> skipped</span></div>}
         <p>{clips.length ? "Your notes are read by the sessions working on the game. What they fix comes back here to check again." : "Clips appear here when a session films them."}</p>
+        {clips.length > 0 && <button type="button" className="rv-mini" onClick={() => showAll(true)}><LayoutGrid size={13} aria-hidden="true" /> See all clips <kbd>A</kbd></button>}
         {error && <p className="rv-error" role="alert">{error}</p>}
       </section>}
+      {gallery && <ClipGallery clips={strip} currentId={currentId} grouped={front === "all"} colour={frontColour} onOpen={openFromGallery} />}
     </div>
     {annotating && <ScreenshotAnnotator src={annotating.src} onSave={finishMarkup} onCancel={() => finishMarkup(null)} />}
   </main>;
