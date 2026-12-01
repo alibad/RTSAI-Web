@@ -23,7 +23,6 @@ body:has(.rv-page) .ea-top-notice, body:has(.rv-page) .feedback-launcher { displ
 .rv-stage { grid-area: stage; }
 .rv-timeline { grid-area: timeline; }
 .rv-bar { grid-area: bar; }
-.rv-done { grid-row: 2 / -1; }
 
 /* ---- the title line: where you are, what this clip asks, the front, undo */
 .rv-nav { flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 9px; border: 1px solid var(--rv-line); background: rgba(255, 255, 255, .03); }
@@ -109,7 +108,7 @@ body:has(.rv-page) .ea-top-notice, body:has(.rv-page) .feedback-launcher { displ
 
 /* ---- every clip at once: pictures on a shelf per front */
 .rv-grid.is-gallery { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "head" "gallery"; }
-.rv-grid.is-gallery .rv-stage, .rv-grid.is-gallery .rv-timeline, .rv-grid.is-gallery .rv-bar, .rv-grid.is-gallery .rv-done { display: none; }
+.rv-grid.is-gallery .rv-stage, .rv-grid.is-gallery .rv-timeline, .rv-grid.is-gallery .rv-bar { display: none; }
 .rv-grid.is-gallery .rv-head { flex-wrap: nowrap; }
 .rv-grid.is-gallery .rv-name { order: 0; flex: 1; }
 .rv-all[aria-pressed="true"] { color: var(--rv-gold); border-color: rgba(241, 210, 139, .6); }
@@ -204,14 +203,21 @@ i.rv-vs-flag { display: grid; place-items: center; background: #2a3322; color: v
 .rv-pics .fbk-files { flex: none; flex-wrap: nowrap; }
 .rv-pics .fbk-drop { flex: 1; width: auto; min-width: 0; min-height: 38px; }
 
-/* ---- all caught up */
-.rv-done { display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; color: var(--rv-good); }
-.rv-done h2 { margin: 0; color: var(--rv-text); font-size: 30px; font-weight: 620; letter-spacing: -.02em; }
-.rv-done p { margin: 0; max-width: 460px; color: var(--rv-muted); font-size: 14px; line-height: 1.5; }
-.rv-tally { display: flex; gap: 10px; }
-.rv-tally span { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--rv-line); background: var(--rv-panel); color: var(--rv-muted); font-size: 13px; }
-.rv-tally b { display: block; color: var(--rv-text); font-size: 24px; font-weight: 650; }
-.rv-tally .is-good b { color: var(--rv-good); } .rv-tally .is-noted b { color: var(--rv-voice); }
+/* ---- a front answered: what it was, the fronts still waiting as pictures, then this front's clips (ClipGallery) */
+.rv-done { display: grid; gap: 12px; }
+.rv-done-head { display: flex; align-items: center; gap: 12px; color: var(--rv-good); }
+.rv-done-head h2 { margin: 0; color: var(--rv-text); font-size: 22px; font-weight: 640; letter-spacing: -.01em; }
+.rv-done-head p { margin: 3px 0 0; color: var(--rv-muted); font-size: 13px; }
+.rv-done-note { margin: 0; color: var(--rv-muted); font-size: 14px; }
+.rv-sub { margin: 10px 0 0; color: var(--rv-text); font-size: 15px; font-weight: 640; }
+.rv-fronts { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.rv-front-card { display: grid; gap: 6px; padding: 0; border: 0; background: none; text-align: left; transition: transform .12s; }
+.rv-front-card:hover { transform: translateY(-3px); }
+.rv-front-card:active { transform: translateY(0) scale(.99); }
+.rv-front-card:hover .rv-thumb, .rv-front-card:focus-visible .rv-thumb { border-color: rgba(241, 210, 139, .8); box-shadow: 0 12px 30px rgba(0, 0, 0, .6); }
+.rv-togo { position: absolute; right: 8px; bottom: 8px; padding: 4px 10px; border-radius: 999px; background: var(--rv-gold); color: #1b1405; font-size: 13px; font-weight: 700; }
+.rv-front-name { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 640; }
+.rv-front-card small { color: var(--rv-muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rv-empty { display: grid; place-items: center; }
 .rv-card { display: grid; justify-items: start; gap: 10px; padding: 28px; border-radius: 14px; border: 1px solid var(--rv-line); background: var(--rv-panel); }
 .rv-card h1 { margin: 0; font-size: 22px; } .rv-card p { margin: 0; color: var(--rv-muted); }
@@ -221,7 +227,6 @@ i.rv-vs-flag { display: grid; place-items: center; background: #2a3322; color: v
 @media (min-aspect-ratio: 2/1) and (min-width: 1000px) {
   .rv-grid { grid-template-columns: minmax(0, 1fr) clamp(330px, 28vw, 420px); grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas: "stage head" "stage bar" "timeline bar"; }
-  .rv-done { grid-column: 1; grid-row: 1 / -1; }
   .rv-head { flex-wrap: wrap; align-content: flex-start; align-items: center; gap: 8px 10px; }
   .rv-tools { margin-left: auto; }
   .rv-name { order: 5; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: 6px 8px; }

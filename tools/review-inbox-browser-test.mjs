@@ -202,7 +202,11 @@ try {
   await ready("rv-skip");
   await page.keyboard.press("s");
   await page.waitForSelector('[data-testid="rv-done"]');
-  step("S skips; Z takes the answer back; the inbox ends on All caught up");
+  // Not a dead end (owner, 1 Dec 2026): the answered front's clips stay in view, each one a click from the player.
+  assert.equal(await page.locator('[data-testid="rv-done"] h2').textContent(), "Test: all 4 answered");
+  assert.equal(await page.locator('[data-testid="rv-tile"]').count(), 4, "the answered clips are shown under the summary");
+  assert.equal(await page.locator('[data-testid="rv-tile"].is-skipped').count(), 1, "each with its answer");
+  step("S skips; Z takes the answer back; the front ends on its summary with the fronts still waiting and its four clips");
 
   // ---- the session reads it back
   const status = JSON.parse(review("status", "--front", "test", "--json")).filter((c) => c.id.startsWith(`test-${run}-`));
