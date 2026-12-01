@@ -10,8 +10,15 @@ a time, each answered with one click or key. Any session working on the game can
   - Your suspects and the owner's notes are numbered markers on the scrubber; each sentence shows over the clip at
     its moment, like a subtitle. A marker click (or `1`-`9`) jumps there.
   - `G` Looks good, `S` Skip, `V` a voice note pinned to the second where the owner started talking (`Enter` saves and
-    moves on, `M` saves and stays for another note), `T` type instead, `Z` undo, `Space` play or pause, arrows step a
-    second, `B` before/after on a fixed clip.
+    moves on, `M` saves and stays for another note), `T` type instead, `Z` undo, `Space` play or pause, `B`
+    before/after on a fixed clip.
+  - **Seeking and speed** (owner, 1 Dec 2026: "why can't I seek easily and play at speed"): arrows move 5 seconds
+    (`Shift` 1), `J` / `L` 10, `,` / `.` one frame, `Home` the start; the −5 / +5 buttons do the same, and the scrubber
+    shows the second under the pointer. `0.5×` to `3×` (or `<` / `>`) set the speed, remembered. Each clip is fetched
+    whole and played from memory (`useWholeClip.ts`): the clip host, Cloudflare Pages, ignores byte ranges, so a clip
+    streamed from it could not seek past what had arrived (it jumped back to 0:00). The next clips are fetched ahead.
+  - **All clips** (`A`, or `/admin/review?view=all`): every clip as a picture, a shelf per front, its length and
+    answer on it; resting the pointer plays it silently, a click opens it. "To answer" or "All".
   - **Pictures in a note**, with the site's own feedback parts (`app/components/feedback`): **Grab this frame** (`F`)
     takes the clip's picture at the note's second into the markup editor, to circle or arrow what is wrong; `Ctrl+V`
     pastes a screenshot (and opens a typed note if none is open); a picture or video can also be dropped or picked. Up

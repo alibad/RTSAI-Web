@@ -89,6 +89,56 @@ body:has(.rv-page) .ea-top-notice, body:has(.rv-page) .feedback-launcher { displ
 .rv-mark.is-fixed { background: var(--rv-good); }
 .rv-mark.is-pin { top: 8px; width: 14px; height: 14px; margin-left: -7px; background: #fff; box-shadow: 0 0 0 4px rgba(255, 122, 92, .5); pointer-events: none; }
 .rv-time { flex: none; color: var(--rv-muted); font: 500 12px/1 var(--font-mono), monospace; min-width: 86px; text-align: right; }
+/* Seeking (owner, 1 Dec 2026): a thicker bar under the pointer, a knob on the playhead, the second under the pointer,
+   and how much of the clip has arrived while it loads. */
+.rv-track:hover::before { inset: 11px 0; }
+.rv-track:hover > i { top: 11px; height: 8px; }
+.rv-track > i::after { content: ""; position: absolute; right: -7px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--rv-gold); box-shadow: 0 0 0 3px rgba(12, 16, 12, .8); }
+.rv-track > u { position: absolute; left: 0; top: 13px; height: 4px; border-radius: 2px; background: rgba(240, 238, 230, .35); pointer-events: none; transition: width .1s linear; }
+.rv-tip { position: absolute; bottom: 100%; margin-bottom: 2px; transform: translateX(-50%); padding: 3px 7px; border-radius: 6px; background: #f0eee6; color: #0c100c; font: 600 11.5px/1.2 var(--font-mono), monospace; pointer-events: none; opacity: 0; white-space: nowrap; z-index: 2; }
+.rv-tip.is-on { opacity: 1; }
+.rv-hop { width: auto; min-width: 34px; padding: 0 7px; border-radius: 999px; font: 600 11.5px/1 var(--font-mono), monospace; color: var(--rv-muted); }
+.rv-hop:hover { color: var(--rv-text); }
+.rv-speed { flex: none; display: inline-flex; gap: 2px; padding: 2px; border-radius: 9px; border: 1px solid var(--rv-line); background: rgba(255, 255, 255, .03); }
+.rv-speed button { min-width: 36px; height: 26px; padding: 0 6px; border: 0; border-radius: 7px; background: transparent; color: var(--rv-muted); font: 600 11.5px/1 var(--font-mono), monospace; }
+.rv-speed button:hover { color: var(--rv-text); background: rgba(255, 255, 255, .08); }
+.rv-speed button[aria-pressed="true"] { background: var(--rv-gold); color: #1b1405; }
+/* The clip arriving: a thin bar along the bottom of the poster and a word in its middle. */
+.rv-loading { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 8px 14px; border-radius: 999px; background: rgba(8, 10, 8, .82); border: 1px solid var(--rv-line); color: var(--rv-text); font-size: 13px; overflow: hidden; }
+.rv-loading i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--rv-gold); transition: width .1s linear; }
+
+/* ---- every clip at once: pictures on a shelf per front */
+.rv-grid.is-gallery { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "head" "gallery"; }
+.rv-grid.is-gallery .rv-stage, .rv-grid.is-gallery .rv-timeline, .rv-grid.is-gallery .rv-bar, .rv-grid.is-gallery .rv-done { display: none; }
+.rv-grid.is-gallery .rv-head { flex-wrap: nowrap; }
+.rv-grid.is-gallery .rv-name { order: 0; flex: 1; }
+.rv-all[aria-pressed="true"] { color: var(--rv-gold); border-color: rgba(241, 210, 139, .6); }
+.rv-gallery { grid-area: gallery; min-height: 0; overflow-y: auto; padding: 2px 2px 24px; display: grid; align-content: start; gap: 14px; }
+.rv-seg { justify-self: start; display: inline-flex; gap: 2px; padding: 2px; border-radius: 9px; border: 1px solid var(--rv-line); background: rgba(255, 255, 255, .03); }
+.rv-seg button { height: 30px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: var(--rv-muted); font-size: 13px; }
+.rv-seg button b { margin-left: 4px; color: var(--rv-text); }
+.rv-seg button[aria-pressed="true"] { background: rgba(241, 210, 139, .16); color: var(--rv-gold); }
+.rv-shelf h3 { margin: 4px 0 8px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 640; }
+.rv-shelf h3 small { color: var(--rv-faint); font-weight: 500; }
+.rv-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 12px; }
+.rv-tile { display: grid; gap: 6px; padding: 0; border: 0; background: none; text-align: left; transition: transform .12s; }
+.rv-tile:hover { transform: translateY(-2px); }
+.rv-tile:active { transform: translateY(0) scale(.99); }
+.rv-thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 9px; overflow: hidden; background: #050705; border: 1px solid var(--rv-line); box-shadow: 0 4px 16px rgba(0, 0, 0, .35); transition: border-color .12s, box-shadow .12s; }
+.rv-tile:hover .rv-thumb, .rv-tile:focus-visible .rv-thumb { border-color: rgba(241, 210, 139, .7); box-shadow: 0 10px 26px rgba(0, 0, 0, .55); }
+.rv-tile.is-current .rv-thumb { border-color: var(--rv-gold); box-shadow: 0 0 0 2px var(--rv-gold); }
+.rv-thumb img, .rv-thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.rv-thumb-none { position: absolute; inset: 0; background: linear-gradient(135deg, #1a221b, #0b0e0b); }
+.rv-len { position: absolute; right: 6px; bottom: 6px; padding: 2px 6px; border-radius: 5px; background: rgba(8, 10, 8, .85); color: var(--rv-text); font: 600 11px/1.3 var(--font-mono), monospace; }
+.rv-badge { position: absolute; left: 6px; top: 6px; display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; background: rgba(8, 10, 8, .88); color: var(--rv-muted); font-size: 11px; font-style: normal; font-weight: 600; }
+.rv-badge.is-good { color: var(--rv-good); }
+.rv-badge.is-noted { color: var(--rv-voice); }
+.rv-badge.is-recheck { background: rgba(240, 182, 90, .94); color: #1b1405; }
+/* Answered clips step back, so the waiting ones stand out. */
+.rv-tile.is-good .rv-thumb img, .rv-tile.is-skipped .rv-thumb img { opacity: .55; }
+.rv-tile-title { font-size: 13px; line-height: 1.3; color: var(--rv-text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rv-tile.is-good .rv-tile-title, .rv-tile.is-skipped .rv-tile-title { color: var(--rv-muted); }
+.rv-gallery-empty { margin: 30px 0; display: flex; align-items: center; gap: 10px; color: var(--rv-muted); }
 
 /* ---- the answer bar: side A, the answers, side B */
 /* Right padding: the site's floating Feedback button sits over that corner. */
@@ -203,4 +253,11 @@ i.rv-vs-flag { display: grid; place-items: center; background: #2a3322; color: v
   .rv-answers { order: 3; flex: 1 1 100%; justify-content: center; flex-wrap: wrap; }
   .rv-answer { min-width: 0; flex: 1 1 120px; }
   .rv-talk-row { flex-wrap: wrap; }
+}
+/* A phone: the scrubber gets its own full-width line above the buttons. */
+@media (max-width: 640px) {
+  .rv-timeline { flex-wrap: wrap; row-gap: 4px; }
+  .rv-track { flex-basis: 100%; order: -1; }
+  .rv-time { margin-left: auto; min-width: 0; }
+  .rv-tiles { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
 }
