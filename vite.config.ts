@@ -58,6 +58,10 @@ function artReviewDevApi(): Plugin {
       // The admin viewer's Sound desk: decisions to RTSAI-Art/sound-review.json, the mod read in place (dev only).
       const { createSoundReviewMiddleware, soundDeskConfig } = await import("./lib/sound-desk/server");
       server.middlewares.use("/api/sound-review", createSoundReviewMiddleware(soundDeskConfig(webRoot)));
+      // Story & Research: story/ read live and saved back (lib/story/server.ts, dev only).
+      const { createStoryMiddleware } = await import("./lib/story/server");
+      const story = createStoryMiddleware(webRoot);
+      server.middlewares.use((req, res, next) => { if (req.url?.split("?")[0].startsWith("/api/story")) void story(req, res); else next(); });
     },
   };
 }

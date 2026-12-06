@@ -14,6 +14,7 @@ import { createLocalOwnerContentHandler } from "../lib/studio-content-server";
 import { createUnitStudioService } from "../lib/unit-studio-server";
 import { contentPlayEntry } from "../lib/content-play-entry";
 import { createConceptForgeMiddleware } from "../lib/concept-forge/server";
+import { createStoryMiddleware, STORY_ROUTE } from "../lib/story/server";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const output = resolve(root, ".cache/art-lab-client");
@@ -71,6 +72,8 @@ const contentHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 // Faction Studio > Concept Forge: exploratory concepts from RTSAI-Art tools/forge (drafts in D:\Generated\RTSAI\art\concept-forge).
 const forgeHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Concept Forge - Faction Studio</title>${head}${styles}</head><body style="margin:0;background:#141614"${site ? ` data-site="1"` : ""}><div id="concept-forge-root"></div><script type="module" src="/${forgeEntry.fileName}"></script></body></html>`;
 const forge = createConceptForgeMiddleware();
+// Story & Research: the website's /admin/story reads story/ live and saves edits back to it (lib/story/server.ts).
+const story = createStoryMiddleware(root);
 const api = createArtReviewMiddleware({ root: process.env.RTSAI_ART_DIR ?? resolve(root, "../RTSAI-Art"), env: "development", originals: originalsConfig(root), webRoot: root, previewMod: resolve(root, process.env.RTSAI_PREVIEW_MOD_DIR ?? "../RTSAI-Mod-wt-art-preview") });
 // The admin Faction viewer's Sound desk (decisions to RTSAI-Art/sound-review.json; the mod is read in place).
 const desk = createSoundReviewMiddleware({ ...soundDeskConfig(root), env: "development" });
@@ -114,6 +117,7 @@ createServer((req, res) => {
   if (req.url?.startsWith("/api/art-review/")) { void api(req, res); return; }
   if (req.url?.startsWith("/api/sound-review/")) { void desk(req, res); return; }
   if (req.url?.startsWith("/api/concept-forge/")) { void forge(req, res); return; }
+  if (req.url === STORY_ROUTE || req.url?.startsWith(`${STORY_ROUTE}/`) || req.url?.startsWith(`${STORY_ROUTE}?`)) { void story(req, res); return; }
   if (isPlayPath(req.url)) { toGame(req, res); return; }
   const path = new URL(req.url ?? "/", "http://127.0.0.1").pathname;
   if (req.method === "GET") {

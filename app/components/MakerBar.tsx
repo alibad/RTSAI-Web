@@ -14,7 +14,7 @@
 import { useSyncExternalStore } from "react";
 import "./maker-bar.css";
 
-export type MakerPlace = "board" | "unit" | "forge" | "viewer" | "simulator" | "map" | "campaigns" | "arena" | "evals" | "review" | "play";
+export type MakerPlace = "board" | "unit" | "forge" | "viewer" | "simulator" | "map" | "story" | "campaigns" | "arena" | "evals" | "review" | "play";
 
 type Item = {
   id: MakerPlace; label: string; href: string; title: string;
@@ -38,6 +38,7 @@ const GROUPS: { label: string; items: Item[] }[] = [
     // The game's own editor, not the website's old /workshop (owner, 14 Oct and 15 Nov 2026): one editor and one
     // simulator, both in the game. Its "Test in simulator" opens the Battle simulator on the map.
     { id: "map", label: "Map editor", href: "/play/?mode=editor", site: true, game: true, title: "The game's map editor: a real place, a random or a blank map, then test it in the Battle simulator (opens the game)" },
+    { id: "story", label: "Story", href: "/admin/story", own: true, site: true, title: "Story & Research: faction dossiers, the story bible and campaign arcs" },
     { id: "campaigns", label: "Campaigns", href: "/workshop/campaigns?mode=ra2", own: true, site: true, title: "Campaign studio: the story, the missions and their briefings" },
   ] },
   { label: "AI", items: [
