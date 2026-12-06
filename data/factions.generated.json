@@ -1,9 +1,9 @@
 {
   "source": "OpenRA-AI/catalog/factions.json",
-  "sha256": "55ddfc766a0098ba86fad645946288e49cbec8af6c4abefa533b5156a2749487",
+  "sha256": "f32e33e79181baf6e7c8bc0638d149cf85d7e4e136da8391fad51535ffdc2711",
   "derivation": {
     "type": "standalone-frozen-facts",
-    "factsSha256": "c86feeea34677ca146c7cd6b3530ab4ca7a96f5a9d7a13578fdc9b34fe940225",
+    "factsSha256": "95e1b679cd2d22ca24b81196ab41a282d7b3144188fda131bb64764ec852a7c1",
     "modIdentity": "cb3614f9c846f2142c0e44e089316955e55d9eacd5b05b944f581a46e75f00a1",
     "engineIdentity": "6356cacd12e2caead26804fd12847529f7c196efca0865192587789d144124e7",
     "catalogPreserved": true,
@@ -12,8 +12,8 @@
   "catalog": {
     "schemaVersion": 1,
     "id": "modern-factions",
-    "revision": "2026-11-13.1",
-    "scope": "Curated faction guide and signature units; not the complete build roster or a balance database.",
+    "revision": "2026-12-06.1",
+    "scope": "Faction guide with a dossier for every faction-specific unit and defense; not a balance database.",
     "narrative": {
       "framing": "In-world perspectives in a fictional game conflict. Each identity is a faction's own in-game self-image; each rival view is in-game propaganda or a grievance voiced by a named rival faction. None of it describes real people, faiths or events, or the real-world capability of any force."
     },
@@ -101,7 +101,23 @@
           "cnrifle",
           "cnqilin",
           "cncloud",
-          "cnhaiwang"
+          "cnhaiwang",
+          "cnportable",
+          "cnnetwork",
+          "redspear",
+          "cnzbd",
+          "cnlynx",
+          "cnmantis",
+          "cnphl",
+          "cncrane",
+          "cnskyspear",
+          "cnkunlun",
+          "cnluyang",
+          "cnhaiying",
+          "cnjiaolong",
+          "cnbastion",
+          "cnskyshield",
+          "cnspectrum"
         ],
         "variants": {
           "ra": {
@@ -159,7 +175,22 @@
         "accent": "#67d6c5",
         "unitIds": [
           "irkarr",
-          "irraad"
+          "irraad",
+          "irbas",
+          "iratgm",
+          "irdc",
+          "shadowone",
+          "irfajr",
+          "ircoast",
+          "irmohajer",
+          "irloiter",
+          "irtoufan",
+          "irazar",
+          "irpey",
+          "irghadir",
+          "irbunker",
+          "iraasite",
+          "irdenial"
         ],
         "variants": {
           "ra": {
@@ -217,7 +248,24 @@
         "accent": "#d27768",
         "unitIds": [
           "bozkir",
-          "kuzgunm"
+          "kuzgunm",
+          "trrifle",
+          "trat",
+          "trdroneop",
+          "greywolf",
+          "aras8",
+          "gokkalkan",
+          "yildirim",
+          "denizkaplan",
+          "sancak",
+          "turnaah",
+          "sahinx",
+          "poyraz",
+          "ege",
+          "marmara",
+          "hisar",
+          "siper",
+          "boran"
         ],
         "variants": {
           "ra": {
@@ -275,7 +323,21 @@
         "accent": "#d7af79",
         "unitIds": [
           "m1a2s",
-          "sang"
+          "sang",
+          "saat",
+          "sajtac",
+          "falcon1",
+          "bradley",
+          "sads",
+          "caesar",
+          "ah64sa",
+          "f15sa",
+          "sadiq",
+          "riyadh",
+          "jubail",
+          "saguard",
+          "sapatriot",
+          "satow"
         ],
         "variants": {
           "ra": {
@@ -333,7 +395,20 @@
         "accent": "#c8c78b",
         "unitIds": [
           "tech",
-          "samad"
+          "samad",
+          "ymr",
+          "yrpg",
+          "yspot",
+          "wadighost",
+          "ytechrr",
+          "yzu",
+          "ymlr",
+          "sahaab",
+          "hodeidah",
+          "mokha",
+          "ybunker",
+          "yzunest",
+          "ycoastal"
         ],
         "variants": {
           "ra": {
@@ -2016,6 +2091,1956 @@
             "role": "Support structure"
           }
         }
+      },
+      {
+        "id": "cnportable",
+        "factionId": "china",
+        "name": "Portable Missile Team",
+        "role": "Dual-mode missile team",
+        "story": "A missile team that switches between anti-tank and anti-air launchers as the network calls the threat.",
+        "strengths": "Deploy in anti-tank mode against armor, then switch when aircraft appear.",
+        "counterplay": "It covers one threat at a time; rush it with infantry or hit it from the other domain.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2cnportable",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Portable Missile Team",
+            "role": "Dual-mode missile team"
+          },
+          "ra2": {
+            "actorId": "r2cnportable",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Portable Missile Team",
+            "role": "Dual-mode missile team"
+          }
+        }
+      },
+      {
+        "id": "cnnetwork",
+        "factionId": "china",
+        "name": "Network Technician",
+        "role": "Network support",
+        "story": "A technician who raises a field relay so every nearby unit fires on the same picture.",
+        "strengths": "Deploy behind the line to shorten nearby reloads and reveal cloaked units.",
+        "counterplay": "The relay retracts when it moves and is fragile; snipe it before you engage the force it supports.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2cnnetwork",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Network Technician",
+            "role": "Network support"
+          },
+          "ra2": {
+            "actorId": "r2cnnetwork",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Network Technician",
+            "role": "Network support"
+          }
+        }
+      },
+      {
+        "id": "redspear",
+        "factionId": "china",
+        "name": "Red Spear",
+        "role": "Elite specialist",
+        "story": "The network's single elite rifleman, a walking relay that sees hidden infantry before they strike.",
+        "strengths": "Lead infantry fights and unmask concealed teams around the main force.",
+        "counterplay": "Only one can exist; armor and vehicles beat it, so isolate it from its anti-armor support.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2redspear",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Red Spear",
+            "role": "Elite specialist"
+          },
+          "ra2": {
+            "actorId": "r2redspear",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Red Spear",
+            "role": "Elite specialist"
+          }
+        }
+      },
+      {
+        "id": "cnzbd",
+        "factionId": "china",
+        "name": "Sea Dragon IFV",
+        "role": "Amphibious carrier",
+        "story": "An amphibious carrier that swims four infantry across water and lands them under its autocannon.",
+        "strengths": "Cross rivers and coasts to land infantry where the enemy is thin.",
+        "counterplay": "Tanks and aircraft outclass it; catch it on the water or as it unloads.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2zbd",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Sea Dragon IFV",
+            "role": "Amphibious carrier"
+          },
+          "ra2": {
+            "actorId": "r2zbd",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Sea Dragon IFV",
+            "role": "Amphibious carrier"
+          }
+        }
+      },
+      {
+        "id": "cnlynx",
+        "factionId": "china",
+        "name": "Lynx Command Scout",
+        "role": "Command scout",
+        "story": "A fast scout vehicle that carries the network forward and speeds every gun around it.",
+        "strengths": "Keep it near the main force so nearby Chinese units reload faster.",
+        "counterplay": "Lightly armored; kill the scout first and the formation loses its tempo.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2lynx",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china.yaml",
+            "name": "Lynx Command Scout",
+            "role": "Command scout"
+          },
+          "ra2": {
+            "actorId": "r2lynx",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china.yaml",
+            "name": "Lynx Command Scout",
+            "role": "Command scout"
+          }
+        }
+      },
+      {
+        "id": "cnmantis",
+        "factionId": "china",
+        "name": "Mantis Air Defense",
+        "role": "Mobile air defense",
+        "story": "A missile vehicle that keeps the network's armor safe from aircraft.",
+        "strengths": "Escort tanks and transports into contested airspace.",
+        "counterplay": "It cannot shoot ground targets; send armor or infantry straight at it.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2mantis",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china.yaml",
+            "name": "Mantis Air Defense",
+            "role": "Mobile air defense"
+          },
+          "ra2": {
+            "actorId": "r2mantis",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china.yaml",
+            "name": "Mantis Air Defense",
+            "role": "Mobile air defense"
+          }
+        }
+      },
+      {
+        "id": "cnphl",
+        "factionId": "china",
+        "name": "Longbow Rocket Artillery",
+        "role": "Rocket artillery",
+        "story": "A long-range rocket launcher that breaks up enemy formations before the armor arrives.",
+        "strengths": "Fire on clustered targets from behind a protected front line.",
+        "counterplay": "It has a long reload and a four-cell blind spot; flank it with fast units.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2phl",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Longbow Rocket Artillery",
+            "role": "Rocket artillery"
+          },
+          "ra2": {
+            "actorId": "r2phl",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Longbow Rocket Artillery",
+            "role": "Rocket artillery"
+          }
+        }
+      },
+      {
+        "id": "cncrane",
+        "factionId": "china",
+        "name": "Crane Airlift",
+        "role": "Air transport",
+        "story": "A transport helicopter that lifts six infantry over terrain the enemy thought was safe.",
+        "strengths": "Land infantry behind lines or on objectives the road cannot reach.",
+        "counterplay": "It shows on radar; cover likely landing zones with anti-air.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2crane",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Crane Airlift",
+            "role": "Air transport"
+          },
+          "ra2": {
+            "actorId": "r2crane",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Crane Airlift",
+            "role": "Air transport"
+          }
+        }
+      },
+      {
+        "id": "cnskyspear",
+        "factionId": "china",
+        "name": "Skyspear Interceptor",
+        "role": "Interceptor",
+        "story": "A fast fighter that clears the sky so the network's drones and transports can fly.",
+        "strengths": "Hunt enemy aircraft over your army and expensive air units.",
+        "counterplay": "It only fights in the air and must rearm; strike its airfield or bait it into anti-air.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2skyspear",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Skyspear Interceptor",
+            "role": "Interceptor"
+          },
+          "ra2": {
+            "actorId": "r2skyspear",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Skyspear Interceptor",
+            "role": "Interceptor"
+          }
+        }
+      },
+      {
+        "id": "cnkunlun",
+        "factionId": "china",
+        "name": "Kunlun Landing Ship",
+        "role": "Landing ship",
+        "story": "A heavy landing ship that carries infantry and vehicles to any shore.",
+        "strengths": "Move a full assault group across water in one trip.",
+        "counterplay": "Unarmed and slow; sink it before it reaches the beach.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2kunlun",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Kunlun Landing Ship",
+            "role": "Landing ship"
+          },
+          "ra2": {
+            "actorId": "r2kunlun",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Kunlun Landing Ship",
+            "role": "Landing ship"
+          }
+        }
+      },
+      {
+        "id": "cnluyang",
+        "factionId": "china",
+        "name": "Luyang Destroyer",
+        "role": "Fleet destroyer",
+        "story": "The fleet's anchor ship, with a naval gun above water and torpedoes below.",
+        "strengths": "Lead the fleet and hunt submarines with its sonar.",
+        "counterplay": "It needs an anti-air escort; attack it from the air.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2luyang",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Luyang Destroyer",
+            "role": "Fleet destroyer"
+          },
+          "ra2": {
+            "actorId": "r2luyang",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Luyang Destroyer",
+            "role": "Fleet destroyer"
+          }
+        }
+      },
+      {
+        "id": "cnhaiying",
+        "factionId": "china",
+        "name": "Haiying Missile Corvette",
+        "role": "Missile corvette",
+        "story": "A fast coastal missile ship that screens the fleet from aircraft and small craft.",
+        "strengths": "Escort larger ships and strike exposed vessels along the coast.",
+        "counterplay": "Light armor and no torpedoes; submarines and heavy ships beat it.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2haiying",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Haiying Missile Corvette",
+            "role": "Missile corvette"
+          },
+          "ra2": {
+            "actorId": "r2haiying",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Haiying Missile Corvette",
+            "role": "Missile corvette"
+          }
+        }
+      },
+      {
+        "id": "cnjiaolong",
+        "factionId": "china",
+        "name": "Jiaolong Submarine",
+        "role": "Attack submarine",
+        "story": "A fast submarine that hunts ships and other submarines unseen.",
+        "strengths": "Ambush enemy fleets and transports at sea.",
+        "counterplay": "Sonar ships and anti-submarine escorts find it; it cannot fire at land or air.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2jiaolong",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Jiaolong Submarine",
+            "role": "Attack submarine"
+          },
+          "ra2": {
+            "actorId": "r2jiaolong",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Jiaolong Submarine",
+            "role": "Attack submarine"
+          }
+        }
+      },
+      {
+        "id": "cnbastion",
+        "factionId": "china",
+        "name": "Bastion Autocannon",
+        "role": "Base defense",
+        "story": "A twin-autocannon turret that holds the base edge against infantry and light vehicles.",
+        "strengths": "Cover base approaches; network targeting improves its aim.",
+        "counterplay": "It needs power and loses to heavy armor and aircraft.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2bastion",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Bastion Autocannon",
+            "role": "Base defense"
+          },
+          "ra2": {
+            "actorId": "r2bastion",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Bastion Autocannon",
+            "role": "Base defense"
+          }
+        }
+      },
+      {
+        "id": "cnskyshield",
+        "factionId": "china",
+        "name": "Skyshield Battery",
+        "role": "Air-defense battery",
+        "story": "A long-range missile battery that closes the base's airspace.",
+        "strengths": "Protect the base and its production from air strikes.",
+        "counterplay": "It needs power and cannot shoot ground targets; take it out with armor or artillery.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2skyshield",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Skyshield Battery",
+            "role": "Air-defense battery"
+          },
+          "ra2": {
+            "actorId": "r2skyshield",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Skyshield Battery",
+            "role": "Air-defense battery"
+          }
+        }
+      },
+      {
+        "id": "cnspectrum",
+        "factionId": "china",
+        "name": "Spectrum Relay",
+        "role": "Targeting relay",
+        "story": "A powered relay that extends the network's sight and jams incoming missiles.",
+        "strengths": "Place it to detect hidden units and blunt enemy missile attacks.",
+        "counterplay": "Unarmed and fragile; shells and infantry are not stopped by its jammer.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2spectrum",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Spectrum Relay",
+            "role": "Targeting relay"
+          },
+          "ra2": {
+            "actorId": "r2spectrum",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/china-roster.yaml",
+            "name": "Spectrum Relay",
+            "role": "Targeting relay"
+          }
+        }
+      },
+      {
+        "id": "irbas",
+        "factionId": "iran",
+        "name": "Basij Rifleman",
+        "role": "Line infantry",
+        "story": "Cheap riflemen who form the first screen of a layered defense.",
+        "strengths": "Build many to hold ground and absorb the enemy's first push.",
+        "counterplay": "Splash damage, armor and aircraft cut through them quickly.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2basij",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Basij Rifleman",
+            "role": "Line infantry"
+          },
+          "ra2": {
+            "actorId": "r2basij",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Basij Rifleman",
+            "role": "Line infantry"
+          }
+        }
+      },
+      {
+        "id": "iratgm",
+        "factionId": "iran",
+        "name": "Toophan AT Team",
+        "role": "Anti-armor ambush",
+        "story": "An anti-tank team that hides and waits for armor to enter its range.",
+        "strengths": "Leave it still on approach routes; it conceals and fires faster when it does not move.",
+        "counterplay": "Detection and infantry find and beat it; avoid its two-cell blind spot.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2toophan",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Toophan AT Team",
+            "role": "Anti-armor ambush"
+          },
+          "ra2": {
+            "actorId": "r2toophan",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Toophan AT Team",
+            "role": "Anti-armor ambush"
+          }
+        }
+      },
+      {
+        "id": "irdc",
+        "factionId": "iran",
+        "name": "Drone Coordinator",
+        "role": "Drone coordinator",
+        "story": "The operator who ties Iran's drones and aircraft into one strike picture.",
+        "strengths": "Keep it behind the line to speed nearby Mohajer, Toufan and Azar reloads and spot cloaked units.",
+        "counterplay": "Fragile with a light carbine; hunt it down to slow the whole drone force.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2dronecontrol",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Drone Coordinator",
+            "role": "Drone coordinator"
+          },
+          "ra2": {
+            "actorId": "r2dronecontrol",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Drone Coordinator",
+            "role": "Drone coordinator"
+          }
+        }
+      },
+      {
+        "id": "shadowone",
+        "factionId": "iran",
+        "name": "Shadow One",
+        "role": "Stealth commando",
+        "story": "A single commando who hides while still and sabotages buildings at close range.",
+        "strengths": "Slip into the enemy base to kill infantry and sabotage key structures.",
+        "counterplay": "Detection, armor and aircraft counter it; guard your base with detectors.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2shadowone",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Shadow One",
+            "role": "Stealth commando"
+          },
+          "ra2": {
+            "actorId": "r2shadowone",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Shadow One",
+            "role": "Stealth commando"
+          }
+        }
+      },
+      {
+        "id": "irfajr",
+        "factionId": "iran",
+        "name": "Fajr Rocket Artillery",
+        "role": "Rocket artillery",
+        "story": "A rocket launcher that fires salvos from deep behind the defense.",
+        "strengths": "Park it to fire faster, and strike targets the drones have found.",
+        "counterplay": "It has a minimum range; rush it with fast units.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2fajr",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran.yaml",
+            "name": "Fajr Rocket Artillery",
+            "role": "Rocket artillery"
+          },
+          "ra2": {
+            "actorId": "r2fajr",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran.yaml",
+            "name": "Fajr Rocket Artillery",
+            "role": "Rocket artillery"
+          }
+        }
+      },
+      {
+        "id": "ircoast",
+        "factionId": "iran",
+        "name": "Coastal Missile Launcher",
+        "role": "Coastal missiles",
+        "story": "A mobile launcher that fires long-range missiles at ships and buildings.",
+        "strengths": "Deny the coast to enemy fleets and hit structures from range.",
+        "counterplay": "It cannot fire at tanks, infantry or aircraft; send a ground force at it.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2coast",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Coastal Missile Launcher",
+            "role": "Coastal missiles"
+          },
+          "ra2": {
+            "actorId": "r2coast",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Coastal Missile Launcher",
+            "role": "Coastal missiles"
+          }
+        }
+      },
+      {
+        "id": "irmohajer",
+        "factionId": "iran",
+        "name": "Mohajer Recon Drone",
+        "role": "Recon drone",
+        "story": "A drone that scouts for the artillery and adds light ground attack.",
+        "strengths": "Find targets for the Fajr and finish off weak units.",
+        "counterplay": "Anti-air shoots it down quickly.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2mohajer",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran.yaml",
+            "name": "Mohajer Recon Drone",
+            "role": "Recon drone"
+          },
+          "ra2": {
+            "actorId": "r2mohajer",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran.yaml",
+            "name": "Mohajer Recon Drone",
+            "role": "Recon drone"
+          }
+        }
+      },
+      {
+        "id": "irloiter",
+        "factionId": "iran",
+        "name": "Loiter Munition",
+        "role": "Loitering munition",
+        "story": "A one-way drone that dives onto a single high-value target.",
+        "strengths": "Spend it on exposed armor or costly buildings.",
+        "counterplay": "Anti-air intercepts it; it is lost after one attack.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2loiter",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Loiter Munition",
+            "role": "Loitering munition"
+          },
+          "ra2": {
+            "actorId": "r2loiter",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Loiter Munition",
+            "role": "Loitering munition"
+          }
+        }
+      },
+      {
+        "id": "irtoufan",
+        "factionId": "iran",
+        "name": "Toufan Gunship",
+        "role": "Rocket gunship",
+        "story": "A rocket gunship that tears into infantry and light vehicles.",
+        "strengths": "Raid infantry and light vehicles away from enemy anti-air.",
+        "counterplay": "Heavy tanks shrug it off and dedicated anti-air brings it down.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2toufan",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Toufan Gunship",
+            "role": "Rocket gunship"
+          },
+          "ra2": {
+            "actorId": "r2toufan",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Toufan Gunship",
+            "role": "Rocket gunship"
+          }
+        }
+      },
+      {
+        "id": "irazar",
+        "factionId": "iran",
+        "name": "Azar Strike Aircraft",
+        "role": "Strike aircraft",
+        "story": "A fast jet that strafes armor and buildings, built at the vehicle factory.",
+        "strengths": "Make fast passes on tanks and key buildings.",
+        "counterplay": "Long reload between passes; interceptors and anti-air punish it.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2azar",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Azar Strike Aircraft",
+            "role": "Strike aircraft"
+          },
+          "ra2": {
+            "actorId": "r2azar",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Azar Strike Aircraft",
+            "role": "Strike aircraft"
+          }
+        }
+      },
+      {
+        "id": "irpey",
+        "factionId": "iran",
+        "name": "Peykaap Missile Craft",
+        "role": "Missile boat",
+        "story": "A fast missile boat that hits and runs across the strait.",
+        "strengths": "Strike in groups, then pull back before the enemy fleet answers.",
+        "counterplay": "Light armor and no torpedoes; it loses sustained fights and cannot hit submarines.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2peykaap",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Peykaap Missile Craft",
+            "role": "Missile boat"
+          },
+          "ra2": {
+            "actorId": "r2peykaap",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Peykaap Missile Craft",
+            "role": "Missile boat"
+          }
+        }
+      },
+      {
+        "id": "irghadir",
+        "factionId": "iran",
+        "name": "Ghadir Submarine",
+        "role": "Ambush submarine",
+        "story": "A small submarine that waits concealed and torpedoes passing ships.",
+        "strengths": "Ambush fleets and transports, then slip back under.",
+        "counterplay": "It surfaces when it fires or is hit; sonar and escorts finish it.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2ghadir",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Ghadir Submarine",
+            "role": "Ambush submarine"
+          },
+          "ra2": {
+            "actorId": "r2ghadir",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Ghadir Submarine",
+            "role": "Ambush submarine"
+          }
+        }
+      },
+      {
+        "id": "irbunker",
+        "factionId": "iran",
+        "name": "Gun Bunker",
+        "role": "Base defense",
+        "story": "A cheap gun bunker that holds the base edge against infantry.",
+        "strengths": "Build several to cover infantry approaches.",
+        "counterplay": "Short range; armor and artillery outrange it, and it needs power.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2irbunker",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Gun Bunker",
+            "role": "Base defense"
+          },
+          "ra": {
+            "actorId": "r2irbunker",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Gun Bunker",
+            "role": "Base defense"
+          }
+        }
+      },
+      {
+        "id": "iraasite",
+        "factionId": "iran",
+        "name": "Raad AA Site",
+        "role": "Air-defense site",
+        "story": "A fixed missile site that fires three-missile salvos at aircraft.",
+        "strengths": "Cover the base and production from air attacks.",
+        "counterplay": "Its long reload leaves openings; strike again right after a salvo.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2iraasite",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Raad AA Site",
+            "role": "Air-defense site"
+          },
+          "ra": {
+            "actorId": "r2iraasite",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Raad AA Site",
+            "role": "Air-defense site"
+          }
+        }
+      },
+      {
+        "id": "irdenial",
+        "factionId": "iran",
+        "name": "Denial Missile Battery",
+        "role": "Missile battery",
+        "story": "A fixed battery that fires long-range missiles at armor and ships.",
+        "strengths": "Cover coasts and roads where enemy armor or ships must pass.",
+        "counterplay": "Infantry and artillery beat it; stay inside its three-cell blind spot.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2ircoast",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Denial Missile Battery",
+            "role": "Missile battery"
+          },
+          "ra": {
+            "actorId": "r2ircoast",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/iran-roster.yaml",
+            "name": "Denial Missile Battery",
+            "role": "Missile battery"
+          }
+        }
+      },
+      {
+        "id": "trrifle",
+        "factionId": "turkey",
+        "name": "Mechanized Rifleman",
+        "role": "Line infantry",
+        "story": "Burst-fire riflemen who fight best beside their carriers.",
+        "strengths": "Keep them near an Aras-8 or Deniz Kaplan for more damage and speed.",
+        "counterplay": "Armor and aircraft beat them; separate them from their carriers.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2trrifle",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Mechanized Rifleman",
+            "role": "Line infantry"
+          },
+          "ra2": {
+            "actorId": "r2trrifle",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Mechanized Rifleman",
+            "role": "Line infantry"
+          }
+        }
+      },
+      {
+        "id": "trat",
+        "factionId": "turkey",
+        "name": "Portable AT Specialist",
+        "role": "Anti-armor ambush",
+        "story": "An anti-tank specialist who hides when still and waits for armor.",
+        "strengths": "Place on approach routes to ambush tanks.",
+        "counterplay": "Infantry and aircraft beat it; firing or moving gives it away.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2trat",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Portable AT Specialist",
+            "role": "Anti-armor ambush"
+          },
+          "ra2": {
+            "actorId": "r2trat",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Portable AT Specialist",
+            "role": "Anti-armor ambush"
+          }
+        }
+      },
+      {
+        "id": "trdroneop",
+        "factionId": "turkey",
+        "name": "Forward Drone Operator",
+        "role": "Target marker",
+        "story": "A drone operator who marks targets so the whole force hits them harder.",
+        "strengths": "Mark enemy ground targets for 20% more damage and spot cloaked units.",
+        "counterplay": "It deals no damage itself; kill it before its marks land.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2trdroneop",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Forward Drone Operator",
+            "role": "Target marker"
+          },
+          "ra2": {
+            "actorId": "r2trdroneop",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Forward Drone Operator",
+            "role": "Target marker"
+          }
+        }
+      },
+      {
+        "id": "greywolf",
+        "factionId": "turkey",
+        "name": "Grey Wolf",
+        "role": "Elite commander",
+        "story": "A single elite commando who conceals and speeds up the infantry around him.",
+        "strengths": "Stay with infantry groups to shorten their reloads.",
+        "counterplay": "Only one can exist and it cannot demolish; detection and armor beat it.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2greywolf",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Grey Wolf",
+            "role": "Elite commander"
+          },
+          "ra2": {
+            "actorId": "r2greywolf",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Grey Wolf",
+            "role": "Elite commander"
+          }
+        }
+      },
+      {
+        "id": "aras8",
+        "factionId": "turkey",
+        "name": "Aras-8 Infantry Carrier",
+        "role": "Infantry carrier",
+        "story": "A fast armored carrier for five infantry that makes its riders fight harder.",
+        "strengths": "Move infantry quickly and fight beside them for the firepower bonus.",
+        "counterplay": "Its autocannon is light; tanks and anti-armor teams beat it.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2aras",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Aras-8 Infantry Carrier",
+            "role": "Infantry carrier"
+          },
+          "ra2": {
+            "actorId": "r2aras",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Aras-8 Infantry Carrier",
+            "role": "Infantry carrier"
+          }
+        }
+      },
+      {
+        "id": "gokkalkan",
+        "factionId": "turkey",
+        "name": "Gokkalkan Air Defense",
+        "role": "Mobile air defense",
+        "story": "A missile vehicle that keeps aircraft off the armored spearhead.",
+        "strengths": "Escort tanks and transports.",
+        "counterplay": "It cannot fire at ground targets; attack it with armor.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2gokkalkan",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Gokkalkan Air Defense",
+            "role": "Mobile air defense"
+          },
+          "ra2": {
+            "actorId": "r2gokkalkan",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Gokkalkan Air Defense",
+            "role": "Mobile air defense"
+          }
+        }
+      },
+      {
+        "id": "yildirim",
+        "factionId": "turkey",
+        "name": "Yildirim Howitzer",
+        "role": "Howitzer",
+        "story": "A long-range howitzer that shells enemy positions ahead of the advance.",
+        "strengths": "Soften defenses from behind the armor.",
+        "counterplay": "It has a minimum range and weak armor; it needs an escort.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2yildirim",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey.yaml",
+            "name": "Yildirim Howitzer",
+            "role": "Howitzer"
+          },
+          "ra2": {
+            "actorId": "r2yildirim",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey.yaml",
+            "name": "Yildirim Howitzer",
+            "role": "Howitzer"
+          }
+        }
+      },
+      {
+        "id": "denizkaplan",
+        "factionId": "turkey",
+        "name": "Deniz Kaplan Amphibious Carrier",
+        "role": "Amphibious carrier",
+        "story": "An armed amphibious carrier that brings five infantry across water.",
+        "strengths": "Land infantry from the water where the enemy does not expect them.",
+        "counterplay": "It cannot carry vehicles and is exposed while unloading on shore.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2deniz",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Deniz Kaplan Amphibious Carrier",
+            "role": "Amphibious carrier"
+          },
+          "ra2": {
+            "actorId": "r2deniz",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Deniz Kaplan Amphibious Carrier",
+            "role": "Amphibious carrier"
+          }
+        }
+      },
+      {
+        "id": "sancak",
+        "factionId": "turkey",
+        "name": "Sancak Support Vehicle",
+        "role": "Protective support",
+        "story": "A support vehicle that shields nearby troops and spots hidden units.",
+        "strengths": "Keep it in the middle of the force so nearby units take 15% less damage.",
+        "counterplay": "Kill it first and the whole formation becomes easier to hurt.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2sancak",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey.yaml",
+            "name": "Sancak Support Vehicle",
+            "role": "Protective support"
+          },
+          "ra2": {
+            "actorId": "r2sancak",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey.yaml",
+            "name": "Sancak Support Vehicle",
+            "role": "Protective support"
+          }
+        }
+      },
+      {
+        "id": "turnaah",
+        "factionId": "turkey",
+        "name": "Turna-AH Gunship",
+        "role": "Attack helicopter",
+        "story": "An armored attack helicopter with twin anti-armor missiles.",
+        "strengths": "Hunt tanks from the air.",
+        "counterplay": "Anti-air brings it down; it lands when idle.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2turna",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Turna-AH Gunship",
+            "role": "Attack helicopter"
+          },
+          "ra2": {
+            "actorId": "r2turna",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Turna-AH Gunship",
+            "role": "Attack helicopter"
+          }
+        }
+      },
+      {
+        "id": "sahinx",
+        "factionId": "turkey",
+        "name": "Sahin-X Interceptor",
+        "role": "Interceptor",
+        "story": "A fast fighter that wins the air for the spearhead.",
+        "strengths": "Clear enemy aircraft over your army.",
+        "counterplay": "It only hits air targets and must rearm at the airfield.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2sahin",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Sahin-X Interceptor",
+            "role": "Interceptor"
+          },
+          "ra2": {
+            "actorId": "r2sahin",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Sahin-X Interceptor",
+            "role": "Interceptor"
+          }
+        }
+      },
+      {
+        "id": "poyraz",
+        "factionId": "turkey",
+        "name": "Poyraz Patrol Craft",
+        "role": "Patrol craft",
+        "story": "A cheap, fast patrol boat that scouts the coast.",
+        "strengths": "Find and chase light boats and spot submarines.",
+        "counterplay": "It needs an Ege against submarines and loses to bigger ships.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2poyraz",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Poyraz Patrol Craft",
+            "role": "Patrol craft"
+          },
+          "ra2": {
+            "actorId": "r2poyraz",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Poyraz Patrol Craft",
+            "role": "Patrol craft"
+          }
+        }
+      },
+      {
+        "id": "ege",
+        "factionId": "turkey",
+        "name": "Ege Missile Corvette",
+        "role": "Missile corvette",
+        "story": "A fast corvette with anti-ship missiles and depth charges.",
+        "strengths": "Hunt submarines and strike enemy ships.",
+        "counterplay": "Aircraft are its weakness.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2ege",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Ege Missile Corvette",
+            "role": "Missile corvette"
+          },
+          "ra2": {
+            "actorId": "r2ege",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Ege Missile Corvette",
+            "role": "Missile corvette"
+          }
+        }
+      },
+      {
+        "id": "marmara",
+        "factionId": "turkey",
+        "name": "Marmara Frigate",
+        "role": "Frigate",
+        "story": "A heavy frigate with a long-range gun and area air defense.",
+        "strengths": "Bombard the shore and cover the fleet from aircraft.",
+        "counterplay": "Slow and expensive; submarines are its main danger.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2marmara",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Marmara Frigate",
+            "role": "Frigate"
+          },
+          "ra2": {
+            "actorId": "r2marmara",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Marmara Frigate",
+            "role": "Frigate"
+          }
+        }
+      },
+      {
+        "id": "hisar",
+        "factionId": "turkey",
+        "name": "Hisar Sentry Turret",
+        "role": "Base defense",
+        "story": "A twin-gun sentry turret that guards against infantry.",
+        "strengths": "Cover infantry approaches to the base.",
+        "counterplay": "It needs power; heavy armor and aircraft beat it.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2hisar",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Hisar Sentry Turret",
+            "role": "Base defense"
+          },
+          "ra": {
+            "actorId": "r2hisar",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Hisar Sentry Turret",
+            "role": "Base defense"
+          }
+        }
+      },
+      {
+        "id": "siper",
+        "factionId": "turkey",
+        "name": "Siper Air-Defense Battery",
+        "role": "Air-defense battery",
+        "story": "A long-range missile battery that closes the sky over the base.",
+        "strengths": "Protect the base from aircraft.",
+        "counterplay": "It needs radar and power and cannot fire at ground targets.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2siper",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Siper Air-Defense Battery",
+            "role": "Air-defense battery"
+          },
+          "ra": {
+            "actorId": "r2siper",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Siper Air-Defense Battery",
+            "role": "Air-defense battery"
+          }
+        }
+      },
+      {
+        "id": "boran",
+        "factionId": "turkey",
+        "name": "Boran Anti-Armor Turret",
+        "role": "Anti-armor turret",
+        "story": "A heavy cannon turret that stops vehicles and ships.",
+        "strengths": "Guard roads and shores where armor and ships approach.",
+        "counterplay": "It is weak up close and cannot fire at aircraft.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2boran",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Boran Anti-Armor Turret",
+            "role": "Anti-armor turret"
+          },
+          "ra": {
+            "actorId": "r2boran",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
+            "name": "Boran Anti-Armor Turret",
+            "role": "Anti-armor turret"
+          }
+        }
+      },
+      {
+        "id": "saat",
+        "factionId": "saudi-arabia",
+        "name": "ATGM Team",
+        "role": "Anti-armor team",
+        "story": "A guided-missile team that kills armor from long range.",
+        "strengths": "Fire on laser-marked tanks for extra damage.",
+        "counterplay": "Slow and weak against infantry; close in on it.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2saat",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "ATGM Team",
+            "role": "Anti-armor team"
+          },
+          "ra2": {
+            "actorId": "r2saat",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "ATGM Team",
+            "role": "Anti-armor team"
+          }
+        }
+      },
+      {
+        "id": "sajtac",
+        "factionId": "saudi-arabia",
+        "name": "Saudi JTAC",
+        "role": "Laser designator",
+        "story": "A forward controller who laser-marks targets for Saudi guided weapons.",
+        "strengths": "Mark targets so Saudi missiles, shells and rockets hit them harder.",
+        "counterplay": "It deals no damage; take it out before it marks your force.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2sajtac",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "Saudi JTAC",
+            "role": "Laser designator"
+          },
+          "ra2": {
+            "actorId": "r2sajtac",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "Saudi JTAC",
+            "role": "Laser designator"
+          }
+        }
+      },
+      {
+        "id": "falcon1",
+        "factionId": "saudi-arabia",
+        "name": "Falcon One",
+        "role": "Elite commando",
+        "story": "A single commando with a silenced rifle, explosives and an air strike on call.",
+        "strengths": "Raid key targets and call an F-15SA strike every 72 seconds.",
+        "counterplay": "Only one can exist; armor and aircraft beat it.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2falcon",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "Falcon One",
+            "role": "Elite commando"
+          },
+          "ra2": {
+            "actorId": "r2falcon",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "Falcon One",
+            "role": "Elite commando"
+          }
+        }
+      },
+      {
+        "id": "bradley",
+        "factionId": "saudi-arabia",
+        "name": "Bradley IFV",
+        "role": "Infantry carrier",
+        "story": "A tracked carrier for five infantry, with a cannon and a TOW launcher.",
+        "strengths": "Carry infantry behind the tanks and fire missiles at armor.",
+        "counterplay": "Light armor; keep it out of the front line.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2bradley",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi.yaml",
+            "name": "Bradley IFV",
+            "role": "Infantry carrier"
+          },
+          "ra": {
+            "actorId": "r2bradley",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi.yaml",
+            "name": "Bradley IFV",
+            "role": "Infantry carrier"
+          }
+        }
+      },
+      {
+        "id": "sads",
+        "factionId": "saudi-arabia",
+        "name": "Mobile Air Defense System",
+        "role": "Mobile air defense",
+        "story": "A radar-guided launcher that intercepts aircraft from long range.",
+        "strengths": "Cover the armored force from air attack with its extended sight.",
+        "counterplay": "It cannot fire at ground targets and needs radar.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2sads",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi.yaml",
+            "name": "Mobile Air Defense System",
+            "role": "Mobile air defense"
+          },
+          "ra2": {
+            "actorId": "r2sads",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi.yaml",
+            "name": "Mobile Air Defense System",
+            "role": "Mobile air defense"
+          }
+        }
+      },
+      {
+        "id": "caesar",
+        "factionId": "saudi-arabia",
+        "name": "CAESAR Howitzer",
+        "role": "Howitzer",
+        "story": "A fast wheeled howitzer whose shells hit laser-marked targets harder.",
+        "strengths": "Shell targets your JTAC has marked from behind the front.",
+        "counterplay": "It has a minimum range and must turn to fire; it needs an escort.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2caesar",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi.yaml",
+            "name": "CAESAR Howitzer",
+            "role": "Howitzer"
+          },
+          "ra": {
+            "actorId": "r2caesar",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi.yaml",
+            "name": "CAESAR Howitzer",
+            "role": "Howitzer"
+          }
+        }
+      },
+      {
+        "id": "ah64sa",
+        "factionId": "saudi-arabia",
+        "name": "AH-64E Apache",
+        "role": "Attack helicopter",
+        "story": "An attack helicopter with a chain gun and anti-armor rockets.",
+        "strengths": "Hunt laser-marked armor for extra damage.",
+        "counterplay": "Anti-air is its main threat.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2ah64sa",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "AH-64E Apache",
+            "role": "Attack helicopter"
+          },
+          "ra2": {
+            "actorId": "r2ah64sa",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "AH-64E Apache",
+            "role": "Attack helicopter"
+          }
+        }
+      },
+      {
+        "id": "f15sa",
+        "factionId": "saudi-arabia",
+        "name": "F-15SA Eagle",
+        "role": "Multirole fighter",
+        "story": "A multirole jet with air-to-air missiles and guided strike missiles.",
+        "strengths": "Win the air and strike key ground targets.",
+        "counterplay": "It must return to rearm; interceptors and anti-air punish it.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2f15sa",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "F-15SA Eagle",
+            "role": "Multirole fighter"
+          },
+          "ra2": {
+            "actorId": "r2f15sa",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "F-15SA Eagle",
+            "role": "Multirole fighter"
+          }
+        }
+      },
+      {
+        "id": "sadiq",
+        "factionId": "saudi-arabia",
+        "name": "Al Sadiq Fast Interceptor",
+        "role": "Patrol craft",
+        "story": "A fast patrol boat that hunts small boats and spots submarines.",
+        "strengths": "Clear light boats and screen the fleet.",
+        "counterplay": "Heavy ships outgun it.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2sadiq",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "Al Sadiq Fast Interceptor",
+            "role": "Patrol craft"
+          },
+          "ra": {
+            "actorId": "r2sadiq",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "Al Sadiq Fast Interceptor",
+            "role": "Patrol craft"
+          }
+        }
+      },
+      {
+        "id": "riyadh",
+        "factionId": "saudi-arabia",
+        "name": "Al Riyadh Frigate",
+        "role": "Multirole frigate",
+        "story": "A frigate with a gun, close-in air defense, depth charges and missile interceptors.",
+        "strengths": "Anchor the fleet; deploy its radar to see further and stop missiles.",
+        "counterplay": "Its radar reveals it; mass attacks can empty its interceptors.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2riyadh",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "Al Riyadh Frigate",
+            "role": "Multirole frigate"
+          },
+          "ra": {
+            "actorId": "r2riyadh",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "Al Riyadh Frigate",
+            "role": "Multirole frigate"
+          }
+        }
+      },
+      {
+        "id": "jubail",
+        "factionId": "saudi-arabia",
+        "name": "Al Jubail Support Ship",
+        "role": "Support ship",
+        "story": "An unarmed supply ship that repairs Saudi ships and reloads frigate interceptors.",
+        "strengths": "Keep it behind the fleet to repair and rearm.",
+        "counterplay": "It is unarmed; sink it to wear down the fleet.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2jubail",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "Al Jubail Support Ship",
+            "role": "Support ship"
+          },
+          "ra": {
+            "actorId": "r2jubail",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "Al Jubail Support Ship",
+            "role": "Support ship"
+          }
+        }
+      },
+      {
+        "id": "saguard",
+        "factionId": "saudi-arabia",
+        "name": "Guard Tower",
+        "role": "Base defense",
+        "story": "A machine-gun tower that holds the base against infantry.",
+        "strengths": "Cover infantry approaches.",
+        "counterplay": "It needs power; armor and aircraft beat it.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2saguard",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "Guard Tower",
+            "role": "Base defense"
+          },
+          "ra": {
+            "actorId": "r2saguard",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "Guard Tower",
+            "role": "Base defense"
+          }
+        }
+      },
+      {
+        "id": "sapatriot",
+        "factionId": "saudi-arabia",
+        "name": "Patriot Battery",
+        "role": "Air-defense battery",
+        "story": "The longest-range air defense in the force.",
+        "strengths": "Protect the base from aircraft and incoming strikes.",
+        "counterplay": "It needs radar and power and cannot fire at ground targets.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2sapatriot",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "Patriot Battery",
+            "role": "Air-defense battery"
+          },
+          "ra": {
+            "actorId": "r2sapatriot",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "Patriot Battery",
+            "role": "Air-defense battery"
+          }
+        }
+      },
+      {
+        "id": "satow",
+        "factionId": "saudi-arabia",
+        "name": "TOW Emplacement",
+        "role": "Anti-armor emplacement",
+        "story": "A guided-missile emplacement that stops vehicles and ships.",
+        "strengths": "Guard roads and shores where armor approaches.",
+        "counterplay": "It has a two-cell blind spot and needs radar and power.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2satow",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "TOW Emplacement",
+            "role": "Anti-armor emplacement"
+          },
+          "ra": {
+            "actorId": "r2satow",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/saudi-roster.yaml",
+            "name": "TOW Emplacement",
+            "role": "Anti-armor emplacement"
+          }
+        }
+      },
+      {
+        "id": "ymr",
+        "factionId": "yemen",
+        "name": "Mountain Rifleman",
+        "role": "Ambush infantry",
+        "story": "Cheap riflemen who hide in the hills and fire from cover.",
+        "strengths": "Hold still to stay camouflaged and ambush passing infantry.",
+        "counterplay": "Armor and aircraft beat them; firing or moving reveals them.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2ymr",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
+            "name": "Mountain Rifleman",
+            "role": "Ambush infantry"
+          },
+          "ra2": {
+            "actorId": "r2ymr",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
+            "name": "Mountain Rifleman",
+            "role": "Ambush infantry"
+          }
+        }
+      },
+      {
+        "id": "yrpg",
+        "factionId": "yemen",
+        "name": "RPG Hunter",
+        "role": "Anti-armor infantry",
+        "story": "Short-range rocket teams that fight better when a drone spotter guides them.",
+        "strengths": "Keep a Drone Spotter nearby for more range and faster reloads.",
+        "counterplay": "Infantry and aircraft beat them; kill the spotter first.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2yrpg",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
+            "name": "RPG Hunter",
+            "role": "Anti-armor infantry"
+          },
+          "ra2": {
+            "actorId": "r2yrpg",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
+            "name": "RPG Hunter",
+            "role": "Anti-armor infantry"
+          }
+        }
+      },
+      {
+        "id": "yspot",
+        "factionId": "yemen",
+        "name": "Drone Spotter",
+        "role": "Drone spotter",
+        "story": "A spotter who flies a small drone to see far and guide rockets and missiles.",
+        "strengths": "Guide RPG Hunters and missile trucks, and spot cloaked units.",
+        "counterplay": "Weak in a fight; it needs radar and loses to any direct attack.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2yspot",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
+            "name": "Drone Spotter",
+            "role": "Drone spotter"
+          },
+          "ra2": {
+            "actorId": "r2yspot",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
+            "name": "Drone Spotter",
+            "role": "Drone spotter"
+          }
+        }
+      },
+      {
+        "id": "wadighost",
+        "factionId": "yemen",
+        "name": "Wadi Ghost",
+        "role": "Infiltrator",
+        "story": "A single infiltrator who stays hidden even while moving, carrying explosives.",
+        "strengths": "Slip into the enemy base and plant charges on key buildings.",
+        "counterplay": "Only one can exist; detection reveals it.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2wadighost",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
+            "name": "Wadi Ghost",
+            "role": "Infiltrator"
+          },
+          "ra2": {
+            "actorId": "r2wadighost",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
+            "name": "Wadi Ghost",
+            "role": "Infiltrator"
+          }
+        }
+      },
+      {
+        "id": "ytechrr",
+        "factionId": "yemen",
+        "name": "Recoilless Technical",
+        "role": "Anti-armor raider",
+        "story": "A fast pickup with a recoilless rifle that hits armor hard.",
+        "strengths": "Strike tanks from the side, then drive away.",
+        "counterplay": "It has almost no armor; anything that hits it kills it.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2ytechrr",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen.yaml",
+            "name": "Recoilless Technical",
+            "role": "Anti-armor raider"
+          },
+          "ra": {
+            "actorId": "r2ytechrr",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen.yaml",
+            "name": "Recoilless Technical",
+            "role": "Anti-armor raider"
+          }
+        }
+      },
+      {
+        "id": "yzu",
+        "factionId": "yemen",
+        "name": "ZU-23 Technical",
+        "role": "Mobile air defense",
+        "story": "A pickup with twin cannons that keeps aircraft away.",
+        "strengths": "Escort the force against helicopters and drones.",
+        "counterplay": "Light armor and no ground attack.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2yzu",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen.yaml",
+            "name": "ZU-23 Technical",
+            "role": "Mobile air defense"
+          },
+          "ra": {
+            "actorId": "r2yzu",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen.yaml",
+            "name": "ZU-23 Technical",
+            "role": "Mobile air defense"
+          }
+        }
+      },
+      {
+        "id": "ymlr",
+        "factionId": "yemen",
+        "name": "Mobile Missile Launcher",
+        "role": "Missile launcher",
+        "story": "A missile truck that fires from far away, guided by drone spotters.",
+        "strengths": "Strike from long range; drone guidance adds range and speeds reloads.",
+        "counterplay": "It has a five-cell blind spot and a long reload; rush it.",
+        "assetIds": [],
+        "variants": {
+          "ra": {
+            "actorId": "r2ymlr",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen.yaml",
+            "name": "Mobile Missile Launcher",
+            "role": "Missile launcher"
+          },
+          "ra2": {
+            "actorId": "r2ymlr",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen.yaml",
+            "name": "Mobile Missile Launcher",
+            "role": "Missile launcher"
+          }
+        }
+      },
+      {
+        "id": "sahaab",
+        "factionId": "yemen",
+        "name": "Sahaab USV",
+        "role": "Explosive drone boat",
+        "story": "A cheap explosive drone boat that rams enemy ships.",
+        "strengths": "Send several at once inside a surveillance link.",
+        "counterplay": "Fast patrol craft destroy it; it cannot move outside a link.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2sahaab",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
+            "name": "Sahaab USV",
+            "role": "Explosive drone boat"
+          },
+          "ra": {
+            "actorId": "r2sahaab",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
+            "name": "Sahaab USV",
+            "role": "Explosive drone boat"
+          }
+        }
+      },
+      {
+        "id": "hodeidah",
+        "factionId": "yemen",
+        "name": "Hodeidah Missile Craft",
+        "role": "Missile craft",
+        "story": "A coastal craft that fires anti-ship and shore missiles.",
+        "strengths": "Fire inside a surveillance link for more range and damage.",
+        "counterplay": "Firing reveals it for eight seconds; strike back fast.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2hodeidah",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
+            "name": "Hodeidah Missile Craft",
+            "role": "Missile craft"
+          },
+          "ra": {
+            "actorId": "r2hodeidah",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
+            "name": "Hodeidah Missile Craft",
+            "role": "Missile craft"
+          }
+        }
+      },
+      {
+        "id": "mokha",
+        "factionId": "yemen",
+        "name": "Mokha Surveillance Craft",
+        "role": "Surveillance craft",
+        "story": "A craft that links drone boats and coordinates missile fire.",
+        "strengths": "Deploy its radar to link boats across fourteen cells and find submarines.",
+        "counterplay": "Its radar reveals it; sink it to cut the link.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2mokha",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
+            "name": "Mokha Surveillance Craft",
+            "role": "Surveillance craft"
+          },
+          "ra": {
+            "actorId": "r2mokha",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
+            "name": "Mokha Surveillance Craft",
+            "role": "Surveillance craft"
+          }
+        }
+      },
+      {
+        "id": "ybunker",
+        "factionId": "yemen",
+        "name": "Mountain Bunker",
+        "role": "Camouflaged bunker",
+        "story": "A hidden machine-gun nest in the hills.",
+        "strengths": "Hide it on infantry approaches for surprise fire.",
+        "counterplay": "Firing, damage or low power reveal it; armor beats it.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2ybunker",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
+            "name": "Mountain Bunker",
+            "role": "Camouflaged bunker"
+          },
+          "ra": {
+            "actorId": "r2ybunker",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
+            "name": "Mountain Bunker",
+            "role": "Camouflaged bunker"
+          }
+        }
+      },
+      {
+        "id": "yzunest",
+        "factionId": "yemen",
+        "name": "ZU-23 Nest",
+        "role": "Air-defense nest",
+        "story": "A twin-cannon nest that guards the base from aircraft.",
+        "strengths": "Protect the base from helicopters and drones.",
+        "counterplay": "It needs radar and power and cannot fire at ground targets.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2yzunest",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
+            "name": "ZU-23 Nest",
+            "role": "Air-defense nest"
+          },
+          "ra": {
+            "actorId": "r2yzunest",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
+            "name": "ZU-23 Nest",
+            "role": "Air-defense nest"
+          }
+        }
+      },
+      {
+        "id": "ycoastal",
+        "factionId": "yemen",
+        "name": "Coastal Missile Battery",
+        "role": "Coastal missile battery",
+        "story": "A hidden battery that fires missiles at ships and vehicles.",
+        "strengths": "Cover the coast; surveillance links add range.",
+        "counterplay": "Firing reveals it; stay inside its three-cell blind spot.",
+        "assetIds": [],
+        "variants": {
+          "ra2": {
+            "actorId": "r2ycoastal",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
+            "name": "Coastal Missile Battery",
+            "role": "Coastal missile battery"
+          },
+          "ra": {
+            "actorId": "r2ycoastal",
+            "repository": "mod",
+            "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
+            "name": "Coastal Missile Battery",
+            "role": "Coastal missile battery"
+          }
+        }
       }
     ],
     "assetPolicy": {
@@ -2029,14 +4054,14 @@
     "sources": {
       "ra2": {
         "commit": "b6794bd228b52bed0433a24c069e3949223d10eb",
-        "snapshotSha256": "c86feeea34677ca146c7cd6b3530ab4ca7a96f5a9d7a13578fdc9b34fe940225",
+        "snapshotSha256": "95e1b679cd2d22ca24b81196ab41a282d7b3144188fda131bb64764ec852a7c1",
         "sourceIdentity": "cb3614f9c846f2142c0e44e089316955e55d9eacd5b05b944f581a46e75f00a1",
         "profile": "rtsai",
         "grid": "RectangularIsometric"
       },
       "ra": {
         "commit": "b6794bd228b52bed0433a24c069e3949223d10eb",
-        "snapshotSha256": "c86feeea34677ca146c7cd6b3530ab4ca7a96f5a9d7a13578fdc9b34fe940225",
+        "snapshotSha256": "95e1b679cd2d22ca24b81196ab41a282d7b3144188fda131bb64764ec852a7c1",
         "sourceIdentity": "cb3614f9c846f2142c0e44e089316955e55d9eacd5b05b944f581a46e75f00a1",
         "profile": "rtsai-topdown",
         "grid": "Rectangular"

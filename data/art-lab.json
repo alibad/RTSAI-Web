@@ -3693,7 +3693,7 @@
     "infantry/r2cnportable.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/china-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "cnportable",
    "generator": []
   },
   "r2cnnetwork": {
@@ -4111,7 +4111,7 @@
     "infantry/r2cnnetwork.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/china-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "cnnetwork",
    "generator": []
   },
   "r2redspear": {
@@ -4529,7 +4529,7 @@
     "infantry/r2redspear.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/china-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "redspear",
    "generator": []
   },
   "r2qilin": {
@@ -4991,7 +4991,7 @@
     "vehicles/r2zbd.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/china-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "cnzbd",
    "generator": []
   },
   "r2lynx": {
@@ -5222,7 +5222,7 @@
     "vehicles/r2lynx.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/china.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "cnlynx",
    "generator": []
   },
   "r2mantis": {
@@ -5504,7 +5504,7 @@
     "vehicles/r2mantis.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/china.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "cnmantis",
    "generator": []
   },
   "r2phl": {
@@ -5727,7 +5727,7 @@
     "vehicles/r2phl.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/china-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "cnphl",
    "generator": []
   },
   "r2skyspear": {
@@ -5936,7 +5936,7 @@
     "vehicles/r2skyspear.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/china-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "cnskyspear",
    "generator": []
   },
   "r2cloud": {
@@ -6310,7 +6310,7 @@
     "vehicles/r2crane.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/china-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "cncrane",
    "generator": []
   },
   "r2kunlun": {
@@ -6506,7 +6506,7 @@
     "vehicles/r2kunlun.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/china-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "cnkunlun",
    "generator": []
   },
   "r2luyang": {
@@ -6737,7 +6737,7 @@
     "vehicles/r2luyang.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/china-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "cnluyang",
    "generator": []
   },
   "r2haiying": {
@@ -6995,7 +6995,7 @@
     "vehicles/r2haiying.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/china-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "cnhaiying",
    "generator": []
   },
   "r2jiaolong": {
@@ -7191,7 +7191,7 @@
     "vehicles/r2jiaolong.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/china-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "cnjiaolong",
    "generator": []
   },
   "r2haiwang": {
@@ -7721,7 +7721,7 @@
     "icons/r2bastion.png"
    ],
    "definedIn": "mods/rtsai/modern-factions/china-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "cnbastion",
    "generator": []
   },
   "r2skyshield": {
@@ -8055,7 +8055,7 @@
     "icons/r2skyshield.png"
    ],
    "definedIn": "mods/rtsai/modern-factions/china-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "cnskyshield",
    "generator": []
   },
   "r2spectrum": {
@@ -8296,7 +8296,7 @@
     "icons/r2spectrum.png"
    ],
    "definedIn": "mods/rtsai/modern-factions/china-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "cnspectrum",
    "generator": []
   },
   "r2basij": {
@@ -8714,7 +8714,7 @@
     "infantry/r2basij.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/iran-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "irbas",
    "generator": []
   },
   "r2toophan": {
@@ -9132,7 +9132,7 @@
     "infantry/r2toophan.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/iran-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "iratgm",
    "generator": []
   },
   "r2dronecontrol": {
@@ -9550,7 +9550,7 @@
     "infantry/r2dronecontrol.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/iran-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "irdc",
    "generator": []
   },
   "r2shadowone": {
@@ -9968,7 +9968,7 @@
     "infantry/r2shadowone.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/iran-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "shadowone",
    "generator": []
   },
   "r2karrar": {
@@ -10739,7 +10739,7 @@
     "vehicles/r2fajr.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/iran.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "irfajr",
    "generator": []
   },
   "r2coast": {
@@ -10997,7 +10997,7 @@
     "vehicles/r2coast.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/iran-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "ircoast",
    "generator": []
   },
   "r2mohajer": {
@@ -11149,7 +11149,7 @@
     "vehicles/r2mohajer.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/iran.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "irmohajer",
    "generator": []
   },
   "r2loiter": {
@@ -11355,7 +11355,7 @@
     "vehicles/r2loiter.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/iran-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "irloiter",
    "generator": []
   },
   "r2toufan": {
@@ -11614,7 +11614,7 @@
     "vehicles/r2toufan.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/iran-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "irtoufan",
    "generator": []
   },
   "r2azar": {
@@ -11823,7 +11823,7 @@
     "vehicles/r2azar.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/iran-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "irazar",
    "generator": []
   },
   "r2peykaap": {
@@ -12081,7 +12081,7 @@
     "vehicles/r2peykaap.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/iran-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "irpey",
    "generator": []
   },
   "r2ghadir": {
@@ -12277,7 +12277,7 @@
     "vehicles/r2ghadir.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/iran-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "irghadir",
    "generator": []
   },
   "r2irbunker": {
@@ -12526,7 +12526,7 @@
     "icons/r2irbunker.png"
    ],
    "definedIn": "mods/rtsai/modern-factions/iran-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "irbunker",
    "generator": []
   },
   "r2iraasite": {
@@ -12860,7 +12860,7 @@
     "icons/r2iraasite.png"
    ],
    "definedIn": "mods/rtsai/modern-factions/iran-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "iraasite",
    "generator": []
   },
   "r2ircoast": {
@@ -13194,7 +13194,7 @@
     "icons/r2ircoast.png"
    ],
    "definedIn": "mods/rtsai/modern-factions/iran-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "irdenial",
    "generator": []
   },
   "r2trrifle": {
@@ -13612,7 +13612,7 @@
     "infantry/r2trrifle.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/turkey-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "trrifle",
    "generator": []
   },
   "r2trat": {
@@ -14030,7 +14030,7 @@
     "infantry/r2trat.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/turkey-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "trat",
    "generator": []
   },
   "r2trdroneop": {
@@ -14448,7 +14448,7 @@
     "infantry/r2trdroneop.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/turkey-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "trdroneop",
    "generator": []
   },
   "r2greywolf": {
@@ -14866,7 +14866,7 @@
     "infantry/r2greywolf.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/turkey-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "greywolf",
    "generator": []
   },
   "r2aras": {
@@ -15097,7 +15097,7 @@
     "vehicles/turkey-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/turkey-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "aras8",
    "generator": []
   },
   "r2bozkir": {
@@ -15586,7 +15586,7 @@
     "vehicles/turkey-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/turkey-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "gokkalkan",
    "generator": []
   },
   "r2yildirim": {
@@ -15817,7 +15817,7 @@
     "vehicles/turkey-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/turkey.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "yildirim",
    "generator": []
   },
   "r2deniz": {
@@ -16048,7 +16048,7 @@
     "vehicles/turkey-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/turkey-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "denizkaplan",
    "generator": []
   },
   "r2sancak": {
@@ -16279,7 +16279,7 @@
     "vehicles/turkey-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/turkey.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "sancak",
    "generator": []
   },
   "r2sahin": {
@@ -16488,7 +16488,7 @@
     "vehicles/turkey-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/turkey-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "sahinx",
    "generator": []
   },
   "r2kuzgun": {
@@ -16899,7 +16899,7 @@
     "vehicles/turkey-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/turkey-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "turnaah",
    "generator": []
   },
   "r2poyraz": {
@@ -17130,7 +17130,7 @@
     "vehicles/turkey-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/turkey-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "poyraz",
    "generator": []
   },
   "r2ege": {
@@ -17388,7 +17388,7 @@
     "vehicles/turkey-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/turkey-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "ege",
    "generator": []
   },
   "r2marmara": {
@@ -17646,7 +17646,7 @@
     "vehicles/turkey-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/turkey-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "marmara",
    "generator": []
   },
   "r2hisar": {
@@ -17978,7 +17978,7 @@
     "icons/r2hisar.png"
    ],
    "definedIn": "mods/rtsai/modern-factions/turkey-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "hisar",
    "generator": []
   },
   "r2siper": {
@@ -18310,7 +18310,7 @@
     "icons/r2siper.png"
    ],
    "definedIn": "mods/rtsai/modern-factions/turkey-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "siper",
    "generator": []
   },
   "r2boran": {
@@ -18642,7 +18642,7 @@
     "icons/r2boran.png"
    ],
    "definedIn": "mods/rtsai/modern-factions/turkey-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "boran",
    "generator": []
   },
   "r2sang": {
@@ -19478,7 +19478,7 @@
     "infantry/r2saat.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/saudi-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "saat",
    "generator": []
   },
   "r2sajtac": {
@@ -19896,7 +19896,7 @@
     "infantry/r2sajtac.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/saudi-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "sajtac",
    "generator": []
   },
   "r2falcon": {
@@ -20339,7 +20339,7 @@
     "infantry/r2falcon.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/saudi-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "falcon1",
    "generator": []
   },
   "r2m1a2s": {
@@ -20828,7 +20828,7 @@
     "vehicles/saudi-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/saudi.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "bradley",
    "generator": []
   },
   "r2sads": {
@@ -21110,7 +21110,7 @@
     "vehicles/saudi-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/saudi.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "sads",
    "generator": []
   },
   "r2caesar": {
@@ -21306,7 +21306,7 @@
     "vehicles/saudi-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/saudi.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "caesar",
    "generator": []
   },
   "r2f15sa": {
@@ -21516,7 +21516,7 @@
     "vehicles/saudi-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/saudi-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "f15sa",
    "generator": []
   },
   "r2ah64sa": {
@@ -21775,7 +21775,7 @@
     "vehicles/saudi-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/saudi-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "ah64sa",
    "generator": []
   },
   "r2sadiq": {
@@ -22006,7 +22006,7 @@
     "vehicles/saudi-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/saudi-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "sadiq",
    "generator": []
   },
   "r2riyadh": {
@@ -22237,7 +22237,7 @@
     "vehicles/saudi-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/saudi-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "riyadh",
    "generator": []
   },
   "r2jubail": {
@@ -22433,7 +22433,7 @@
     "vehicles/saudi-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/saudi-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "jubail",
    "generator": []
   },
   "r2saguard": {
@@ -22767,7 +22767,7 @@
     "icons/r2saguard.png"
    ],
    "definedIn": "mods/rtsai/modern-factions/saudi-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "saguard",
    "generator": []
   },
   "r2sapatriot": {
@@ -23101,7 +23101,7 @@
     "icons/r2sapatriot.png"
    ],
    "definedIn": "mods/rtsai/modern-factions/saudi-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "sapatriot",
    "generator": []
   },
   "r2satow": {
@@ -23435,7 +23435,7 @@
     "icons/r2satow.png"
    ],
    "definedIn": "mods/rtsai/modern-factions/saudi-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "satow",
    "generator": []
   },
   "r2ymr": {
@@ -23853,7 +23853,7 @@
     "infantry/r2ymr.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/yemen-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "ymr",
    "generator": []
   },
   "r2yrpg": {
@@ -24271,7 +24271,7 @@
     "infantry/r2yrpg.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/yemen-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "yrpg",
    "generator": []
   },
   "r2yspot": {
@@ -24689,7 +24689,7 @@
     "infantry/r2yspot.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/yemen-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "yspot",
    "generator": []
   },
   "r2wadighost": {
@@ -25107,7 +25107,7 @@
     "infantry/r2wadighost.shp"
    ],
    "definedIn": "mods/rtsai/modern-factions/yemen-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "wadighost",
    "generator": []
   },
   "r2technical": {
@@ -25569,7 +25569,7 @@
     "vehicles/yemen-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/yemen.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "ytechrr",
    "generator": []
   },
   "r2yzu": {
@@ -25800,7 +25800,7 @@
     "vehicles/yemen-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/yemen.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "yzu",
    "generator": []
   },
   "r2ymlr": {
@@ -26049,7 +26049,7 @@
     "vehicles/yemen-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/yemen.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "ymlr",
    "generator": []
   },
   "r2samad": {
@@ -26451,7 +26451,7 @@
     "vehicles/yemen-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/yemen-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "sahaab",
    "generator": []
   },
   "r2hodeidah": {
@@ -26674,7 +26674,7 @@
     "vehicles/yemen-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/yemen-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "hodeidah",
    "generator": []
   },
   "r2mokha": {
@@ -26905,7 +26905,7 @@
     "vehicles/yemen-prerender.pal"
    ],
    "definedIn": "mods/rtsai/modern-factions/yemen-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "mokha",
    "generator": []
   },
   "r2ybunker": {
@@ -27154,7 +27154,7 @@
     "icons/r2ybunker.png"
    ],
    "definedIn": "mods/rtsai/modern-factions/yemen-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "ybunker",
    "generator": []
   },
   "r2yzunest": {
@@ -27488,7 +27488,7 @@
     "icons/r2yzunest.png"
    ],
    "definedIn": "mods/rtsai/modern-factions/yemen-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "yzunest",
    "generator": []
   },
   "r2ycoastal": {
@@ -27822,7 +27822,7 @@
     "icons/r2ycoastal.png"
    ],
    "definedIn": "mods/rtsai/modern-factions/yemen-roster.yaml",
-   "catalogUnitId": null,
+   "catalogUnitId": "ycoastal",
    "generator": []
   },
   "r2ilrifle": {
