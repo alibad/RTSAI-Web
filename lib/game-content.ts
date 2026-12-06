@@ -36,6 +36,8 @@ export function resolveMode(value: string | string[] | undefined, fallback: Game
 /** Names and roles differ by mode; the catalog validator keeps each one equal to what the game shows. */
 export function unitLabel(unit: Unit, mode: GameMode) { const variant = (unit.variants as Partial<Record<GameMode, { name: string; role: string; description?: string }>>)[mode]; return { name: variant?.name ?? unit.name, role: variant?.role ?? unit.role, description: variant?.description ?? unit.story }; }
 export function factionById(id: string) { return factions.find(faction => faction.id === id); }
+/** The doctrine family (Sky, Steel, Swarm) a modern faction belongs to; the game's lobby shows it as the faction's side. */
+export function familyOf(faction: Faction) { return catalog.families.find(family => family.id === faction.family); }
 export function unitById(id: string) { return units.find(unit => unit.id === id); }
 export function mediaById(id: string) { return gameMedia.find(asset => asset.id === id); }
 export function unitsForFaction(id: string, mode: GameMode) { return units.filter(unit => unit.factionId === id && unit.variants[mode]); }

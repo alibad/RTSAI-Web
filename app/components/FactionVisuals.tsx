@@ -13,25 +13,26 @@ export function CategoryIcon({ category, size = 16 }: { category: string; size?:
 /**
  * Original faction marks, drawn for this site from simple geometry in the faction colour. They carry no national,
  * party or organisational symbol. A faction listed in the exporter's NO_FLAG shows one in place of a flag (docs/faction-art.md).
+ * The comments name each mark's idea; the faction names on the pages come from the catalog.
  */
 const emblemGlyphs: Record<string, ReactNode> = {
-  // Haitan Network: coordination, nodes linked into one net.
+  // China: coordination, nodes linked into one net.
   china: <><path d="M32 17 47 41H17Z" fill="none" strokeWidth="3" /><circle cx="32" cy="17" r="5" /><circle cx="47" cy="41" r="5" /><circle cx="17" cy="41" r="5" /><circle cx="32" cy="33" r="3.5" /><path d="M32 22v8M20 39l9-4M44 39l-9-4" strokeWidth="2" /></>,
-  // Distributed Denial: overlapping arcs of coverage.
+  // Iran: overlapping arcs of coverage.
   iran: <><path d="M14 44a18 18 0 0 1 36 0" fill="none" strokeWidth="3" /><path d="M21 44a11 11 0 0 1 22 0" fill="none" strokeWidth="3" /><circle cx="32" cy="44" r="4" /><circle cx="16" cy="22" r="2.5" /><circle cx="48" cy="22" r="2.5" /><circle cx="32" cy="16" r="2.5" /></>,
-  // Anatolian Guard: keep the initiative, keep moving.
+  // Türkiye: keep the initiative, keep moving.
   turkey: <><path d="M16 18l14 14-14 14" fill="none" strokeWidth="5" strokeLinejoin="miter" /><path d="M31 18l14 14-14 14" fill="none" strokeWidth="5" strokeLinejoin="miter" /><path d="M46 22v20" strokeWidth="3" /></>,
-  // Red Sea Command: hold the corridor.
+  // Saudi Arabia: hold the corridor.
   "saudi-arabia": <><path d="M14 18h36M14 46h36" strokeWidth="4" /><path d="M14 32c5-6 9-6 12 0s7 6 12 0 7-6 12 0" fill="none" strokeWidth="3.5" /></>,
-  // Red Sea Resistance: a coastline and the chosen moment.
+  // Tidebreakers (yemen): a coastline and the chosen moment.
   yemen: <><path d="M12 44l10-12 8 7 12-17 10 22Z" fill="none" strokeWidth="3" strokeLinejoin="round" /><circle cx="44" cy="15" r="4" /></>,
   // Precision support: a reticle inside the formation.
   israel: <><path d="M32 12 52 32 32 52 12 32Z" fill="none" strokeWidth="3" /><circle cx="32" cy="32" r="7" fill="none" strokeWidth="3" /><path d="M32 18v8M32 38v8M18 32h8M38 32h8" strokeWidth="2.5" /></>,
-  // Concealed defense: a ridge line with a firing slit beneath. Original mark, kept but not shown (retiredEmblems).
+  // Cedar Guard (lebanon): a ridge line with a firing slit beneath. Original mark, kept but not shown (retiredEmblems).
   lebanon: <><path d="M10 38 22 22l8 9 8-13 16 20" fill="none" strokeWidth="3.5" strokeLinejoin="round" /><path d="M14 46h36" strokeWidth="3" /><path d="M24 46h16" strokeWidth="6" /></>,
 };
 
-/** Emblems kept in the repo but not shown: Lebanon shows its national flag (docs/faction-art.md). */
+/** Emblems kept in the repo but not shown: the Cedar Guard (lebanon) shows its emblem flag (docs/faction-art.md). */
 const retiredEmblems = new Set(["lebanon"]);
 
 export function FactionEmblem({ factionId, accent, size = 56, label, includeRetired = false }: { factionId: string; accent: string; size?: number; label?: string; includeRetired?: boolean }) {
@@ -44,7 +45,7 @@ export function FactionEmblem({ factionId, accent, size = 56, label, includeReti
   </svg>;
 }
 
-/** The faction's flag (national flags: flag-icons, MIT; Lebanon: its own flag, docs/faction-art.md), else an emblem. */
+/** The faction's flag (national flags: flag-icons, MIT; the fictional forces: the project's emblem flags, docs/faction-art.md), else an emblem. */
 export function FactionFlag({ factionId, name, accent, size = "md", eager = false }: { factionId: string; name: string; accent: string; size?: "sm" | "md" | "lg"; eager?: boolean }) {
   const src = flagSrc(factionId);
   const px = { sm: 32, md: 48, lg: 96 }[size];

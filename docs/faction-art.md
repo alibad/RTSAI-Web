@@ -1,6 +1,6 @@
 # Faction art on the public pages
 
-`/factions`, `/factions/[factionId]` and `/units/[unitId]` are built around images. Every image is the project's own art or an MIT-licensed national flag. `npm run sync:faction-art` (`scripts/export-faction-art.py`) writes them to `public/faction-art/`.
+`/factions`, `/factions/[factionId]` and `/units/[unitId]` are built around images. Every image is the project's own art (emblem flags included) or an MIT-licensed national flag. `npm run sync:faction-art` (`scripts/export-faction-art.py`) writes them to `public/faction-art/`.
 
 ## What ships
 
@@ -10,7 +10,7 @@
 | `cameos/` | The 60x48 build-menu cameo with its name bar | The installed art (`mods/rtsai/art-preview/icons/`), copied unchanged |
 | `sprites/` | One animation strip per unit: vehicles, ships and aircraft turn, infantry run, buildings build up | The installed SHP and PAL files, decoded with OpenRA's frame layout, turret offsets and player-colour remap (lobby red `F21818`) |
 | `lineups/` | One hero composite per modern faction (1440 and 720 px) | That faction's unit renders, arranged back to front |
-| `flags/` | National flags | lipis/flag-icons v7.3.2, 4x3 SVGs, MIT (`flags/LICENSE.txt`). |
+| `flags/` | National flags, and the fictional forces' emblem flags | National flags: lipis/flag-icons v7.3.2, 4x3 SVGs, MIT (`flags/LICENSE.txt`). Emblem flags (`EMBLEM_FLAGS` in the exporter): the project's own 4x3 SVGs, drawn after the game's lobby emblems. |
 
 `data/faction-art.json` is the slim manifest the pages read through `lib/faction-art.ts`. `data/faction-art-provenance.json` lists every output with its size, SHA-256 and source files (repository paths with their SHA-256s). Neither file is served. `npm run check:faction-art` verifies the outputs against that record and reports sources that have changed since.
 
@@ -18,19 +18,21 @@
 
 - a file under `public/faction-art/` that isn't recorded;
 - a hash mismatch;
-- a source outside RTSAI-Art, the mod's own art or the flag-icons copy;
+- a source outside RTSAI-Art, the mod's own art or the Studio's flag set;
 - a modern unit with no art.
 
 ## Rules
 
 - **No EA art.** Original factions (America, Russia and so on) show their national flag and their unit names as text. Shared original units on a modern faction's page are named, never pictured.
-- **Every faction shows its national flag.** The original Lebanon emblem (`FactionEmblem`, a ridge line over a firing slit) stays in the code, retired (`retiredEmblems`), in case it is needed again. To hide a flag, list the faction in `NO_FLAG` in the exporter and re-run it; the pages then fall back to the emblem.
+- **Every faction shows a flag:** its national flag, or, for the fictional forces (catalog ids `lebanon` and `yemen`), the project's emblem flag. The original `lebanon` glyph (`FactionEmblem`, a ridge line over a firing slit) stays in the code, retired (`retiredEmblems`), in case it is needed again. To hide a flag, list the faction in `NO_FLAG` in the exporter and re-run it; the pages then fall back to the glyph.
 - **No admin material.** Public pages show no review state, candidate names or version history. Provenance stays in `data/`.
 - **Names come from the catalog.** Card titles are roster names (`npm run sync:content`), never hand-written.
 
-## Lebanon's flag
+## Emblem flags for the fictional forces
 
-On 13 November 2026 the owner renamed the seventh modern faction to Lebanon. It shows Lebanon's national flag from flag-icons (`lb`, MIT), like every other faction. The flag it showed before was withdrawn on the same day; nothing non-free is published, and `ORGANISATION_FLAGS` in the exporter is empty.
+On 6 December 2026 the owner gave the two non-state forces fictional names (catalog `lebanon` and `yemen`; the names come from the catalog) and original emblems in place of national flags. Their flags are the project's own SVGs in the Studio flag set (`app/components/art/review/flags.ts`), drawn at 4:3 from the same geometry and colours as the game's lobby emblems (RTSAI-Mod `tools/identity-flags.py`: `cedar_guard()` and `tidebreakers()`). The exporter lists them in `EMBLEM_FLAGS` and records them as `emblem flag`, licence project-made; it refuses a flag-icons SVG under those ids. When the game's emblem changes, redraw the SVG to match. `ORGANISATION_FLAGS` stays empty: no organisation's flag is published.
+
+Before that, from 13 November 2026, the seventh faction showed Lebanon's national flag from flag-icons.
 
 ## Identity and Rivals' view
 

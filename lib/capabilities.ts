@@ -133,7 +133,7 @@ export const capabilities: Capability[] = [
   {
     id: "red-sea-2026", category: "theatres", status: "Playable alpha", surface: "Native game", title: "Red Sea 2026 campaign",
     summary: "A three-mission theatre proves RTS AI can ship authored experiences beyond generated skirmishes.",
-    playerExperience: "Play Jizan Corridor, Hodeidah Lifeline, and Bab al-Mandab Passage as Saudi Arabia or Yemen.",
+    playerExperience: "Play Jizan Corridor, Hodeidah Lifeline, and Bab al-Mandab Passage as Saudi Arabia or the Tidebreakers.",
     howItWorks: "The theatre combines faction rules, objectives, bot priorities, localized voices, and source-dated mission contracts.",
     boundary: "It is an original fictional RTS scenario, not a claim of real-world prediction or simulation accuracy.",
     proofPoints: ["Three missions", "Two factions", "Bilingual radio"], docsUrl: `${source}/blob/main/docs/red-sea-2026.md`, docsLabel: "Theatre documentation",

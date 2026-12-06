@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { categoryLabels, dossierForRoster, rosterActors, rosterHref, type RosterFaction } from "../../lib/game-content";
+import { categoryLabels, dossierForRoster, familyOf, rosterActors, rosterHref, type RosterFaction } from "../../lib/game-content";
 import { artActorFor, categoryOrder } from "../../lib/faction-art";
 import { Cameo, CountChips, FactionFlag, LineupImage } from "./FactionVisuals";
 import { OriginalCameos } from "./OriginalCameos";
@@ -57,6 +57,7 @@ export function FactionCard({ faction, compact = false, featured = false }: { fa
     </Link>;
   }
   const strip = compact ? [] : signatureActors(faction, featured ? 10 : 7);
+  const family = familyOf(dossier);
   return <Link href={rosterHref(faction)} className={`faction-tile is-modern ${compact ? "is-compact" : ""} ${featured ? "is-featured" : ""}`} style={style}>
     <div className="faction-tile-stage">
       <LineupImage factionId={dossier.id} alt={`${dossier.name} units`} sizes={featured ? "(min-width: 1000px) 760px, 100vw" : "(min-width: 1000px) 580px, (min-width: 700px) 50vw, 100vw"} priority={featured} />
@@ -64,7 +65,7 @@ export function FactionCard({ faction, compact = false, featured = false }: { fa
     <div className="faction-tile-body">
       <div className="faction-tile-name">
         <FactionFlag factionId={dossier.id} name={dossier.name} accent={accent} size="md" />
-        <div><h3>{dossier.name}</h3><span>{dossier.title}</span></div>
+        <div><h3>{dossier.name}</h3><span>{family ? `${family.name} family · ${dossier.title}` : dossier.title}</span></div>
         <ArrowUpRight className="faction-tile-arrow" size={18} aria-hidden="true" />
       </div>
       <p>{dossier.tagline}</p>

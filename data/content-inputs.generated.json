@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "catalogBaseSha256": "c2e049af18f1e15f29b1ed79cc0ae0c1da4940ef1127b865e28d57d023d9a33b",
-  "factsSha256": "95e1b679cd2d22ca24b81196ab41a282d7b3144188fda131bb64764ec852a7c1",
-  "sourceCatalogSha256": "f32e33e79181baf6e7c8bc0638d149cf85d7e4e136da8391fad51535ffdc2711",
-  "scope": "Frozen standalone input facts; refresh with explicit verified Mod/engine inputs. Human approvals and public availability are separate."
+  "catalogBaseSha256": "e9533bf6a6e861e62b34367b3b27b08fd8214975433b6f9629199d57bb26f452",
+  "factsSha256": "ec72cf7a14d40a20670f65184a4b6085ead6863503e8e3154666eeb6cec0e71c",
+  "sourceCatalogSha256": "d3c2367a4d6bc4bfdf0c2882ce6c1ce89aadee9c60ceac9af9a0d07c358fece7",
+  "scope": "Frozen standalone input facts; refresh with explicit verified Mod/engine inputs. Human approvals and public availability are separate. Catalog base: RTSAI-Mod catalog/factions.json (sourceCatalogSha256, revision 2026-12-06.3) without flavour, limited to the seven factions with site art (china, iran, turkey, saudi-arabia, yemen, israel, lebanon), their units, profiles and families; the six newer factions join when their art exists. Roster facts keep their recorded mod and engine identities; five names follow RTSAI-Mod a6e3386 (Tidebreakers, Cedar Guard, Kartal, Reef Missile Craft, Shoal Watch Craft)."
 }

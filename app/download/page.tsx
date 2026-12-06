@@ -4,7 +4,7 @@ import Link from "next/link";
 import { getGameRelease } from "../../lib/release";
 import { getModRelease, isPublished, macInstaller, windowsInstaller, type ModReleaseAsset } from "../../lib/mod-release";
 import { getMacAlphaRelease, macSigningSentence } from "../../lib/mac-release";
-import { availability, CLASSIC_ADDON_NOTE, factionById, modeLabel, resolveMode, rosterFactionById } from "../../lib/game-content";
+import { availability, catalog, CLASSIC_ADDON_NOTE, factionById, modeLabel, resolveMode, rosterFactionById } from "../../lib/game-content";
 import "./download.css";
 import { FrontLine } from "../components/FrontLine";
 import { PathPage } from "../components/PathChrome";
@@ -80,6 +80,9 @@ const requirementsWithoutAI = [
   { icon: HardDrive, label: "Storage", value: "About 1 GB free" },
   { icon: Wifi, label: "Internet", value: "For the download and Classic's first start; skirmishes then play offline" },
 ] as const;
+
+/** The Red Sea 2026 theatre's two sides, named by the catalog. */
+const redSeaFactions = (catalog.theatres.find(theatre => theatre.id === "red-sea-2026")?.factionIds ?? []).map(id => factionById(id)?.name ?? id).join(" and ");
 
 export default async function DownloadPage({ searchParams }: { searchParams: Promise<{ faction?: string | string[]; mode?: string | string[] }> }) {
   const selection = await searchParams;
@@ -271,7 +274,7 @@ export default async function DownloadPage({ searchParams }: { searchParams: Pro
           <summary className="download-intro">
             <span className="section-number">{`EARLIER PROTOTYPE / ${windowsRelease.version}`}</span>
             <h2 id="classic-alpha-title">Earlier Classic prototype</h2>
-            <p>OpenRA AI {windowsRelease.version} is the earlier public prototype, built on OpenRA&apos;s classic battlefield, with the co-commander and the Red Sea 2026 slice (Saudi Arabia and Yemen). It stays available as it is; it is not RTS AI.</p>
+            <p>OpenRA AI {windowsRelease.version} is the earlier public prototype, built on OpenRA&apos;s classic battlefield, with the co-commander and the Red Sea 2026 slice ({redSeaFactions}). It stays available as it is; it is not RTS AI.</p>
           </summary>
           <div className="platform-downloads" aria-label="Earlier Classic prototype downloads">
             <article className="platform-card is-pending">

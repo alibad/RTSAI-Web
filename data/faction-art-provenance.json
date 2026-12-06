@@ -1987,19 +1987,19 @@
    "method": "root id attribute removed; drawing unchanged"
   },
   {
-   "path": "public/faction-art/flags/lebanon.2a0a307c2b63.svg",
-   "bytes": 2751,
-   "sha256": "2a0a307c2b63ac9ef9524274add9c7b4c83ab576a483b8b5f9e92cd0884b6ed3",
-   "kind": "national flag",
+   "path": "public/faction-art/flags/lebanon.2b1daecb62bf.svg",
+   "bytes": 568,
+   "sha256": "2b1daecb62bf63c259e03e9c36c770d450aca0c3eee26ff6be7b920717f9867e",
+   "kind": "emblem flag",
    "faction": "lebanon",
-   "licence": "MIT (lipis/flag-icons v7.3.2, flags/LICENSE.txt)",
+   "licence": "project-made (RTS AI); no national or organisation symbol",
    "derivedFrom": [
     {
-     "role": "flag-icons v7.3.2 4x3 SVG, as embedded in the Studio",
+     "role": "emblem flag drawn for the site after the game's lobby emblem (RTSAI-Mod tools/identity-flags.py cedar_guard()), as embedded in the Studio",
      "path": "RTSAI-Web/app/components/art/review/flags.ts"
     }
    ],
-   "method": "root id attribute removed; drawing unchanged"
+   "method": "editor metadata removed (prolog, comments, Inkscape data, ids, mm size); drawing unchanged"
   },
   {
    "path": "public/faction-art/flags/iran.2049ff18bb4f.svg",
@@ -2137,19 +2137,19 @@
    "method": "root id attribute removed; drawing unchanged"
   },
   {
-   "path": "public/faction-art/flags/yemen.91e7526d47ae.svg",
-   "bytes": 268,
-   "sha256": "91e7526d47ae903f0949107a9d4678ffcb6b3039bb2472d77daf54dde30e1923",
-   "kind": "national flag",
+   "path": "public/faction-art/flags/yemen.05f9fe6dd486.svg",
+   "bytes": 1074,
+   "sha256": "05f9fe6dd486d2f94ad15a6a1e21b72491ab5618b201cf2700754e1c0efaa27a",
+   "kind": "emblem flag",
    "faction": "yemen",
-   "licence": "MIT (lipis/flag-icons v7.3.2, flags/LICENSE.txt)",
+   "licence": "project-made (RTS AI); no national or organisation symbol",
    "derivedFrom": [
     {
-     "role": "flag-icons v7.3.2 4x3 SVG, as embedded in the Studio",
+     "role": "emblem flag drawn for the site after the game's lobby emblem (RTSAI-Mod tools/identity-flags.py tidebreakers()), as embedded in the Studio",
      "path": "RTSAI-Web/app/components/art/review/flags.ts"
     }
    ],
-   "method": "root id attribute removed; drawing unchanged"
+   "method": "editor metadata removed (prolog, comments, Inkscape data, ids, mm size); drawing unchanged"
   },
   {
    "path": "public/faction-art/lineups/china-1440.77bd17814293.avif",

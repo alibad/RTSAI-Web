@@ -1,6 +1,6 @@
 /**
  * The project's own faction art for the public Factions pages: unit renders, build-menu cameos, in-game sprite
- * strips, faction lineups and national flags (public/faction-art/, written by scripts/export-faction-art.py).
+ * strips, faction lineups and flags (public/faction-art/, written by scripts/export-faction-art.py).
  * Server-side only. The Studio's public Faction viewer reuses these exports; keep their names stable.
  * Original EA units and factions never get art here: they show flags and text only.
  */
@@ -34,7 +34,7 @@ export const factionArtActors = (factionId: string): string[] => {
   return categoryOrder.flatMap(c => ids.filter(id => art.units[id].category === c));
 };
 export const factionLineup = (factionId: string): Lineup | undefined => art.lineups[catalogId(factionId)];
-/** National flags only (flag-icons, MIT). Non-state factions have none: draw <FactionEmblem> instead. */
+/** National flags (flag-icons, MIT) and the fictional forces' emblem flags (project-made). Without one, draw <FactionEmblem>. */
 export const flagSrc = (factionId: string): string | null => art.flags[rosterId(factionId)]?.src ?? null;
 export const hasFlag = (factionId: string) => flagSrc(factionId) !== null;
 

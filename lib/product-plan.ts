@@ -1,3 +1,5 @@
+import { catalog, factionById } from "./game-content";
+
 export type ProductLayer = {
   id: "companion" | "world" | "distribution";
   number: string;
@@ -49,14 +51,17 @@ export const developmentTracks = [
   },
 ];
 
+/** The theatre's two sides, named by the catalog. */
+const redSeaSides = (catalog.theatres.find(theatre => theatre.id === "red-sea-2026")?.factionIds ?? []).map(id => factionById(id)?.name ?? id).join(" + ");
+
 export const currentShowcase = {
   slug: "red-sea-2026",
   label: "Current playable proof",
   title: "Red Sea 2026",
   mission: "Jizan Corridor",
   description:
-    "A focused vertical slice proving the platform can move beyond a generated skirmish: two countries, faction-gated units, native bot priorities, and a source-dated Earth mission contract.",
-  highlights: ["Saudi Arabia + Yemen", "Signature unit rosters", "Earth-derived mission contract"],
+    "A focused vertical slice proving the platform can move beyond a generated skirmish: two factions, faction-gated units, native bot priorities, and a source-dated Earth mission contract.",
+  highlights: [redSeaSides, "Signature unit rosters", "Earth-derived mission contract"],
   image: "/red-sea-2026-key-art.webp",
   docsPath: "/blob/main/docs/red-sea-2026.md",
   launcher: "Play-Red-Sea-2026.cmd",

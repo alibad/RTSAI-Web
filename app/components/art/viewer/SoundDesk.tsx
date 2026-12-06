@@ -14,13 +14,15 @@ import { createPortal } from "react-dom";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { licenceShort, slotStatus, type DeathSize, type SlotFacts, type SoundReviewFile, type SoundSlotEntry } from "../../../../lib/sound-desk/model";
 import type { DeskSlot } from "../../../../lib/sound-desk/slots";
+import { factionById } from "../../../../lib/game-content";
 import { soundEngine } from "../review/sound";
 import { isFieldKey } from "../review/keys";
 import "./sound-desk.css";
 
 const API = "/api/sound-review";
 const MODERN = ["china", "iran", "turkey", "saudi", "yemen", "israel", "lebanon"];
-const FACTION_NAMES: Record<string, string> = { china: "China", iran: "Iran", turkey: "Türkiye", saudi: "Saudi Arabia", yemen: "Yemen", israel: "Israel", lebanon: "Lebanon" };
+/** Display names from the catalog, keyed by the mod's faction ids (saudi is the catalog's saudi-arabia). */
+const FACTION_NAMES: Record<string, string> = Object.fromEntries(MODERN.map(id => [id, factionById(id === "saudi" ? "saudi-arabia" : id)?.name ?? id]));
 
 /** What the stage's Attack demo plays for one weapon while the desk auditions it. */
 export type Audition = { weapon: string; report?: string[]; impact?: string[] };

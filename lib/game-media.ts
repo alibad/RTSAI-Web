@@ -20,7 +20,7 @@ export const factionProfiles = [
     id: "red-sea",
     shortLabel: "Red Sea",
     title: "Red Sea 2026",
-    subtitle: "Saudi Arabia + Yemen",
+    subtitle: "Saudi Arabia + Tidebreakers",
     doctrine: "Armor, drones, ambushes, air power, and maritime control collide across three authored missions.",
     status: "Playable alpha",
     heroAssetId: "red-sea-key-art",

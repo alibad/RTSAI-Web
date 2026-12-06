@@ -3,7 +3,7 @@
   "source": {
     "modIdentity": "cb3614f9c846f2142c0e44e089316955e55d9eacd5b05b944f581a46e75f00a1",
     "engineIdentity": "6356cacd12e2caead26804fd12847529f7c196efca0865192587789d144124e7",
-    "catalogSha256": "f32e33e79181baf6e7c8bc0638d149cf85d7e4e136da8391fad51535ffdc2711",
+    "catalogSha256": "d3c2367a4d6bc4bfdf0c2882ce6c1ce89aadee9c60ceac9af9a0d07c358fece7",
     "modHead": "b6794bd228b52bed0433a24c069e3949223d10eb",
     "enginePin": "53424ddb7954c9f30f6cb11f4f8163b86595bdf1"
   },
@@ -41770,7 +41770,7 @@
             },
             {
               "id": "r2greywolf",
-              "name": "Grey Wolf",
+              "name": "Kartal",
               "category": "infantry",
               "advanced": true,
               "domain": "infantry",
@@ -52086,7 +52086,7 @@
         },
         {
           "id": "yemen",
-          "name": "Yemen",
+          "name": "Tidebreakers",
           "side": "Soviets",
           "units": [
             {
@@ -54132,7 +54132,7 @@
             },
             {
               "id": "r2hodeidah",
-              "name": "Hodeidah Missile Craft",
+              "name": "Reef Missile Craft",
               "category": "ship",
               "advanced": true,
               "domain": "naval",
@@ -54270,7 +54270,7 @@
             },
             {
               "id": "r2mokha",
-              "name": "Mokha Surveillance Craft",
+              "name": "Shoal Watch Craft",
               "category": "ship",
               "advanced": true,
               "domain": "naval",
@@ -55422,7 +55422,7 @@
         },
         {
           "id": "lebanon",
-          "name": "Lebanon",
+          "name": "Cedar Guard",
           "side": "Soviets",
           "units": [
             {
@@ -101020,7 +101020,7 @@
             },
             {
               "id": "r2greywolf",
-              "name": "Grey Wolf",
+              "name": "Kartal",
               "category": "infantry",
               "advanced": true,
               "domain": "infantry",
@@ -111336,7 +111336,7 @@
         },
         {
           "id": "yemen",
-          "name": "Yemen",
+          "name": "Tidebreakers",
           "side": "Soviets",
           "units": [
             {
@@ -113382,7 +113382,7 @@
             },
             {
               "id": "r2hodeidah",
-              "name": "Hodeidah Missile Craft",
+              "name": "Reef Missile Craft",
               "category": "ship",
               "advanced": true,
               "domain": "naval",
@@ -113520,7 +113520,7 @@
             },
             {
               "id": "r2mokha",
-              "name": "Mokha Surveillance Craft",
+              "name": "Shoal Watch Craft",
               "category": "ship",
               "advanced": true,
               "domain": "naval",
@@ -114672,7 +114672,7 @@
         },
         {
           "id": "lebanon",
-          "name": "Lebanon",
+          "name": "Cedar Guard",
           "side": "Soviets",
           "units": [
             {

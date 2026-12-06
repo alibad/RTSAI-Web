@@ -1,4 +1,4 @@
-import { rosters, type GameMode } from "./game-content";
+import { factionById, rosters, type GameMode } from "./game-content";
 import { actorFor, canDeploy, createWorld, generateScene, issueOrder, makePiece, maxHealth, parseScene, placementIssue, prototypeRange, stepWorld, supportedWeapon, type LivePiece, type Scene, type World } from "./workshop";
 
 export const policies = { nearest: "Advance & engage", focus: "Focus weakest target", hold: "Hold firing line", kite: "Kite between shots", deploy: "Deploy & defend" } as const;
@@ -8,14 +8,16 @@ export type Check = { name: string; pass: boolean; detail: string };
 export type Frame = { time: number; pieces: LivePiece[]; effects: World["effects"]; shots: number; damage: number; destroyed: number };
 export type Trial = { id: string; policy: Policy; seed: number; mirrored: boolean; outcome: "blue" | "red" | "draw"; seconds: number; shots: number; damage: number; blueLeft: number; redLeft: number; commands: number; rejected: number; checks: Check[]; frames: Frame[]; decisions: string[]; scene: Scene };
 export type EvalReport = { version: 1; evidence: "browser-prototype"; config: EvalConfig; ruleCommit: string; trials: Trial[]; created: string };
+/** The two Levant factions, named by the catalog. */
+const levant = ["israel", "lebanon"].map(id => factionById(id)?.name ?? id).join(" / ");
 export const experiments = [
   { id: "armor", name: "Armor duel", detail: "Approach, reload timing and target focus", ra2: ["r2qilin", "htnk"], ra: ["cnqilin", "3tnk"] },
   { id: "deployment", name: "Infantry deployment", detail: "A mobile squad versus a deployed firing line", ra2: ["e1", "e2"], ra: ["e1", "e1"] },
   { id: "air", name: "Air interception", detail: "Target eligibility, aircraft attack and destruction", ra2: ["fv", "orca"], ra: ["cnmantis", "yak"] },
   { id: "defense", name: "Defense assault", detail: "Range advantage versus a stationary defense", ra2: ["mtnk", "nalasr"], ra: ["2tnk", "ftur"] },
   { id: "naval", name: "Naval engagement", detail: "Water movement and ship-to-ship fire", ra2: ["dest", "sub"], ra: ["dd", "ss"] },
-  { id: "levant-armor", name: "Israel / Lebanon armor", detail: "Protected armor versus a mobile anti-armor screen", ra2: ["r2merkava", "r2hzrecoilless"], ra: ["merkava", "hzrecoilless"] },
-  { id: "levant-air", name: "Israel / Lebanon air defense", detail: "Air-only targeting versus a consumable attack drone", ra2: ["r2ilshield", "r2hzdrone"], ra: ["ilshield", "hzdrone"] },
+  { id: "levant-armor", name: `${levant} armor`, detail: "Protected armor versus a mobile anti-armor screen", ra2: ["r2merkava", "r2hzrecoilless"], ra: ["merkava", "hzrecoilless"] },
+  { id: "levant-air", name: `${levant} air defense`, detail: "Air-only targeting versus a consumable attack drone", ra2: ["r2ilshield", "r2hzdrone"], ra: ["ilshield", "hzdrone"] },
 ] as const;
 export function defaultConfig(mode: GameMode = "ra2", experiment = "armor"): EvalConfig {
   const preset = experiments.find(p => p.id === experiment) ?? experiments[0];

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "modern-factions",
-  "revision": "2026-12-06.1",
+  "revision": "2026-12-06.3",
   "scope": "Faction guide with a dossier for every faction-specific unit and defense; not a balance database.",
   "narrative": {
     "framing": "In-world perspectives in a fictional game conflict. Each identity is a faction's own in-game self-image; each rival view is in-game propaganda or a grievance voiced by a named rival faction. None of it describes real people, faiths or events, or the real-world capability of any force."
@@ -74,18 +74,39 @@
       ]
     }
   ],
+  "families": [
+    {
+      "id": "sky",
+      "name": "Sky",
+      "fantasy": "See first, strike first, and pay for it.",
+      "description": "Precision, networks and premium kit: expensive armor, layered air defense, aircraft and satellites. Sky factions field fewer, better units and suffer most when the network goes dark."
+    },
+    {
+      "id": "steel",
+      "name": "Steel",
+      "fantasy": "Out-produce, out-range, out-wait.",
+      "description": "Mass and missiles: massed artillery, heavy armor, hardened bases and long-range salvoes. Steel factions trade time for certainty and win the long game."
+    },
+    {
+      "id": "swarm",
+      "name": "Swarm",
+      "fantasy": "Many cheap things beat one expensive thing.",
+      "description": "Cheap, dispersed and improvised: drones, technicals, rockets, concealment and sea drones. Swarm factions hide, strike and move before the bill arrives."
+    }
+  ],
   "factions": [
     {
       "id": "china",
       "name": "China",
-      "title": "Haitan Network",
-      "tagline": "Coordination is your strongest weapon.",
-      "story": "A scattered force can hold ground. A connected force can choose where the battle happens. China\u2019s fictional Haitan Network brings reconnaissance, precision armor and maritime reach into one coordinated offensive.",
-      "playstyle": "Keep specialists and escorts close to your main force. Use reconnaissance to commit your armor where it matters.",
-      "strengths": "Coordinated armor, specialist support and sea-to-land pressure.",
-      "counterplay": "Disrupt the supporting units and attack separated formations.",
+      "title": "Skyroad Network",
+      "tagline": "The Builder of the Long Game. Out-build them, out-wait them, then open the sky.",
+      "story": "China plays the long game. The Skyroad Network links every factory, ship, drone and battery into one machine that out-builds you, out-waits you and then opens the sky in a single synchronised strike. Its drone carriers unload swarms over the sea, its rocket batteries fire on one timestamp, and its engineers lay a road wherever the army needs to go.",
+      "playstyle": "Build wide and early, then keep specialists and escorts with the main force. Scout with drones, link the line with Network Technicians and commit the whole system at once.",
+      "strengths": "Production depth, networked reload bonuses, massed rocket artillery and sea-to-land reach.",
+      "counterplay": "Strike before the machine is finished: hit the support vehicles, cut isolated tanks off from the network and punish a slow expansion.",
       "heroAssetId": "china-cameo-atlas",
       "accent": "#cb4c3b",
+      "family": "steel",
       "unitIds": [
         "cnrifle",
         "cnqilin",
@@ -126,42 +147,43 @@
       },
       "identity": {
         "motto": "Many hands. One network.",
-        "story": "We remember an age when others drew the lines of our coast for us, and we promised it would never happen again. Our strength is not one hero but millions working as one: engineers, sailors, scouts and tank crews linked into a single network. We build ports, roads and ships, and we defend what we have built. Patience and discipline are our oldest virtues, so when the network moves, it moves together. We fight so that the sea brings trade to our shores, never invaders.",
+        "story": "We remember when others drew the lines of our coast, and we swore it would never happen again. So we built, faster than anyone believed possible: ports, rail, ships, satellites and a road through the sky that links every crew to every other. Our strength is not one hero but millions working to one plan, and the plan has more patience than any enemy will ever have. When the Skyroad moves, it moves all at once, and the whole sky opens on a single timestamp.",
         "keywords": [
           "Unity",
           "Discipline",
-          "Renewal"
+          "Industry"
         ]
       },
       "rivalViews": [
         {
           "rival": "turkey",
           "kind": "propaganda",
-          "text": "Haitan engineers lay roads and ports across half the world and call it partnership. Every new pier seems long enough for a carrier, and every loan arrives with a network attached."
+          "text": "Skyroad engineers pave half the world and call it partnership. Every pier they build seems long enough for a carrier, and every loan arrives with a network attached."
         },
         {
-          "rival": "saudi-arabia",
-          "kind": "grievance",
-          "text": "They enter our sea lanes as customers and stay as a navy. Their drone carriers patrol waters they never had to defend, and nobody outside the network ever gets a say."
+          "rival": "israel",
+          "kind": "propaganda",
+          "text": "They build a thousand drones to do the work of one good decision. Quantity is a fine plan until the shield learns the pattern, and then it is a very expensive fireworks show."
         },
         {
-          "rival": "yemen",
+          "rival": "iran",
           "kind": "grievance",
-          "text": "Distant fleets sail into our waters and call it protecting trade. Whose trade, and whose waters? A network that watches everything still does not understand the people on the shore."
+          "text": "They plan in five-year blocks and call our patience slow. A mountain does not need a quota to stand, and our launchers never waited for anyone's schedule."
         }
       ]
     },
     {
       "id": "iran",
       "name": "Iran",
-      "title": "Distributed Denial",
-      "tagline": "Make every approach a difficult choice.",
-      "story": "In this fictional theatre, a dispersed defense turns coastlines and narrow approaches into contested ground. Iran\u2019s force combines reconnaissance, mobile armor and overlapping air defense to make the opponent fight on unfavorable terms.",
-      "playstyle": "Build overlapping coverage and keep scouting. Move your armor under protection instead of committing it alone.",
-      "strengths": "Layered denial and mobile combined arms.",
-      "counterplay": "Scout coverage gaps, split the defense and pressure isolated specialists.",
+      "title": "Missile Mountain",
+      "tagline": "The mountain keeps firing.",
+      "story": "Iran turns rock into an arsenal. Rocket artillery and coastal missile launchers hide inside the mountains and fire from the dark, and every dusk fills with slow, cheap drones that cost a fraction of what it takes to stop them. It spends quantity to buy quality: every salvo forces the enemy to choose what to save.",
+      "playstyle": "Dig in behind layered air defense, scout the approach and answer with rockets, missiles and loitering drones. Keep the launchers behind armor; they have a minimum range and die if caught alone.",
+      "strengths": "Long-range rocket and missile volume, cheap one-way drones, layered air defense and stubborn dug-in positions.",
+      "counterplay": "Close inside the launchers' minimum range, hunt the drone coordinators and keep moving so the salvo lands on empty ground.",
       "heroAssetId": "iran-cameo-roster",
       "accent": "#67d6c5",
+      "family": "steel",
       "unitIds": [
         "irkarr",
         "irraad",
@@ -198,43 +220,44 @@
         }
       },
       "identity": {
-        "motto": "Every approach is ours to guard.",
-        "story": "We are heirs of a civilization older than most of the maps that tried to draw us smaller. Our poets taught us to love this land, and our faith taught us patience and the dignity of sacrifice. Long years of pressure did not break us; they taught us to build our own tanks, our own air defense and our own way of fighting. We do not need to reach far, only to make every mountain pass and every mile of coast cost an invader more than he can pay. Sovereignty is not given; it is guarded.",
+        "motto": "We dig, we wait, we answer.",
+        "story": "We are heirs of a civilisation older than most of the maps that tried to draw us smaller. Long years of pressure taught us to make our own tanks, our own drones and our own missiles, and to carve them a home deep inside the mountains. Our engineers dig by starlight, our poets keep the count, and nobody hurries. Let the enemy come through the passes: every ridge is loaded, and the mountain keeps firing long after the enemy has stopped counting.",
         "keywords": [
+          "Endurance",
           "Sovereignty",
-          "Patience",
-          "Heritage"
+          "Ingenuity"
         ]
       },
       "rivalViews": [
         {
-          "rival": "israel",
+          "rival": "china",
           "kind": "propaganda",
-          "text": "Iran's command calls it defense, yet its rockets and drones keep turning up on every front line except its own. A country that guards its own passes so carefully is remarkably generous with other people's wars."
-        },
-        {
-          "rival": "saudi-arabia",
-          "kind": "grievance",
-          "text": "They speak of brotherhood across the Gulf while their missile ranges grow every year. A neighbour that turns every coastline into a firing range cannot be trusted with straits the whole region depends on."
+          "text": "Missile Mountain counts its launchers the way a miser counts coins, and buries both. A strategy that hides in rock is strong until someone builds a longer road around the mountain."
         },
         {
           "rival": "turkey",
+          "kind": "grievance",
+          "text": "Their drones are cheap, loud and everywhere, and they call that an air force. We build wings that come home; theirs only know one direction."
+        },
+        {
+          "rival": "yemen",
           "kind": "propaganda",
-          "text": "An old rival wearing new slogans. They would rather ring a region with fortresses than trade with it openly, and their layered defenses are built to keep out change as much as enemies."
+          "text": "They spend a year carving a tunnel for one launcher. We bolt ours to a truck before lunch and let the wadis do the hiding."
         }
       ]
     },
     {
       "id": "turkey",
       "name": "T\u00fcrkiye",
-      "title": "Anatolian Guard",
-      "tagline": "Keep the initiative. Keep moving.",
-      "story": "The Anatolian Guard is a fictional combined-arms force built to cross difficult ground without losing cohesion. Mechanized armor, drones and electronic warfare support a flexible approach to contested straits and inland routes.",
-      "playstyle": "Pair your armored spearhead with reconnaissance and air cover. Change the direction of pressure before the opponent settles.",
-      "strengths": "Mechanized flexibility and drone-supported attacks.",
-      "counterplay": "Force unsupported units into fights and contest drone routes with air defense.",
+      "title": "The Drone Superpower",
+      "tagline": "Find it, mark it, finish it.",
+      "story": "T\u00fcrkiye is the drone superpower. Refused jets and parts, it built its own wings, and now its drones find, mark and strike for the whole army while its industry rolls out a new model every season. Mechanized infantry and armor ride in behind the drone line and take whatever the wings have marked.",
+      "playstyle": "Put drones over the front first: Forward Drone Operators and Kuzgun drones mark targets for the whole army. Then roll mechanized infantry and armor in behind the marks, and keep Sancak and air defense close.",
+      "strengths": "Drone reconnaissance and target marking, mechanized flexibility, strong naval escorts and a hero who speeds up the infantry around him.",
+      "counterplay": "Kill the drone operators and contest the sky with air defense; without marks, the follow-up force fights at a disadvantage.",
       "heroAssetId": "turkey-roster-concept",
       "accent": "#d27768",
+      "family": "swarm",
       "unitIds": [
         "bozkir",
         "kuzgunm",
@@ -273,8 +296,8 @@
         }
       },
       "identity": {
-        "motto": "The homeland first. The initiative always.",
-        "story": "Anatolia has been a crossroads and a shield for thousands of years, and we are its guardians. We call every soldier Mehmet\u00e7ik, and the whole nation stands behind that name. We build our own drones, our own armor and our own future, so no distant capital can switch them off. We are a bridge between continents, and a bridge must be guarded from both sides. Independence, honour and hospitality are not slogans to us; they are the oath we keep.",
+        "motto": "Built here. Flown here.",
+        "story": "Anatolia has been a crossroads and a shield for thousands of years, and we are its guardians. When others refused to sell us wings, we built our own in workshops and on test ranges, and now the world queues at our hangar doors to buy them. Every soldier is Mehmet\u00e7ik, and every Mehmet\u00e7ik has our own drones overhead. We are a bridge between continents, and our wings guard it from both sides, day and night.",
         "keywords": [
           "Homeland",
           "Independence",
@@ -285,7 +308,7 @@
         {
           "rival": "iran",
           "kind": "propaganda",
-          "text": "They keep one foot in a distant alliance and the other on their neighbours' borders. Their drones are sold to every side of every quarrel, and they call that independence."
+          "text": "They sell drones to every side of every quarrel and call it independence. A showroom is not a strategy, and the customers always learn your tricks."
         },
         {
           "rival": "china",
@@ -293,23 +316,24 @@
           "text": "Ankara dreams of trade corridors that bypass everyone else's and calls its ambition a bridge. A guard who decides who may cross is no longer a bridge; he is a tollgate."
         },
         {
-          "rival": "lebanon",
-          "kind": "grievance",
-          "text": "They speak for the region in every forum, then send armor across their neighbours' borders and call it security. The Anatolian Guard moves fast, and it rarely asks permission."
+          "rival": "saudi-arabia",
+          "kind": "propaganda",
+          "text": "We bought their drones, admired their brochures and sat through the sales pitch twice. They are very good at building wings, and even better at telling you about it."
         }
       ]
     },
     {
       "id": "saudi-arabia",
       "name": "Saudi Arabia",
-      "title": "Red Sea Command",
-      "tagline": "Hold the corridor. Protect the lifeline.",
-      "story": "In the fictional Red Sea 2026 campaign, Saudi forces must keep vital routes open under pressure. Heavy armor and professional infantry anchor a force that can hold ground while air power supports the next advance.",
-      "playstyle": "Use armor to anchor the push and infantry to secure the ground it takes.",
-      "strengths": "Durable armored formations supported by infantry and air power.",
-      "counterplay": "Avoid frontal armor trades; scout and pressure exposed support routes.",
+      "title": "The Fortress of Wealth",
+      "tagline": "Whatever money can buy, layered and gold-plated.",
+      "story": "Saudi Arabia fights with the best kit money can buy, and plenty of it. Patriot batteries and air-defense radars layer the sky, F-15SA Eagles and Apaches strike on a JTAC's laser, and a fleet that replenishes itself guards the lifeline. It is expensive, superbly equipped and only as strong as its supply line.",
+      "playstyle": "Build the shield first: air defense over the base and the corridor. Then advance with laser-guided armor and air power, and protect the logistics that keep expensive platforms in the fight.",
+      "strengths": "Premium armor and air power, layered air defense, laser-guided strikes and a self-sustaining fleet.",
+      "counterplay": "Avoid the shield and the frontal armor trade; raid supply, refineries and support ships until the expensive platforms run dry.",
       "heroAssetId": "red-sea-saudi-infantry",
       "accent": "#d7af79",
+      "family": "sky",
       "unitIds": [
         "m1a2s",
         "sang",
@@ -346,42 +370,43 @@
       },
       "identity": {
         "motto": "Guard the lifeline. Keep your word.",
-        "story": "We are children of the desert and the sea, from families who kept their word when the land gave them little else. Our faith teaches generosity to the guest and steadfastness in hardship, and we hold to both. Today we are building cities, industries and a future our grandparents could only imagine. The Red Sea corridor carries that future and the livelihoods of millions on both shores, so we hold it open. Our National Guard stands where the line must not break.",
+        "story": "We are children of the desert and the sea, from families who kept their word when the land gave them little else. Today we are raising cities of glass from the sand, and we have bought the finest shield in the world to stand over them. Our elders taught us generosity to the guest and steadfastness in hardship, and we keep both. Whatever the future costs, we can pay for it, and we will defend every riyal of it.",
         "keywords": [
-          "Faith",
           "Honour",
-          "Ambition"
+          "Ambition",
+          "Prosperity"
         ]
       },
       "rivalViews": [
         {
-          "rival": "yemen",
-          "kind": "grievance",
-          "text": "They answered our quarrels with air power and blockades, and called it stability. Their wealth can buy the heaviest armor in the world, but it cannot buy our consent."
-        },
-        {
-          "rival": "iran",
+          "rival": "turkey",
           "kind": "propaganda",
-          "text": "They own the newest tanks money can buy and still invite distant powers to guard their skies. A fortress rented from strangers is only as loyal as the next payment."
+          "text": "They own the newest kit money can buy and still call a salesman when the radar blinks. A fortress you rent is only as loyal as the next invoice."
         },
         {
-          "rival": "lebanon",
+          "rival": "china",
           "kind": "grievance",
-          "text": "Their money moves faster than their armies, and it always seems to arrive on the far side of our fight. They lecture the region about stability while choosing partners by what they can sell."
+          "text": "They buy from every catalogue and build from none. When the shipments stop, a gold-plated army learns very quickly who really owns its spare parts."
+        },
+        {
+          "rival": "israel",
+          "kind": "propaganda",
+          "text": "A shield you buy is a shield someone else understands better than you do. They have some of the finest interceptors in the region and the patience to read the manual later."
         }
       ]
     },
     {
       "id": "yemen",
-      "name": "Yemen",
-      "title": "Red Sea Resistance",
-      "tagline": "Choose the moment, not the front line.",
-      "story": "Across the fictional Red Sea 2026 theatre, a lighter force contests supply routes through mobility and selective pressure. Technicals and strike drones reward choosing engagements carefully instead of matching heavy armor head-on.",
-      "playstyle": "Scout first, attack exposed targets and relocate. Preserve mobile units for the next opportunity.",
-      "strengths": "Mobile harassment and asymmetric strike pressure.",
-      "counterplay": "Cover vulnerable routes and intercept light vehicles before they can disengage.",
+      "name": "Tidebreakers",
+      "title": "Masters of the Narrow Sea",
+      "tagline": "Little steel, long reach. The strait belongs to the patient.",
+      "story": "The Tidebreakers are mountain corsairs who learned the sea. They have little steel, so they bring speed, nerve and cheap machines: coastal missile batteries hidden in the wadis, unmanned boats that hunt warships and drones that cost less than the missile sent to stop them. They never fight for the open field; they make a narrow sea too dangerous for any enemy fleet.",
+      "playstyle": "Scout first, ambush from concealment and relocate. Pair coastal batteries with Sahaab boats to deny the water, and keep the light vehicles alive for the next strike.",
+      "strengths": "Sea denial, mobile harassment, cheap drones and attack boats, and concealed coastal defenses.",
+      "counterplay": "Escort your fleet with air cover, sweep the coast with detectors and catch the light vehicles in the open before they can disengage.",
       "heroAssetId": "red-sea-yemen-infantry",
       "accent": "#c8c78b",
+      "family": "swarm",
       "unitIds": [
         "tech",
         "samad",
@@ -405,54 +430,55 @@
           "profileId": "world-war-iii",
           "description": "Classic sprite-based battlefield with this modern faction\u2019s native rules and roster.",
           "engineFactionId": "yemen",
-          "name": "Yemen"
+          "name": "Tidebreakers"
         },
         "ra2": {
           "status": "implemented",
           "profileId": "ra2-modern",
           "description": "RA2-specific actors and balance on an isometric battlefield. Shares the faction identity, not identical statistics or every mechanic.",
           "engineFactionId": "yemen",
-          "name": "Yemen"
+          "name": "Tidebreakers"
         }
       },
       "identity": {
         "motto": "Steadfast as the mountains.",
-        "story": "Ours is the ancient land of Saba, of terraced mountains, coffee and caravan roads older than empires. We are mountain people and sea people, bound by tribe, faith and an unbending sense of dignity. Others have tried to command these mountains, and the mountains outlasted them. We have little steel, so we fight with speed, patience and ingenuity: a pickup truck, a drone and a crew that knows every road. We would rather be poor and free than rich and told where to stand.",
+        "story": "Our grandfathers grew coffee on terraces cut into the clouds, and our grandmothers sailed the reefs by starlight. We are mountain people and sea people, and we would rather be poor and free than rich and told where to stand. We have little steel, so we fight with nerve and ingenuity: a pickup, a drone, an unmanned boat and a crew that knows every reef and every wadi. The strait is narrow, the mountains are old, and we are patient.",
         "keywords": [
           "Steadfastness",
           "Dignity",
-          "Ingenuity"
+          "Nerve"
         ]
       },
       "rivalViews": [
         {
-          "rival": "saudi-arabia",
-          "kind": "grievance",
-          "text": "They turn a sea lane that feeds two continents into a gamble. Their drones are cheap, but every merchant crew they endanger belongs to someone who never chose a side."
-        },
-        {
-          "rival": "israel",
-          "kind": "propaganda",
-          "text": "Their command fires at targets far beyond its own borders to win applause at home. A leadership that needs a distant enemy to stay united is fighting for slogans, not for the people it claims to protect."
-        },
-        {
           "rival": "china",
           "kind": "propaganda",
-          "text": "Harassing a shipping lane does not make anyone a navy. Every container they delay raises the price of bread in ports that have nothing to do with their war."
+          "text": "A navy of skiffs and pickup trucks still insists on calling itself a navy. They are brave and they are clever, and they will tell you so between every reload."
+        },
+        {
+          "rival": "turkey",
+          "kind": "grievance",
+          "text": "We sell real boats with real hulls; they strap a warhead to a jet ski and call it doctrine. Worse, it works, and now every admiral wants to talk about it."
+        },
+        {
+          "rival": "lebanon",
+          "kind": "propaganda",
+          "text": "They traded the mountain for the sea and never stop boasting about the view. A ridge does not rock, does not rust and does not get seasick."
         }
       ]
     },
     {
       "id": "israel",
       "name": "Israel",
-      "title": "Precision support",
-      "tagline": "Protect the formation. Coordinate the strike.",
-      "story": "A fictional strategy-game roster built around protected armor, forward observation and vulnerable support nodes. Its statistics and abilities are game abstractions.",
-      "playstyle": "Keep armor, carriers and observers together. Use powered relays to improve firing cycles and service stations to preserve damaged vehicles.",
-      "strengths": "Durable armor, infantry transport, finite-ammunition aviation, guided fires and local support.",
-      "counterplay": "Attack support nodes, cut power and surround expensive units with anti-armor or air threats.",
+      "title": "The Layered Shield",
+      "tagline": "Every threat at its own altitude. When the shield holds, the hammer falls.",
+      "story": "Israel meets every threat at its own altitude. Interceptor batteries and mobile air shields stack the sky, forward observers find the target, and Merkava armor delivers the answer while Namer carriers keep the infantry alive. When the shield holds, the hammer falls.",
+      "playstyle": "Keep armor, carriers, observers and shields together. Layer interceptors over the formation, power the relays for faster firing cycles and pull damaged vehicles back to service stations.",
+      "strengths": "Layered air defense, protected armor, infantry transport, guided fires and local repair.",
+      "counterplay": "Overload the shield with volume, cut the power and attack the support nodes; surround expensive units with anti-armor teams.",
       "heroAssetId": "israel-roster",
       "accent": "#80b8ff",
+      "family": "sky",
       "unitIds": [
         "ilrifle",
         "ilat",
@@ -490,43 +516,44 @@
         }
       },
       "identity": {
-        "motto": "Every soldier covered. Every home defended.",
-        "story": "Our country is small enough to cross in an afternoon, so every border is a front door. Most of us are reservists: teachers, engineers and farmers who leave the family table when the call comes. We carry a long memory, and it taught us to trust our own hands, our own ingenuity and one another. In our formations nobody moves alone: the observer, the tank and the shield cover each other. We do not fight to be feared; we fight so that our children can sleep.",
+        "motto": "Nothing gets through.",
+        "story": "Our country is small enough to cross in an afternoon, so every border is a front door. Most of us are reservists, teachers, engineers and farmers who leave the family table when the call comes. We trust nothing we have not seen twice, and we build a shield for every altitude: one for the rocket, one for the drone, one for the missile and one for whatever comes next. In our formations nobody moves alone, and nobody is left outside the shield.",
         "keywords": [
           "Protection",
-          "Ingenuity",
-          "Memory"
+          "Vigilance",
+          "Ingenuity"
         ]
       },
       "rivalViews": [
         {
-          "rival": "lebanon",
-          "kind": "grievance",
-          "text": "They fly over our hills as if the sky belonged to them. Behind all that precision is a command that has never learned to leave other people's ground."
-        },
-        {
-          "rival": "iran",
+          "rival": "china",
           "kind": "propaganda",
-          "text": "They call their walls and interceptors defense, yet their reach always seems to end in someone else's country. Precision without restraint is still a very long arm."
+          "text": "They build a shield for every altitude and a committee to argue about each one. Perfection is a fine doctrine until the bill for interceptors arrives."
         },
         {
-          "rival": "yemen",
+          "rival": "saudi-arabia",
           "kind": "grievance",
-          "text": "They trust machines more than neighbours, and every wall they build makes the region smaller. Their formations are protected so carefully that they forget who is standing outside them."
+          "text": "They trust nothing they have not seen twice, including their friends. The finest shield in the region still cannot make a nervous perfectionist relax."
+        },
+        {
+          "rival": "turkey",
+          "kind": "propaganda",
+          "text": "They build a shield for every altitude; we build wings for every altitude. A shield can only wait for the storm, and wings choose where it breaks."
         }
       ]
     },
     {
       "id": "lebanon",
-      "name": "Lebanon",
-      "title": "Cedar Guard",
+      "name": "Cedar Guard",
+      "title": "The Ridge Remembers",
       "tagline": "Few fighters. Many rockets. Small drones.",
-      "story": "The Cedar Guard is a fictional mountain-defence force built around light infantry, concealed positions and vulnerable support nodes. It depicts gameplay roles, not real-world capability or operational doctrine.",
+      "story": "The Cedar Guard is a mountain army that fights from the ridge. A small core of veteran fighters hides in every fold of the hills, cheap rocket volleys fall from launchers that move after every shot, and FPV drones small enough to carry in two hands hunt armor worth a hundred times more. The hills fight for them, and the ridge remembers.",
       "playstyle": "Field a small core of veteran fighters, cover them with cheap rocket volleys and launch FPV drones from concealment. Fight from rough ground, keep drone teams inside their link and move launchers after each volley.",
       "strengths": "Veteran infantry from the first minute, cheap rocket volume and regenerating micro-drones that cannons and artillery cannot hit.",
       "counterplay": "Anti-air and small arms down FPV drones; kill the operator or leave the link. Close the rocket minimum range and use splash and detection against fewer, costlier fighters.",
       "heroAssetId": "lebanon-roster",
       "accent": "#b3b881",
+      "family": "swarm",
       "unitIds": [
         "hzrifle",
         "hzat",
@@ -554,19 +581,19 @@
           "profileId": "world-war-iii",
           "description": "Local development roster. Native rules and authored art are present; final art approval, broad balance validation and release confirmation remain pending.",
           "engineFactionId": "lebanon",
-          "name": "Lebanon"
+          "name": "Cedar Guard"
         },
         "ra2": {
           "status": "implemented",
           "profileId": "ra2-modern",
           "description": "Local development roster. Native rules and authored art are present; final art approval, broad balance validation and release confirmation remain pending.",
           "engineFactionId": "lebanon",
-          "name": "Lebanon"
+          "name": "Cedar Guard"
         }
       },
       "identity": {
-        "motto": "Patience is our armor. The hills are our walls.",
-        "story": "We are sons and daughters of the cedar mountains, raised among olive groves, stone villages and harbours older than any empire that claimed them. Our country is small, and patience has outlasted stronger armies. We have no fleets of jets, so we mastered what is simple, small and many: basic rockets, drones that fit in two hands, and hidden positions in every fold of the ridge. Our best soldiers train for years, and each of them carries the trust of a whole village. We do not fight for conquest; we fight so the villages behind us wake up free.",
+        "motto": "The mountain keeps its own.",
+        "story": "We are a mountain people, raised among cedar forests, stone terraces and harbours older than any empire that claimed them. We have no fleets of jets, so we mastered what is simple, small and many: basic rockets, drones that fit in two hands and hidden positions in every fold of the ridge. Our veterans train for years, and each of them knows every path from the snowline to the sea. Stronger armies have marched through these hills, and the ridge remembers every one of them.",
         "keywords": [
           "Cedar",
           "Patience",
@@ -575,19 +602,19 @@
       },
       "rivalViews": [
         {
-          "rival": "israel",
-          "kind": "propaganda",
-          "text": "They dig launchers into the hills and call it defence. Every ridge above our border hides a rocket, and every quiet season is spent digging in the next one."
-        },
-        {
           "rival": "turkey",
           "kind": "propaganda",
-          "text": "A country that hides rockets in its villages has built a fortress, not a peace. Every hidden launcher is a debt the whole nation ends up paying."
+          "text": "They hide in the hills and call it a strategy; we put drones over the hills and call it a Tuesday. Patience is a virtue right up until the other side can see in the dark."
         },
         {
           "rival": "china",
           "kind": "grievance",
-          "text": "Wars without front lines are poison for every port and partner. Their cheap rockets and swarms of tiny drones make the whole coast too dangerous to trade with, and they call that deterrence."
+          "text": "Wars without front lines are poison for every port and partner. Their rockets are cheap and their drones are tiny, and every ridge they hold is one more road nobody can build."
+        },
+        {
+          "rival": "yemen",
+          "kind": "propaganda",
+          "text": "They have one ridge and they think it is a personality. Mountains are fine, but a mountain never caught a single fish."
         }
       ]
     }
@@ -2931,9 +2958,9 @@
     {
       "id": "greywolf",
       "factionId": "turkey",
-      "name": "Grey Wolf",
+      "name": "Kartal",
       "role": "Elite commander",
-      "story": "A single elite commando who conceals and speeds up the infantry around him.",
+      "story": "Kartal, the army's single elite commander: he conceals himself and speeds up the infantry around him.",
       "strengths": "Stay with infantry groups to shorten their reloads.",
       "counterplay": "Only one can exist and it cannot demolish; detection and armor beat it.",
       "assetIds": [],
@@ -2942,14 +2969,14 @@
           "actorId": "GREYWOLF",
           "repository": "engine",
           "rulesPath": "mods/ra/rules/turkey.yaml",
-          "name": "Grey Wolf",
+          "name": "Kartal",
           "role": "Elite commander"
         },
         "ra2": {
           "actorId": "r2greywolf",
           "repository": "mod",
           "rulesPath": "mods/rtsai/modern-factions/turkey-roster.yaml",
-          "name": "Grey Wolf",
+          "name": "Kartal",
           "role": "Elite commander"
         }
       }
@@ -3593,7 +3620,7 @@
           "actorId": "YMR",
           "repository": "engine",
           "rulesPath": "mods/ra/rules/red-sea.yaml",
-          "name": "Yemeni Mountain Rifleman",
+          "name": "Mountain Rifleman",
           "role": "Ambush infantry"
         },
         "ra2": {
@@ -3619,7 +3646,7 @@
           "actorId": "YRPG",
           "repository": "engine",
           "rulesPath": "mods/ra/rules/red-sea.yaml",
-          "name": "Yemeni RPG Hunter",
+          "name": "RPG Hunter",
           "role": "Anti-armor infantry"
         },
         "ra2": {
@@ -3645,7 +3672,7 @@
           "actorId": "YSPOT",
           "repository": "engine",
           "rulesPath": "mods/ra/rules/red-sea.yaml",
-          "name": "Yemeni Drone Spotter",
+          "name": "Drone Spotter",
           "role": "Drone spotter"
         },
         "ra2": {
@@ -3769,7 +3796,7 @@
     {
       "id": "hodeidah",
       "factionId": "yemen",
-      "name": "Hodeidah Missile Craft",
+      "name": "Reef Missile Craft",
       "role": "Missile craft",
       "story": "A coastal craft that fires anti-ship and shore missiles.",
       "strengths": "Fire inside a surveillance link for more range and damage.",
@@ -3780,7 +3807,7 @@
           "actorId": "r2hodeidah",
           "repository": "mod",
           "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
-          "name": "Hodeidah Missile Craft",
+          "name": "Reef Missile Craft",
           "role": "Missile craft"
         }
       }
@@ -3788,7 +3815,7 @@
     {
       "id": "mokha",
       "factionId": "yemen",
-      "name": "Mokha Surveillance Craft",
+      "name": "Shoal Watch Craft",
       "role": "Surveillance craft",
       "story": "A craft that links drone boats and coordinates missile fire.",
       "strengths": "Deploy its radar to link boats across fourteen cells and find submarines.",
@@ -3799,7 +3826,7 @@
           "actorId": "r2mokha",
           "repository": "mod",
           "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
-          "name": "Mokha Surveillance Craft",
+          "name": "Shoal Watch Craft",
           "role": "Surveillance craft"
         }
       }

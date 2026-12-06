@@ -40,7 +40,8 @@ test("the Faction viewer: every modern faction, its units drawn from the game's 
 
 test("the Faction viewer carries each faction's narrative: its own voice, its rivals' views with the framing, no flavour", async () => {
   const html = (await (await render("/viewer/lebanon")).text()).replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"');
-  assert.match(html, /Patience is our armor\./, "the motto, in the faction's voice");
+  const { catalog } = JSON.parse(readFileSync(new URL("../data/factions.generated.json", import.meta.url), "utf8"));
+  assert.ok(html.includes(catalog.factions.find(f => f.id === "lebanon").identity.motto), "the motto, in the faction's voice");
   assert.match(html, /In their own words/);
   assert.match(html, /Through their rivals’ eyes/);
   assert.match(html, /href="\/viewer\/israel"/, "each rival links to its own viewer");

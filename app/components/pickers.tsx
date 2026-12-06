@@ -13,7 +13,7 @@ export const factionAccent = (faction: RosterFaction) => dossierForRoster(factio
 /** Flag image URLs by roster faction id (public/faction-art/flags), computed on the server by `factionFlags`. */
 export type FlagMap = Record<string, string>;
 
-/** Factions of a mode grouped by side, each with its national flag, or its accent swatch when it is not a state. */
+/** Factions of a mode grouped by side, each with its flag (national, or a fictional force's emblem), else its accent swatch. */
 export function factionOptions(mode: GameMode, flags: FlagMap = {}): Option[] {
   return rosterFactions(mode).map(f => ({
     value: f.id, label: f.name, group: f.side,

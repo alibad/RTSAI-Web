@@ -65,12 +65,13 @@ test("new faction dossiers show their art, complete rosters and honest release s
     assert.equal(response.status, 200);
     const html = await response.text();
     assert.match(html, /Units, buildings &amp; defenses/);
+    assert.match(html, /<span class="eyebrow">[A-Z][a-z]+ family · /, "the hero names the faction's doctrine family");
     assert.match(html, mode === "ra2" && claimedByRelease(faction) ? /In public Windows release/ : /Development · release unconfirmed/);
     assert.match(html, new RegExp(`/faction-art/lineups/${faction}-1440\\.[0-9a-f]{12}\\.avif`));
     assert.ok((html.match(/class="roster-card"/g) ?? []).length >= 16, `${faction}/${mode} shows its own units as cards`);
     assert.match(html, faction === "israel" ? /Coordination Relay/ : /Signal Post/);
     if (faction === "israel") assert.match(html, /src="\/faction-art\/flags\/israel\.[0-9a-f]{12}\.svg"/);
-    // Lebanon shows its national flag like every other faction; its original emblem is retired.
+    // Lebanon (the Cedar Guard) shows its emblem flag; its original glyph emblem stays retired.
     else { assert.match(html, /src="\/faction-art\/flags\/lebanon\.[0-9a-f]{12}\.svg"/); assert.doesNotMatch(html, /faction emblem|class="faction-emblem"/); }
   }
   const observer = await (await render('/units/ilobserver?mode=ra')).text();

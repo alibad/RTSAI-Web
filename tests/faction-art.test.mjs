@@ -45,7 +45,7 @@ test("all modern units have a render and a cameo; every faction has a lineup", (
   for (const [id, lineup] of Object.entries(manifest.lineups)) for (const actor of lineup.actors) assert.equal(manifest.units[actor].faction, id, `${id} lineup uses its own units`);
 });
 
-test("every flag is a flag-icons national flag (MIT), Lebanon's included", () => {
+test("every flag is a flag-icons national flag (MIT) or one of the project's own emblem flags", () => {
   const licence = read("public/faction-art/flags/LICENSE.txt").toString("utf8");
   assert.match(licence, /The MIT License/);
   assert.match(licence, /Panayiotis Lipiridis/);
@@ -57,9 +57,16 @@ test("every flag is a flag-icons national flag (MIT), Lebanon's included", () =>
     assert.doesNotMatch(svg, /flag-icons-|<script|href="(?!#)|url\((?!#)|<image|inkscape|sodipodi/i, flag.src);
     assert.match(svg, /^<svg [^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"[\s\S]*<\/svg>\s*$/, `${flag.src} is a complete SVG document`);
     assert.ok([...svg].every(c => c.charCodeAt(0) >= 32 || c === "\n" || c === "\r" || c === "\t"), `${flag.src} has no control characters`);
-    // No organisation flag is published (docs/faction-art.md): every flag is a 4:3 national flag under MIT.
+    // No organisation flag is published (docs/faction-art.md): every flag is 4:3, a national flag under MIT except the
+    // fictional forces' emblems (lebanon, yemen), which the project drew after the game's lobby emblems.
     assert.match(svg, /^<svg[^>]+viewBox="0 0 640 480"/);
-    assert.equal(record.kind, "national flag", id);
-    assert.match(record.licence, /^MIT/);
+    if (["lebanon", "yemen"].includes(id)) {
+      assert.equal(record.kind, "emblem flag", id);
+      assert.match(record.licence, /^project-made/);
+      assert.match(record.derivedFrom[0].role, /identity-flags\.py/);
+    } else {
+      assert.equal(record.kind, "national flag", id);
+      assert.match(record.licence, /^MIT/);
+    }
   }
 });

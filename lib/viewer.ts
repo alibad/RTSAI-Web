@@ -16,7 +16,7 @@ import { factionNarrative, type FactionIdentity } from "./faction-narrative";
 import { roleLabel } from "./art-lab/labels";
 import { unitArt, unitStats, flagSrc, type UnitStat } from "./faction-art";
 import { projectEffects, unitSounds, type PublicClip, type PublicSoundGroup } from "./faction-audio";
-import { CLASSIC_ADDON, dossierForRoster, factionById, rosterActors, rosterFactionById, rosterFactions, rosters, units as catalogUnits, unitLabel, type RosterFaction } from "./game-content";
+import { CLASSIC_ADDON, dossierForRoster, factionById, familyOf, rosterActors, rosterFactionById, rosterFactions, rosters, units as catalogUnits, unitLabel, type RosterFaction } from "./game-content";
 import { demoWeapons, DUMMY_ACTORS, DUMMY_NAMES, type DemoWeapon, type DummyKind, type ViewerDummy } from "./weapon-demo";
 
 export type ViewerWeapon = { id: string; projectile: string; range: number | null; reloadSeconds: number | null; damage: number | null; targets: string[] };
@@ -90,6 +90,8 @@ function originalRosters(): RosterFaction[] {
   const all = rosterFactions("ra2").filter(f => !dossierForRoster(f));
   return ["Allies", "Soviet"].flatMap(side => all.filter(f => f.side.startsWith(side)));
 }
+/** A modern faction's side as the game's lobby shows it: its doctrine family (catalog families). */
+const familyLabel = (faction: NonNullable<ReturnType<typeof factionById>>) => { const family = familyOf(faction); return family ? `${family.name} family` : null; };
 const originalAccent = (f: RosterFaction) => (f.side === "Allies" ? "#85afcc" : "#ce8779");
 
 /** Every faction the viewer covers: the modern factions, then the original countries. */
@@ -149,7 +151,7 @@ export function viewerFaction(catalogId: string): ViewerFaction | null {
   list.sort((a, b) => rank(a) - rank(b) || order(a) - order(b) || a.name.localeCompare(b.name));
   return {
     id: catalogId, name: faction.name, title: faction.title, tagline: faction.tagline, story: faction.story, playstyle: faction.playstyle,
-    strengths: faction.strengths, counterplay: faction.counterplay, accent: faction.accent, flag: flagSrc(catalogId), side: roster.side,
+    strengths: faction.strengths, counterplay: faction.counterplay, accent: faction.accent, flag: flagSrc(catalogId), side: familyLabel(faction) ?? roster.side,
     units: list,
     campaigns: campaignsForFaction(catalogId, "ra2").map(slimCampaign),
     otherCampaigns: allCampaigns("ra2").filter(c => !campaignsForFaction(catalogId, "ra2").includes(c)).map(slimCampaign),

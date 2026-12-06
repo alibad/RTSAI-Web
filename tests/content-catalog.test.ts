@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { availability, catalog, factionById, factions, mediaById, resolveMode, unitById, units, unitsForFaction, downloadHref, rosters, rosterActors, rosterFactions, rosterFactionById } from "../lib/game-content";
+import { availability, catalog, factionById, factions, familyOf, mediaById, resolveMode, unitById, units, unitsForFaction, downloadHref, rosters, rosterActors, rosterFactions, rosterFactionById } from "../lib/game-content";
 import { verifyEvidence } from "../scripts/release-evidence.mjs";
 import modRelease from "../data/rtsai-mod-release.json";
 
@@ -23,6 +23,12 @@ test("shared catalog has complete faction, unit, mode and media relationships", 
   assert.equal(unitById("cncloud")?.variants.ra?.actorId, "r2cloud");
   assert.equal(unitById("cncloud")?.variants.ra2?.actorId, "r2cloud");
   assert.equal(unitById("cnhaiwang")?.variants.ra2?.actorId, "r2haiwang");
+  // Every faction belongs to a doctrine family, and the site lists only the families its factions use.
+  for (const f of factions) assert.ok(familyOf(f), `${f.id} has a family`);
+  assert.deepEqual(catalog.families.map(x => x.id).sort(), [...new Set(factions.map(f => f.family))].sort());
+  // The catalog's newer factions have no art yet: they stay off the site until it exists (data/content-inputs scope).
+  for (const id of ["united-states", "poland", "russian-federation", "ukraine", "orchid-shield", "obsidian-directorate"]) assert.equal(factionById(id), undefined, id);
+  for (const profile of catalog.profiles) for (const id of profile.factionIds) assert.ok(factionById(id), `${profile.id}: ${id}`);
 });
 test("release coverage is mode-specific and unknown inputs are safe", () => {
   assert.equal(availability(factionById("saudi-arabia")!, "ra"), "Development · release unconfirmed");

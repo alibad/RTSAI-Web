@@ -16,8 +16,8 @@ Everything exported here is made by the project. No EA/RA2 file is ever opened.
                  run; buildings and defenses build up. Player colour: the mod's lobby red (F21818), remapped as
                  OpenRA's PlayerColorRemap does.
   lineups        one composite per modern faction, built from that faction's unit renders.
-  flags          national flags from lipis/flag-icons v7.3.2 (MIT), taken from the Studio's local copy in
-                 app/components/art/review/flags.ts.
+  flags          national flags from lipis/flag-icons v7.3.2 (MIT), and the project's own emblem flags for the
+                 fictional forces (EMBLEM_FLAGS), taken from the Studio's local copy in app/components/art/review/flags.ts.
 
 Outputs are content-hashed (immutable caching). data/faction-art.json is the slim manifest the pages read;
 data/faction-art-provenance.json records every output's source files and SHA-256s. Neither is served.
@@ -68,12 +68,18 @@ REMAP = range(16, 32)               # PlayerColorPalette RemapIndex of every ove
 SHADOW_RGBA = (0, 0, 0, 140)        # OpenRA ShadowIndex alpha
 RENDER_WIDTHS = (480, 240)
 LINEUP_WIDTHS = (1440, 720)
-# Factions whose flag is never published (the pages then show the faction's emblem). Empty: every faction shows its
-# national flag (docs/faction-art.md).
+# Factions whose flag is never published (the pages then show the faction's emblem). Empty: every faction shows a
+# flag (docs/faction-art.md).
 NO_FLAG: set[str] = set()
 # Flags that are not national flags from flag-icons, each with its own source and licence record. Empty since
-# 2026-11-13: the seventh modern faction is Lebanon and shows the flag-icons national flag.
+# 2026-11-13.
 ORGANISATION_FLAGS: dict[str, dict[str, str]] = {}
+# The fictional forces' own emblem flags (owner, 6 December 2026): no national flag. Each is drawn for the site, as a
+# 4:3 SVG, from the same geometry and colours as the game's lobby emblem in RTSAI-Mod tools/identity-flags.py.
+EMBLEM_FLAGS: dict[str, str] = {
+    "lebanon": "RTSAI-Mod tools/identity-flags.py cedar_guard()",
+    "yemen": "RTSAI-Mod tools/identity-flags.py tidebreakers()",
+}
 
 # Hero lineup per faction: back to front. Slots place each unit's trimmed render on the lineup canvas.
 LINEUPS = {
@@ -480,13 +486,18 @@ def clean_svg(svg: str) -> str:
 
 
 def studio_flags() -> dict[str, tuple[str, str]]:
-    """{faction: (svg, kind)} for every flag the site may publish: flag-icons national flags (MIT) and the
-    organisation flags the owner approved (ORGANISATION_FLAGS)."""
+    """{faction: (svg, kind)} for every flag the site may publish: flag-icons national flags (MIT), the project's
+    emblem flags (EMBLEM_FLAGS) and the organisation flags the owner approved (ORGANISATION_FLAGS)."""
     line = FLAG_SOURCE.read_text(encoding="utf8").splitlines()[1]
     svgs = json.loads(line[line.index("{"):line.rindex("}") + 1])
     out = {}
     for fid, svg in svgs.items():
         if fid in NO_FLAG:
+            continue
+        if fid in EMBLEM_FLAGS:
+            if re.search(r'id="flag-icons-', svg):
+                raise SystemExit(f"flag {fid} is listed as a project emblem but is a flag-icons flag; refusing to publish it")
+            out[fid] = (clean_svg(svg), "emblem")
             continue
         if fid in ORGANISATION_FLAGS:
             out[fid] = (clean_svg(svg), "organisation")
@@ -495,6 +506,30 @@ def studio_flags() -> dict[str, tuple[str, str]]:
             raise SystemExit(f"flag {fid} is neither a flag-icons SVG nor an approved organisation flag; refusing to publish it")
         out[fid] = (re.sub(r'\s+id="flag-icons-[a-z]{2}"', "", svg, count=1), "national")
     return out
+
+
+def add_flag(w: "Writer", fid: str, svg: str, kind: str) -> dict:
+    """Write one flag and its provenance record; returns its manifest entry."""
+    data = svg.encode("utf8")
+    if kind == "national":
+        record = {"kind": "national flag", "faction": fid, "licence": "MIT (lipis/flag-icons v7.3.2, flags/LICENSE.txt)",
+                  "derivedFrom": [{"role": "flag-icons v7.3.2 4x3 SVG, as embedded in the Studio", "path": rel(FLAG_SOURCE)}],
+                  "method": "root id attribute removed; drawing unchanged"}
+    elif kind == "emblem":
+        record = {"kind": "emblem flag", "faction": fid, "licence": "project-made (RTS AI); no national or organisation symbol",
+                  "derivedFrom": [{"role": f"emblem flag drawn for the site after the game's lobby emblem ({EMBLEM_FLAGS[fid]}), as embedded in the Studio", "path": rel(FLAG_SOURCE)}],
+                  "method": "editor metadata removed (prolog, comments, Inkscape data, ids, mm size); drawing unchanged"}
+    else:
+        org = ORGANISATION_FLAGS[fid]
+        record = {"kind": "organisation flag", "faction": fid, "licence": org["licence"],
+                  "derivedFrom": [{"role": f"organisation flag, as embedded in the Studio; source {org['source']}", "path": rel(FLAG_SOURCE)}],
+                  "method": "editor metadata removed (prolog, comments, Inkscape data, ids, mm size); drawing unchanged"}
+    if kind == "national":
+        size = (640, 480)
+    else:
+        vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', svg).group(1).split()]
+        size = (round(480 * vb[2] / vb[3]), 480)
+    return {"src": w.add("flags", fid, "svg", data, record), "width": size[0], "height": size[1]}
 
 
 # ---------------------------------------------------------------- main
@@ -550,20 +585,7 @@ def build() -> tuple[dict[str, bytes], dict, dict]:
     w.records.append({"path": "public/faction-art/flags/LICENSE.txt", "bytes": len(licence), "sha256": sha256(licence), "kind": "licence",
                       "derivedFrom": [source(FLAG_LICENSE, "flag-icons MIT licence")], "method": "copied unchanged"})
     for fid, (svg, kind) in studio_flags().items():
-        data = svg.encode("utf8")
-        if kind == "national":
-            record = {"kind": "national flag", "faction": fid, "licence": "MIT (lipis/flag-icons v7.3.2, flags/LICENSE.txt)",
-                      "derivedFrom": [{"role": "flag-icons v7.3.2 4x3 SVG, as embedded in the Studio", "path": rel(FLAG_SOURCE)}],
-                      "method": "root id attribute removed; drawing unchanged"}
-            size = (640, 480)
-        else:
-            org = ORGANISATION_FLAGS[fid]
-            record = {"kind": "organisation flag", "faction": fid, "licence": org["licence"],
-                      "derivedFrom": [{"role": f"organisation flag, as embedded in the Studio; source {org['source']}", "path": rel(FLAG_SOURCE)}],
-                      "method": "editor metadata removed (prolog, comments, Inkscape data, ids, mm size); drawing unchanged"}
-            vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', svg).group(1).split()]
-            size = (round(480 * vb[2] / vb[3]), 480)
-        manifest["flags"][fid] = {"src": w.add("flags", fid, "svg", data, record), "width": size[0], "height": size[1]}
+        manifest["flags"][fid] = add_flag(w, fid, svg, kind)
     provenance = {
         "schemaVersion": 1,
         "generatedBy": "scripts/export-faction-art.py",
