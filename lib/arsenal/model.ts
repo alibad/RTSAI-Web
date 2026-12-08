@@ -46,6 +46,23 @@ export type ArsenalData = {
   units: ArsenalUnit[];
 };
 
+/** Plain names for a record's class, status and a link's fidelity: the wall and the Unit studio say the same words. */
+export const CLASS_LABEL: Record<string, string> = {
+  soldier: "Infantry", "robot-ground": "Ground robot", mbt: "Main battle tank", ifv: "Fighting vehicle", apc: "Armoured carrier", mrap: "Protected truck",
+  "light-vehicle": "Light vehicle", spg: "Self-propelled gun", mlrs: "Rocket artillery", "ballistic-missile": "Ballistic missile", "cruise-missile": "Cruise missile",
+  hypersonic: "Hypersonic missile", sam: "Air defence", "c-ram": "Rocket and drone defence", laser: "Laser weapon", ew: "Jammer", aps: "Active protection",
+  fighter: "Fighter", "strike-aircraft": "Strike aircraft", bomber: "Bomber", "attack-helicopter": "Attack helicopter", transport: "Transport", uav: "Recon drone",
+  ucav: "Armed drone", "loitering-munition": "One-way attack drone", fpv: "FPV drone", carrier: "Carrier", warship: "Warship", "fast-attack-craft": "Fast attack craft",
+  usv: "Drone boat", uuv: "Underwater drone", submarine: "Submarine", "landing-ship": "Landing ship", radar: "Radar", other: "Other",
+};
+export const STATUS_LABEL: Record<string, string> = { "in-service": "In service", "combat-used": "Used in combat", testing: "In testing", unveiled: "Unveiled", announced: "Announced", cancelled: "Cancelled" };
+export const FIDELITY_LABEL: Record<Fidelity, string> = { real: "Real name", inspired: "Inspired by", generic: "Generic type", fictional: "Invented" };
+export const FIDELITY_HINT: Record<Fidelity, string> = {
+  real: "Carries the real system's name", inspired: "One real system under a name of our own", generic: "A type with no single real counterpart", fictional: "Invented for the story",
+};
+/** 9.53 -> "9.5 m", 73 -> "73 m". */
+export const metres = (n?: number | null) => n ? `${n >= 10 ? Math.round(n) : Math.round(n * 10) / 10} m` : null;
+
 /**
  * A licence that lets the page show the picture, with credit. Anything else (unverified, press photos, fair use,
  * non-commercial) is a reference link only: never drawn.

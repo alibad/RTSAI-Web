@@ -17,6 +17,10 @@ game stays fiction: real hardware, a fictional war.
 
 A faction's dossier shows a strip of its country's systems; each opens on the wall.
 
+The **Unit studio** (`/art/review`, local app) shows the same link beside the art being judged: a "Real world" panel
+in the inspector with the real system's photo and credit, its public size, how to recognise it and its look-alikes
+(`app/components/art/review/RealWorld.tsx`). It reads the local API, so it is absent where the mod is not served.
+
 The address keeps the place: `?view=arsenal&lens=units&who=turkey&id=bozkir`.
 
 ## Where it runs
