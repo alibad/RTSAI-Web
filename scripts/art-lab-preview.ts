@@ -15,6 +15,7 @@ import { createUnitStudioService } from "../lib/unit-studio-server";
 import { contentPlayEntry } from "../lib/content-play-entry";
 import { createConceptForgeMiddleware } from "../lib/concept-forge/server";
 import { createStoryMiddleware, STORY_ROUTE } from "../lib/story/server";
+import { createArsenalMiddleware, ARSENAL_ROUTE } from "../lib/arsenal/server";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const output = resolve(root, ".cache/art-lab-client");
@@ -74,6 +75,8 @@ const forgeHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><m
 const forge = createConceptForgeMiddleware();
 // Story & Research: the website's /admin/story reads story/ live and saves edits back to it (lib/story/server.ts).
 const story = createStoryMiddleware(root);
+// The Arsenal wall on the same page: RTSAI-Mod/catalog/arsenal read live, decisions and links saved back (lib/arsenal/server.ts).
+const arsenal = createArsenalMiddleware(root);
 const api = createArtReviewMiddleware({ root: process.env.RTSAI_ART_DIR ?? resolve(root, "../RTSAI-Art"), env: "development", originals: originalsConfig(root), webRoot: root, previewMod: resolve(root, process.env.RTSAI_PREVIEW_MOD_DIR ?? "../RTSAI-Mod-wt-art-preview") });
 // The admin Faction viewer's Sound desk (decisions to RTSAI-Art/sound-review.json; the mod is read in place).
 const desk = createSoundReviewMiddleware({ ...soundDeskConfig(root), env: "development" });
@@ -118,6 +121,7 @@ createServer((req, res) => {
   if (req.url?.startsWith("/api/sound-review/")) { void desk(req, res); return; }
   if (req.url?.startsWith("/api/concept-forge/")) { void forge(req, res); return; }
   if (req.url === STORY_ROUTE || req.url?.startsWith(`${STORY_ROUTE}/`) || req.url?.startsWith(`${STORY_ROUTE}?`)) { void story(req, res); return; }
+  if (req.url === ARSENAL_ROUTE || req.url?.startsWith(`${ARSENAL_ROUTE}/`) || req.url?.startsWith(`${ARSENAL_ROUTE}?`)) { void arsenal(req, res); return; }
   if (isPlayPath(req.url)) { toGame(req, res); return; }
   const path = new URL(req.url ?? "/", "http://127.0.0.1").pathname;
   if (req.method === "GET") {

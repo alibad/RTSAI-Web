@@ -4,8 +4,8 @@
  * arcs, from the markdown in story/. The bundled snapshot (data/story.generated.json) shows everywhere; in the local
  * app and the dev server the page reads story/ live and saves edits back to it (lib/story/server.ts).
  */
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
-import { ArrowLeft, BookOpen, Check, Copy, Download, ExternalLink, FileText, Map as MapIcon, Plus, Save, Swords, TriangleAlert } from "lucide-react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import { ArrowLeft, BookOpen, Check, Copy, Crosshair, Download, ExternalLink, FileText, Map as MapIcon, Plus, Save, Swords, TriangleAlert } from "lucide-react";
 import snapshot from "../../../data/story.generated.json";
 import { LOCAL_APP } from "../../../lib/admin";
 import { factionById } from "../../../lib/game-content";
@@ -14,10 +14,15 @@ import {
   type Arc, type Bible, type Dossier, type StoryData, type StoryFiles, type StoryStatus,
 } from "../../../lib/story/parse";
 import { Markdown, inline } from "./Markdown";
+import type { ArsenalView } from "./ArsenalWall";
 import "./story.css";
 
+// The arsenal carries a few hundred records: its code and data load when the wall or a dossier's strip is shown.
+const ArsenalWall = lazy(() => import("./ArsenalWall"));
+const ArsenalBand = lazy(() => import("./ArsenalWall").then(m => ({ default: m.ArsenalBand })));
+
 type Kind = "factions" | "arcs" | "notes" | "bible";
-type View = { v: "board" } | { v: "faction"; id: string } | { v: "bible"; doc: string } | { v: "arcs" } | { v: "arc"; id: string };
+type View = { v: "board" } | { v: "faction"; id: string } | { v: "bible"; doc: string } | { v: "arcs" } | { v: "arc"; id: string } | ({ v: "arsenal" } & ArsenalView);
 type Draft = { kind: Kind; id: string; text: string; isNew: boolean };
 /** A draft belongs to the page it was opened on: going back closes it. */
 type OpenDraft = Draft & { at: string };
@@ -42,6 +47,7 @@ function readView(search: string): View {
     case "bible": return { v: "bible", doc: id || "world" };
     case "arcs": return { v: "arcs" };
     case "arc": return id ? { v: "arc", id } : { v: "arcs" };
+    case "arsenal": return { v: "arsenal", lens: q.get("lens") === "units" ? "units" : "systems", ...(id ? { id } : {}), ...(q.get("who") ? { who: q.get("who")! } : {}) };
     default: return { v: "board" };
   }
 }
@@ -49,6 +55,7 @@ function viewQuery(view: View) {
   const q = new URLSearchParams();
   if (view.v !== "board") q.set("view", view.v);
   if (view.v === "faction" || view.v === "arc") q.set("id", view.id);
+  if (view.v === "arsenal") { if (view.lens === "units") q.set("lens", "units"); if (view.who) q.set("who", view.who); if (view.id) q.set("id", view.id); }
   if (view.v === "bible" && view.doc !== "world") q.set("id", view.doc);
   const s = q.toString();
   return s ? `?${s}` : window.location.pathname;
@@ -87,6 +94,11 @@ export function StoryWorkspace() {
     window.dispatchEvent(new Event(NAV_EVENT));
     window.scrollTo({ top: 0 });
   }, [setDraft]);
+  // Inside the wall a click picks a card or a filter: the address follows, the page stays where it is.
+  const onArsenal = useCallback((next: ArsenalView) => {
+    window.history.pushState(null, "", viewQuery({ v: "arsenal", ...next }));
+    window.dispatchEvent(new Event(NAV_EVENT));
+  }, []);
 
   const save = async (d: Draft) => {
     const r = await fetch("/api/story/file", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
@@ -97,23 +109,25 @@ export function StoryWorkspace() {
     if (d.isNew) go(d.kind === "arcs" ? { v: "arc", id: d.id } : d.kind === "factions" ? { v: "faction", id: d.id } : { v: "bible", doc: d.kind === "notes" ? d.id : "world" });
   };
 
-  const tab = view.v === "faction" || view.v === "board" ? "board" : view.v === "arc" || view.v === "arcs" ? "arcs" : "bible";
-  return <main id="main-content" className="st-page">
+  const tab = view.v === "faction" || view.v === "board" ? "board" : view.v === "arc" || view.v === "arcs" ? "arcs" : view.v === "arsenal" ? "arsenal" : "bible";
+  return <main id="main-content" className={`st-page ${tab === "arsenal" ? "is-arsenal" : ""}`}>
     <header className="st-head">
       <div>
         <span className="eyebrow">ADMIN · STORY &amp; RESEARCH</span>
         <h1>Every faction, grounded and worth fighting for.</h1>
-        <p>Research dossiers, the world&apos;s story bible and the campaign arcs, from <code>RTSAI-Web/story/</code>.</p>
+        <p>Research dossiers, the world&apos;s story bible and the campaign arcs, from <code>RTSAI-Web/story/</code>, and the real-world arsenal the units stand for.</p>
       </div>
-      <SourceNote live={live} changed={changed} />
+      {tab !== "arsenal" && <SourceNote live={live} changed={changed} />}
     </header>
     <nav className="st-tabs" aria-label="Story and research">
       <button type="button" aria-current={tab === "board" ? "page" : undefined} onClick={() => go({ v: "board" })}><Swords size={15} aria-hidden="true" />Factions <small>{data.dossiers.length}</small></button>
       <button type="button" aria-current={tab === "bible" ? "page" : undefined} onClick={() => go({ v: "bible", doc: "world" })}><BookOpen size={15} aria-hidden="true" />Story bible</button>
       <button type="button" aria-current={tab === "arcs" ? "page" : undefined} onClick={() => go({ v: "arcs" })}><MapIcon size={15} aria-hidden="true" />Campaign arcs <small>{data.arcs.length}</small></button>
+      <button type="button" aria-current={tab === "arsenal" ? "page" : undefined} onClick={() => go({ v: "arsenal", lens: "systems" })}><Crosshair size={15} aria-hidden="true" />Arsenal</button>
     </nav>
     {data.problems.length > 0 && <Problems items={data.problems.map(p => `${p.file}: ${p.problem}`)} />}
     {draft ? <Editor draft={draft} live={live} onChange={setDraft} onSave={save} onCancel={() => setDraft(null)} />
+      : view.v === "arsenal" ? <Suspense fallback={<p className="st-empty">Opening the arsenal…</p>}><ArsenalWall view={view} onView={onArsenal} /></Suspense>
       : view.v === "board" ? <Board data={data} go={go} onNew={name => {
           const id = slug(name);
           if (!ID_PATTERN.test(id)) return;
@@ -270,6 +284,7 @@ function FactionView({ data, id, go, onEdit }: { data: StoryData; id: string; go
     </div>
     {d.weapons.length > 0 && <section className="st-band"><h3>Signature weapons</h3>
       <ul className="st-tiles">{d.weapons.map((w, i) => <li key={i}><b>{inline(w.name)}</b>{w.text && <span>{inline(firstSentence(w.text))}</span>}</li>)}</ul></section>}
+    <Suspense fallback={null}><ArsenalBand faction={d.catalog ?? d.id} dossier={d.id} onOpen={v => go({ v: "arsenal", ...v })} /></Suspense>
     {d.hooks.length > 0 && <section className="st-band"><h3>Story hooks</h3>
       <ul className="st-tiles hooks">{d.hooks.map((h, i) => { const n = namedItem(h); return <li key={i}><b>{inline(n.name)}</b>{n.text && <span>{inline(firstSentence(n.text))}</span>}</li>; })}</ul></section>}
     <div className="st-dossier-body">

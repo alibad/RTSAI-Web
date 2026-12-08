@@ -34,7 +34,7 @@ export const ADMIN_SURFACES: AdminSurface[] = [
   { id: "inbox", title: "Review inbox", href: "/admin/review", needs: null,
     about: "Clips of the game from every front. Answer each with Looks good, Skip or a voice note; fixed clips come back to check." },
   { id: "story", title: "Story & Research", href: "/admin/story", needs: null,
-    about: "Every faction's research dossier, the story bible and the campaign arcs. Read-only here; edit and save in the local app." },
+    about: "Every faction's research dossier, the story bible, the campaign arcs, and the Arsenal wall: real weapon systems and the units that stand for them. Read-only here; edit and decide in the local app." },
   { id: "campaigns", title: "Campaign studio", href: "/workshop/campaigns?mode=ra2", needs: null,
     about: "Stories, characters, missions and briefings. Drafts stay in the browser you write them in." },
   { id: "arena", title: "AI Arena", href: "/workshop/arena?mode=ra2",

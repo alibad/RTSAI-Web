@@ -22,6 +22,7 @@ It is listed on the /admin hub and as "Story" in the maker bar's Battles group, 
 | Dossier | Numbers first (weapons, hooks, sources, questions, the bar), then signature weapons and story hooks as tiles, then every section folded to its first sentence (the snapshot open), signature weapons, the bar, open questions, sources with their sites, the arcs it appears in. Links to the faction's Faction Studio page (local app) and its players' page. |
 | Story bible | `story/bible.md` (the world direction, editable), the notes in `story/notes/` and, read-only, the campaign's own bible *Lines of Hope* (`RTSAI-Mod/docs/story-bible.md`, snapshotted at sync time). |
 | Campaign arcs | One card per arc, then a timeline of its acts and their chapters, the acts and numbered chapters, with the factions involved linked to their dossiers. |
+| Arsenal | The real systems on file and which game unit stands for which (owner, 8 Dec 2026): see `docs/arsenal.md`. A dossier shows a strip of its country's systems. |
 
 ## The files
 

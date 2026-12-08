@@ -62,6 +62,10 @@ function artReviewDevApi(): Plugin {
       const { createStoryMiddleware } = await import("./lib/story/server");
       const story = createStoryMiddleware(webRoot);
       server.middlewares.use((req, res, next) => { if (req.url?.split("?")[0].startsWith("/api/story")) void story(req, res); else next(); });
+      // The Arsenal wall: RTSAI-Mod/catalog/arsenal read live, the owner's decisions and links saved back (lib/arsenal/server.ts, dev only).
+      const { createArsenalMiddleware } = await import("./lib/arsenal/server");
+      const arsenal = createArsenalMiddleware(webRoot);
+      server.middlewares.use((req, res, next) => { if (req.url?.split("?")[0].startsWith("/api/arsenal")) void arsenal(req, res); else next(); });
     },
   };
 }
