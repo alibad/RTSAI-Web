@@ -83,6 +83,20 @@ test("states, coverage and the best-next order follow the links and the pipeline
   assert.deepEqual(coverage(indexArsenal(ix.data)).gaps, ["kargu"]);
 });
 
+test("a behaviour whose rules are written and measured counts as ready in the best-next order", () => {
+  const { web } = fixture();
+  const data = loadArsenal(web)!;
+  const scoreWith = (state: "ready" | "template" | "wire" | "build") => {
+    const copy = structuredClone(data);
+    copy.behaviours.find(b => b.id === "armed-drone")!.state = state;
+    const ix = indexArsenal(copy);
+    return ix.score(ix.data.systems[1]);
+  };
+  assert.equal(scoreWith("template"), scoreWith("ready"));
+  assert.ok(scoreWith("template") > scoreWith("wire"));
+  assert.ok(scoreWith("wire") > scoreWith("build"));
+});
+
 test("a decision and a link save to the mod in its own format and refresh the snapshot", () => {
   const { web, mod } = fixture();
   let data: ArsenalData = writeDecision(web, "turkey-tb3", "approved", "turkey");

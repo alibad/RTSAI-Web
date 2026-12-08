@@ -26,7 +26,7 @@ const CLASS_ICON: Record<string, LucideIcon> = {
   soldier: Users, "robot-ground": Bot, "ballistic-missile": Rocket, "cruise-missile": Rocket, hypersonic: Rocket, mlrs: Rocket, sam: Shield, "c-ram": Shield,
   aps: Shield, laser: Zap, ew: Radar, radar: Radar,
 };
-const BEHAVIOUR_LABEL: Record<BehaviourState, string> = { ready: "Works in the game today", wire: "The engine has it; no unit uses it yet", build: "Needs new rules or art" };
+const BEHAVIOUR_LABEL: Record<BehaviourState, string> = { ready: "Works in the game today", template: "Rules written and measured; not in play yet", wire: "The engine has it; no unit uses it yet", build: "Needs new rules or art" };
 const STAGE_STEPS: Stage[] = ["approved", "modelled", "drafted", "in-game"];
 const STAGE_LABEL: Record<Stage, string> = { approved: "Approved", modelled: "Modelled", drafted: "Playable draft", "in-game": "In the game", skipped: "Skipped", parked: "Not now" };
 const STATES: SystemState[] = ["in-game", "coming", "open", "near", "skipped"];

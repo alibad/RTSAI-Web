@@ -10,7 +10,9 @@ export const STAGES = ["approved", "modelled", "drafted", "in-game", "skipped", 
 export type Stage = (typeof STAGES)[number];
 export const DOMAINS = ["land", "air", "sea", "undersea"] as const;
 export type Domain = (typeof DOMAINS)[number];
-export type BehaviourState = "ready" | "wire" | "build";
+/** ready: units play it today. template: its rules are written and measured but not in play: no unit has them yet (a new unit
+ *  inherits `inherit`), or units have them behind a switch that is off. wire: the engine can do it, no rules yet. build: needs new rules or art. */
+export type BehaviourState = "ready" | "template" | "wire" | "build";
 
 export type ArsenalImage = { url: string; license: string; what: string; author?: string; thumb?: string; w?: number; h?: number };
 export type ArsenalSystem = {
@@ -24,7 +26,7 @@ export type ArsenalSystem = {
   country: string;
 };
 export type ArsenalLink = { fidelity: Fidelity; refs: string[]; near?: string[]; note?: string };
-export type ArsenalBehaviour = { id: string; title: string; state: BehaviourState; template: string | null; actors: string[]; how: string };
+export type ArsenalBehaviour = { id: string; title: string; state: BehaviourState; template: string | null; inherit?: string | null; actors: string[]; how: string };
 export type PipelineItem = { stage: Stage; faction: string | null; unit: string | null; date: string; by: string; note: string };
 /** `flag` is a picture on this site: the national flag (flag-icons, MIT), or null. */
 export type ArsenalCountry = { id: string; name: string; factions: string[]; checked: string; trends: string[]; flag: string | null };
@@ -130,7 +132,7 @@ export function indexArsenal(data: ArsenalData) {
   /** How much an undecided system would add, and how ready it is to become a unit: higher first on "best next". */
   const score = (s: ArsenalSystem) => {
     const b = behaviourById.get(s.game.archetype);
-    return (fills(s).length ? 4 : 0) + (s.newSince2024 ? 3 : 0) + (b?.state === "ready" ? 3 : b?.state === "wire" ? 2 : 0) + (shownImage(s) ? 1 : 0)
+    return (fills(s).length ? 4 : 0) + (s.newSince2024 ? 3 : 0) + (b?.state === "ready" || b?.state === "template" ? 3 : b?.state === "wire" ? 2 : 0) + (shownImage(s) ? 1 : 0)
       + (s.size?.length_m ? 1 : 0) + (s.status === "combat-used" || s.status === "in-service" ? 1 : 0) + (s.confidence === "high" ? 1 : 0);
   };
   return { data, systemById, unitById, factionById, countryById, behaviourById, unitsOf, stateOf, score, fills };

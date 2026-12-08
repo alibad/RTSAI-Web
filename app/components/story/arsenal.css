@@ -119,6 +119,7 @@
 .ar-pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 6px; background: #1a2118; border: 1px solid #2c3326; font-size: 12px; }
 .ar-beh { font-size: 11px; padding: 1px 7px; border-radius: 999px; }
 .ar-beh.b-ready { background: #1f3a24; color: #a6dc9e; }
+.ar-beh.b-template { background: #1d3540; color: #a3d7ea; }
 .ar-beh.b-wire { background: #3a3220; color: #f0d79a; }
 .ar-beh.b-build { background: #3a2a22; color: #e6b9a0; }
 .ar-steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
