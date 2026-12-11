@@ -14,7 +14,7 @@ import { factions, dossierForRoster, rosterFactions } from "../lib/game-content"
 import { PathPage } from "./components/PathChrome";
 
 const canonicalUrl = "https://rtsai.net";
-const description = "Seven real-world factions. One fictional war. A modern real-time strategy game with an AI co-commander. Play in your browser or download the Windows alpha.";
+const description = "Seven modern factions. One fictional war. A modern real-time strategy game with an AI co-commander. Play in your browser or download the Windows alpha.";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -39,7 +39,7 @@ export default async function Home() {
     ],
   };
   const steps = [
-    { title: "Choose your side", text: `${count(modern.length)} real-world factions, each with its own doctrine, signature units, voice and counters. A fictional war, never a real one.` },
+    { title: "Choose your side", text: `${count(modern.length)} modern factions, each with its own doctrine, signature units, voice and counters. A fictional war, never a real one.` },
     { title: "Build and fight", text: "Classic top-down or isometric, in your browser. Its own art, sound and maps: nothing else to install." },
     { title: "Keep the final say", text: "The optional local co-commander sees only what you see, and you review every order. The browser game runs without it." },
   ];
@@ -52,7 +52,7 @@ export default async function Home() {
           <div className="hqp-hero-grid">
             <div className="hqp-hero-copy">
               <p className="hqp-eyebrow">RTS AI · Modern real-time strategy</p>
-              <h1 className="hqp-display" id="hero-title">Seven real-world factions. <em>One fictional war.</em></h1>
+              <h1 className="hqp-display" id="hero-title">Seven modern factions. <em>One fictional war.</em></h1>
               <p className="hqp-lede">A real-time strategy game with its own art, sound and maps. Play it free in your browser.</p>
               <div className="hqp-ctas">
                 <a className="hqp-btn hqp-btn-ember" href="/play/" data-analytics-event="play_browser">Play in your browser</a>

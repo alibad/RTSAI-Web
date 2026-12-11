@@ -10,7 +10,7 @@ import { EA_NOTICE } from "../../lib/ea-notice";
 import "./factions.css";
 import { PathPage } from "../components/PathChrome";
 
-export const metadata: Metadata = { title: "Factions | RTS AI", description: "Seven real-world factions in one fictional war: their units, buildings, defenses and doctrines. A standalone game with Classic and isometric gameplay; no Red Alert installation required.", alternates: { canonical: "/factions" } };
+export const metadata: Metadata = { title: "Factions | RTS AI", description: "Seven modern factions in one fictional war: their units, buildings, defenses and doctrines. A standalone game with Classic and isometric gameplay; no Red Alert installation required.", alternates: { canonical: "/factions" } };
 
 export default async function FactionsPage({ searchParams }: { searchParams: Promise<{ mode?: string | string[] }> }) {
   const mode = resolveMode((await searchParams).mode);

@@ -17,12 +17,12 @@ const releasedPlatforms = macInstaller(releaseAtBuild) ? "Windows and macOS" : "
 export const metadata: Metadata = releasedVersion
   ? {
     title: macAlphaRelease ? "Download RTS AI | Windows, Mac alpha, or play in your browser" : `Download RTS AI ${releasedVersion} | ${releasedPlatforms}, or play in your browser`,
-    description: macAlphaRelease ? `Download RTS AI ${releasedVersion} for Windows, a library of three games (Classic, RA2 and RTS), or the separate macOS 15+ alpha, or play free in your browser at rtsai.net/play. No owned Red Alert installation is required.` : `RTS AI is a modern real-time strategy game with seven real-world factions. Download the ${releasedVersion} alpha for ${releasedPlatforms}, or play free in your browser at rtsai.net/play. Nothing else to install.`,
+    description: macAlphaRelease ? `Download RTS AI ${releasedVersion} for Windows, a library of three games (Classic, RA2 and RTS), or the separate macOS 15+ alpha, or play free in your browser at rtsai.net/play. No owned Red Alert installation is required.` : `RTS AI is a modern real-time strategy game with seven modern factions. Download the ${releasedVersion} alpha for ${releasedPlatforms}, or play free in your browser at rtsai.net/play. Nothing else to install.`,
     alternates: { canonical: "/download" },
   }
   : {
     title: "Play RTS AI | In your browser now, Windows coming soon",
-    description: "RTS AI is a modern real-time strategy game with seven real-world factions and an AI co-commander. Play free in your browser now at rtsai.net/play; the Windows download is coming soon. Nothing else to install.",
+    description: "RTS AI is a modern real-time strategy game with seven modern factions and an AI co-commander. Play free in your browser now at rtsai.net/play; the Windows download is coming soon. Nothing else to install.",
     alternates: { canonical: "/download" },
   };
 
