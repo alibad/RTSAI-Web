@@ -37,6 +37,8 @@ export type Source = { title: string; url: string | null; detail: string };
 
 export type Dossier = {
   id: string; name: string; status: StoryStatus; side: string | null;
+  /** The doctrine family (catalog families: sky, steel, swarm, directorate), when it has one. */
+  family: string | null;
   catalog: string | null; studio: string | null; accent: string | null; researched: string | null;
   /** The opening paragraphs, before the first section. */
   lead: string;
@@ -215,6 +217,7 @@ export function parseDossier(text: string, fileId: string): Dossier {
   const have = CORE_SECTIONS.map(c => c.key).filter(k => hasText(body0(k)));
   return {
     id: fileId, name: orNull(meta.name) ?? fileId, status: statusOf(meta.status, problems), side: orNull(meta.side),
+    family: orNull(meta.family)?.toLowerCase() ?? null,
     catalog: orNull(meta.catalog), studio: orNull(meta.studio),
     accent: accent && /^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i.test(accent) ? accent : null,
     researched, lead, sections,

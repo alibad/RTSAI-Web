@@ -2,10 +2,10 @@
 id: saudi-arabia
 name: Saudi Arabia
 status: catalog
-side: modern
 accent: "#d7af79"
 researched: 2026-12-06
 studio: saudi
+family: sky
 ---
 
 In late 2026 Saudi Arabia is a rich, heavily armed state that has spent the year being shot at from two directions. In March, Iranian drones and missiles were aimed at its oil fields, refineries and the air base hosting US aircraft. Since September the Houthis have struck airports, ports, pipelines and gas plants, while in Yemen their Red Sea breakout has been met by a Saudi-backed counteroffensive. In parallel, the kingdom is reinventing how it arms itself. Under Vision 2030, local manufacturing rose from 4% to 27.3% of military spending. It became a US major non-NATO ally with an F-35 deal (November 2025), signed a mutual-defence pact with nuclear-armed Pakistan (September 2025) and widened it to Turkey (Mecca, August 2026). That gives a strong RTS fantasy that the current entry misses: a shield faction with an air force. It is wealthy and high-tech, but every interceptor is expensive and finite, so the game becomes a contest of economics, endurance and alliances. The emotional story is a country trying to build its future while defending it.
@@ -160,7 +160,7 @@ In late 2026 Saudi Arabia is a rich, heavily armed state that has spent the year
 From the faction audit of 6 Dec 2026. Tick an item when the game has it.
 
 - [ ] Fantasy pillar:
-- [ ] Damage superweapon:
+- [x] Damage superweapon: Shield Night, in the game since RTSAI-Mod b70ec2d (6 Dec 2026).
 - [ ] Hero units with a voice:
 - [ ] Distinct art:
 - [ ] Voice pack:

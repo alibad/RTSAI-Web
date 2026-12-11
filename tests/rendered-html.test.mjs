@@ -115,7 +115,7 @@ test("renders a focused homepage: the standalone RTS AI promise, real flags, app
   assert.match(html, /application\/ld\+json/);
   assert.match(html, /"VideoGame"/);
   assert.match(html, /Modern real-time strategy/);
-  assert.match(html, /Seven real-world factions\.(?:<br\/>)?/);
+  assert.match(html, /Seven modern factions\.(?:<br\/>)?/);
   assert.match(html, /One fictional war\./);
   assert.match(html, /Play in your browser/);
   if (modRelease.published) assert.match(html, new RegExp(`Windows <small>${escapeRegExp(modRelease.version)}</small>`), "the Windows platform label shows the release");

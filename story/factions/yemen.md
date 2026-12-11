@@ -1,10 +1,10 @@
 ---
 id: yemen
-name: Yemen
+name: Tidebreakers
 status: catalog
-side: modern
 accent: "#c8c78b"
 researched: 2026-12-06
+family: swarm
 ---
 
 The force the catalog calls "Yemen" is, in every real-world sense, the Houthi movement (Ansar Allah). It controls Sanaa and most of Yemen's population, but it is not the internationally recognised government, which is Saudi-backed and has been fighting it since 2014. From November 2023 to 2025 the Houthis ran the most consequential non-state anti-shipping campaign in modern history. They were the first group ever to fire anti-ship ballistic missiles. They outlasted a 52-day US air campaign that ended in a truce, traded long-range strikes with Israel, and in September 2026 broke out of a front frozen since 2022 to seize Mocha and the Bab al-Mandab islands. By December 2026 they were fighting a renewed Saudi-backed war, 65 km from Aden, while offering Riyadh a ceasefire through Oman. For an RTS this is the purest asymmetric faction available: cheap reach, mountain resilience, sea denial from a coastline. But the faction label, the real victims and the ongoing war make it the most sensitive of the three.
@@ -159,7 +159,7 @@ The force the catalog calls "Yemen" is, in every real-world sense, the Houthi mo
 From the faction audit of 6 Dec 2026. Tick an item when the game has it.
 
 - [ ] Fantasy pillar:
-- [ ] Damage superweapon:
+- [x] Damage superweapon: Strait Fire, in the game since RTSAI-Mod b70ec2d (6 Dec 2026).
 - [ ] Hero units with a voice:
 - [ ] Distinct art:
 - [ ] Voice pack:

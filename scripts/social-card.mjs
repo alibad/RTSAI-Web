@@ -50,7 +50,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
   <div class="copy">
     <div class="brand"><img src="${file("brand/rtsai-mark-256.png")}" alt=""><span>RTS <b>AI</b></span></div>
     <div class="kicker">Modern real-time strategy</div>
-    <h1>Seven real-world factions.<br><em>One fictional war.</em></h1>
+    <h1>Seven modern factions.<br><em>One fictional war.</em></h1>
     <div class="flags">${flags}</div>
   </div>
   <div class="url">rtsai.net</div>

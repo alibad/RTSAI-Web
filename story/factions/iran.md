@@ -2,9 +2,9 @@
 id: iran
 name: Iran
 status: catalog
-side: modern
 accent: "#67d6c5"
 researched: 2026-12-06
+family: steel
 ---
 
 In late 2026 Iran is a country at war but not defeated. It came through the Twelve-Day War of June 2025 and then, from 28 February 2026, a far larger US-Israeli campaign. It has lost its long-time Supreme Leader, many senior commanders, much of its navy and a large share of its missile launchers. Even so, it still holds the Strait of Hormuz closed against a US counter-blockade. Its way of war is the most distinctive in the region and among the best documented anywhere: mass salvos of ballistic missiles mixed with cheap one-way drones, missile bases buried inside mountains that dig themselves out after each bombing, and a "mosquito fleet" of fast boats, mines and coastal missiles that turns a 40 km strait into a denial zone. As an RTS faction it offers what classic Red Alert countries had: one clear, readable fantasy. Iran never needs to win the air. It needs to make every approach cost more than the enemy can pay, then outlast him. The current catalog entry (one tank, one SAM, "Distributed Denial") captures the defensive mood but leaves out almost everything Iran is actually known for.
@@ -155,7 +155,7 @@ Classic RA's Soviets felt alive because of a few loud, iconic set pieces (Tesla 
 From the faction audit of 6 Dec 2026. Tick an item when the game has it.
 
 - [ ] Fantasy pillar:
-- [ ] Damage superweapon:
+- [x] Damage superweapon: Mountain Salvo, in the game since RTSAI-Mod b70ec2d (6 Dec 2026).
 - [ ] Hero units with a voice:
 - [ ] Distinct art:
 - [ ] Voice pack:

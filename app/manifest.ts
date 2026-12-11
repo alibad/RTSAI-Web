@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/",
     name: "RTS AI Website",
     short_name: "RTS AI Website",
-    description: "Seven real-world factions, one fictional war, and an AI co-commander. Play in your browser or download the Windows alpha.",
+    description: "Seven modern factions, one fictional war, and an AI co-commander. Play in your browser or download the Windows alpha.",
     start_url: "/",
     scope: "/",
     display: "standalone",

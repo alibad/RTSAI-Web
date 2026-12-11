@@ -12,7 +12,7 @@ const mono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"] });
 const canonicalOrigin = new URL("https://rtsai.net");
 const title = "RTS AI — Modern Real-Time Strategy with an AI Co-Commander";
 const description =
-  "Seven real-world factions. One fictional war. A modern real-time strategy game with an optional AI co-commander for locally tested advice and reviewed orders. Play in your browser or check the native alpha downloads.";
+  "Seven modern factions. One fictional war. A modern real-time strategy game with an optional AI co-commander for locally tested advice and reviewed orders. Play in your browser or check the native alpha downloads.";
 
 export const metadata: Metadata = {
   metadataBase: canonicalOrigin,
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
         url: "/social-card.png",
         width: 1200,
         height: 630,
-        alt: "RTS AI: seven real-world factions, one fictional war",
+        alt: "RTS AI: seven modern factions, one fictional war",
       },
     ],
     type: "website",

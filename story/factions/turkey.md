@@ -2,9 +2,9 @@
 id: turkey
 name: Türkiye
 status: catalog
-side: modern
 accent: "#d27768"
 researched: 2026-12-06
+family: swarm
 ---
 
 Türkiye in late 2026 is the drone superpower of the middle tier: a NATO member with the alliance's second-largest
@@ -209,7 +209,7 @@ satellite uplinks for drones (beyond-line-of-sight control) and a dome that guar
 From the faction audit of 6 Dec 2026. Tick an item when the game has it.
 
 - [ ] Fantasy pillar:
-- [ ] Damage superweapon:
+- [x] Damage superweapon: Hive Storm, in the game since RTSAI-Mod b70ec2d (6 Dec 2026).
 - [ ] Hero units with a voice:
 - [ ] Distinct art:
 - [ ] Voice pack:

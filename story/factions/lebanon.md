@@ -1,10 +1,10 @@
 ---
 id: lebanon
-name: Lebanon
+name: Cedar Guard
 status: catalog
-side: modern
 accent: "#b3b881"
 researched: 2026-12-06
+family: swarm
 ---
 
 The catalog's Lebanon ("Cedar Guard", doctrine "Salvo and swarm") plays like Hezbollah: veteran light infantry,
@@ -234,7 +234,7 @@ its strength is staying hidden from satellites (Mountain Fog), not reaching orbi
 From the faction audit of 6 Dec 2026. Tick an item when the game has it.
 
 - [ ] Fantasy pillar:
-- [ ] Damage superweapon:
+- [x] Damage superweapon: Ridge Barrage, in the game since RTSAI-Mod b70ec2d (6 Dec 2026).
 - [ ] Hero units with a voice:
 - [ ] Distinct art:
 - [ ] Voice pack:

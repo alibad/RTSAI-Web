@@ -1,10 +1,11 @@
 ---
-id: taiwan
-name: Taiwan (working title; fictional framing recommended, e.g. "Orchid Shield")
-status: proposed
-side: modern
+id: orchid-shield
+name: Orchid Shield
+status: catalog
 accent: "#a77bd0"
 researched: 2026-12-06
+family: swarm
+studio: orchid
 ---
 
 Taiwan in late 2026 is a small island democracy rebuilding its defence around one idea: it cannot match its neighbour ship for ship, so it must become too costly and too spiky to swallow. That is the "porcupine": dispersed mobile anti-ship missiles, HIMARS rocket launchers, mines, loitering munitions, a new Littoral Combat Command, civil-defence drills that send whole cities to shelters, and a fast-growing drone industry that already exports more than 100,000 airframes a year. It is also a story of friction: a divided legislature that cut a special defence budget, a military that is slow to adopt drones, and a society debating how much disruption it will accept for readiness. As an RTS faction this is the purest "defender" fantasy in the modern roster: hidden launchers, layered kill zones, shoot-and-scoot, and civilians who are part of resilience rather than spectacle. The obvious problem is politics: Taiwan's status is contested, its whole military identity is defined by China (already in the catalog), and the story bible forbids two real nations sharing a battlefield. This dossier therefore recommends a fictionalised framing (see Identity and Open questions).
@@ -154,7 +155,7 @@ Minimal. Taiwan has a modest civil space programme and no strategic missiles or 
 From the faction audit of 6 Dec 2026. Tick an item when the game has it.
 
 - [ ] Fantasy pillar:
-- [ ] Damage superweapon:
+- [x] Damage superweapon: Hellscape, in the game since RTSAI-Mod b70ec2d (6 Dec 2026).
 - [ ] Hero units with a voice:
 - [ ] Distinct art:
 - [ ] Voice pack:
