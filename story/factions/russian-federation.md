@@ -1,10 +1,11 @@
 ---
-id: modern-russia
-name: Russia (modern)
-status: proposed
-side: modern
+id: russian-federation
+name: Russian Federation
+status: catalog
 accent: "#7f8fa6"
 researched: 2026-12-06
+family: steel
+studio: rusfed
 ---
 
 Modern Russia in late 2026 is a mass army that has re-learned war the hard way: nearly five years into the full-scale
@@ -232,7 +233,7 @@ All in fictional places against the Obsidian Directorate / Orion Group, one real
 From the faction audit of 6 Dec 2026. Tick an item when the game has it.
 
 - [ ] Fantasy pillar:
-- [ ] Damage superweapon:
+- [x] Damage superweapon: Winter Hammer, in the game since RTSAI-Mod b70ec2d (6 Dec 2026).
 - [ ] Hero units with a voice:
 - [ ] Distinct art:
 - [ ] Voice pack:

@@ -1,10 +1,11 @@
 ---
 id: ukraine
 name: Ukraine
-status: proposed
-side: modern
+status: catalog
 accent: "#f2c230"
 researched: 2026-12-06
+family: swarm
+studio: ukr
 ---
 
 Ukraine in late 2026 is the world's most advanced drone army, built under fire by a nation that is smaller, poorer in
@@ -235,7 +236,7 @@ All against the Obsidian Directorate / Orion Group in fictional places; no Russi
 ## The bar
 
 - [ ] Fantasy pillar:
-- [ ] Damage superweapon:
+- [x] Damage superweapon: Spiderweb, in the game since RTSAI-Mod b70ec2d (6 Dec 2026).
 - [ ] Hero units with a voice:
 - [ ] Distinct art:
 - [ ] Voice pack:

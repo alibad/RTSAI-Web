@@ -153,6 +153,13 @@ const firstSentence = (text: string) => { const t = text.trim(); const m = /^(.{
 /** Markdown down to plain text, for previews. */
 const plain = (md: string) => md.replace(/^#+\s.*$/gm, "").replace(/^\s*([-*+]|\d+[.)])\s+/gm, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*_`>]/g, "").replace(/\s+/g, " ").trim();
 
+const familyLabel = (f: string) => f.charAt(0).toUpperCase() + f.slice(1);
+/** The doctrine family when there is one, else the side (Allies, Soviets). */
+function Family({ d }: { d: Dossier }) {
+  if (d.family) return <span className={`st-family fam-${d.family}`}>{familyLabel(d.family)}</span>;
+  return d.side ? <small>{d.side}</small> : null;
+}
+
 const researchScore = (d: Dossier) => d.have.length / CORE_SECTIONS.length;
 const barDone = (d: Dossier) => d.bar.filter(b => b.done).length;
 
@@ -162,10 +169,12 @@ function Meter({ value, label }: { value: number; label: string }) {
 
 function Board({ data, go, onNew }: { data: StoryData; go: (v: View) => void; onNew: (name: string) => void }) {
   const [filter, setFilter] = useState<StoryStatus | "all">("all");
+  const [family, setFamily] = useState<string>("all");
+  const families = useMemo(() => [...new Set(data.dossiers.map(d => d.family).filter((f): f is string => !!f))].sort(), [data.dossiers]);
   const [layout, setLayout] = useState<"cards" | "matrix">("cards");
   const [name, setName] = useState("");
   const sorted = useMemo(() => [...data.dossiers].sort((a, b) => STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status) || a.name.localeCompare(b.name)), [data.dossiers]);
-  const shown = filter === "all" ? sorted : sorted.filter(d => d.status === filter);
+  const shown = sorted.filter(d => (filter === "all" || d.status === filter) && (family === "all" || d.family === family));
   const totals = {
     complete: data.dossiers.filter(d => d.missing.length === 0).length,
     sources: data.dossiers.reduce((n, d) => n + d.sources.length, 0),
@@ -186,6 +195,10 @@ function Board({ data, go, onNew }: { data: StoryData; go: (v: View) => void; on
           return <button type="button" key={s} aria-pressed={filter === s} onClick={() => setFilter(s)}>{s === "all" ? "All" : STATUS_LABEL[s]} <small>{n}</small></button>;
         })}
       </div>
+      {families.length > 0 && <div className="st-chips" role="group" aria-label="Family">
+        <button type="button" aria-pressed={family === "all"} onClick={() => setFamily("all")}>Every family</button>
+        {families.map(f => <button type="button" key={f} className={`fam-${f}`} aria-pressed={family === f} onClick={() => setFamily(f)}>{familyLabel(f)} <small>{data.dossiers.filter(d => d.family === f).length}</small></button>)}
+      </div>}
       <div className="st-chips" role="group" aria-label="Layout">
         <button type="button" aria-pressed={layout === "cards"} onClick={() => setLayout("cards")}>Cards</button>
         <button type="button" aria-pressed={layout === "matrix"} onClick={() => setLayout("matrix")}>Matrix</button>
@@ -199,7 +212,7 @@ function Board({ data, go, onNew }: { data: StoryData; go: (v: View) => void; on
     {layout === "matrix" ? <Matrix dossiers={shown} go={go} /> : <div className="st-grid">{shown.map(d => {
       const catalogName = factionById(d.catalog ?? d.id)?.name;
       return <button type="button" key={d.id} className="st-card" style={{ ["--accent" as string]: d.accent ?? "#6f7d58" }} onClick={() => go({ v: "faction", id: d.id })}>
-        <span className="st-card-top"><span className={`st-status s-${d.status}`}>{STATUS_LABEL[d.status]}</span>{d.side && <small>{d.side}</small>}</span>
+        <span className="st-card-top"><span className={`st-status s-${d.status}`}>{STATUS_LABEL[d.status]}</span><Family d={d} /></span>
         <h2>{d.name}</h2>
         {catalogName && catalogName !== d.name && <small className="st-aka">In game: {catalogName}</small>}
         <span className="st-row"><span>Research</span><Meter value={researchScore(d)} label={`${d.have.length} of ${CORE_SECTIONS.length} research sections written`} /><b>{d.have.length}/{CORE_SECTIONS.length}</b></span>
@@ -256,7 +269,7 @@ function FactionView({ data, id, go, onEdit }: { data: StoryData; id: string; go
       <button type="button" onClick={() => onEdit(d)}><FileText size={13} aria-hidden="true" />Edit</button>
     </BackBar>
     <header className="st-dossier-head">
-      <span className="st-card-top"><span className={`st-status s-${d.status}`}>{STATUS_LABEL[d.status]}</span>{d.side && <small>{d.side}</small>}<small>{d.researched ? `Research checked ${d.researched}` : "Not researched yet"}</small></span>
+      <span className="st-card-top"><span className={`st-status s-${d.status}`}>{STATUS_LABEL[d.status]}</span><Family d={d} /><small>{d.researched ? `Research checked ${d.researched}` : "Not researched yet"}</small></span>
       <h2>{d.name}</h2>
       {catalogName && catalogName !== d.name && <small className="st-aka">In game: {catalogName}</small>}
       <Lead text={d.lead} />

@@ -35,10 +35,20 @@ careful and hedged. The question is how far toward pulp each faction may go whil
 - **Missiles**: ballistic and hypersonic arsenals, and the shields against them.
 - **The Red Sea**: the front the current campaign is built on.
 
-## Open decisions
+## Decided (6 Dec 2026, RTSAI-Mod catalog 2026-12-06.3)
 
-- Can real nations be rivals in new content? The current story rules forbid it.
-- Can units carry flags or national markings?
-- How far into fantasy may each faction go?
+- **Three doctrine families**: Sky (precision), Steel (mass and missiles), Swarm (cheap and improvised). Every modern
+  faction belongs to one.
+- **A playable villain**: the Obsidian Directorate, nobody's country, carries the campaign's sci-fi.
+- **Fictional names for non-state forces**: Yemen plays as the Tidebreakers, Lebanon as the Cedar Guard, Taiwan as
+  Orchid Shield. The Tidebreakers and the Cedar Guard fly the game's own emblem flags.
+- **Six new factions**: United States, Poland, Russian Federation, Ukraine, Orchid Shield and the Directorate.
+  Ukraine and the Russian Federation are never paired in content.
+- **A superweapon each** for the seven older modern factions, plus a strategic power for the new ones. No nuclear
+  warheads anywhere: strategic powers raise the orbital escalation meter instead.
+
+## Still open
+
+- Can real nations be rivals in campaign content (beyond skirmish)?
+- North Korea, India, Pakistan and the space powers: researched, not in the game.
 - Is the shared ivory art finish still wanted?
-- Which factions come next?

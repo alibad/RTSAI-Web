@@ -1,10 +1,10 @@
 ---
-id: europe
-name: Poland (recommended form of the European faction)
-status: proposed
-side: modern
+id: poland
+name: Poland
+status: catalog
 accent: "#e6e1d6"
 researched: 2026-12-06
+family: sky
 ---
 
 Europe in late 2026 is rearming faster than at any time since the Cold War: NATO allies pledged 5% of GDP by 2035, the

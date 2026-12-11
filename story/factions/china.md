@@ -2,9 +2,9 @@
 id: china
 name: China
 status: catalog
-side: modern
 accent: "#cb4c3b"
 researched: 2026-12-06
+family: steel
 ---
 
 In late 2026 the People's Liberation Army is the fastest-modernising large military in the world, and also one of the most opaque: it paraded intercontinental missiles, laser trucks, robot quadrupeds and extra-large underwater drones in September 2025, commissioned its first catapult carrier two months later, and launched a stealth drone from a new "drone carrier" amphibious ship in October 2026, all while its own top command was being hollowed out by purges. That tension (overwhelming industrial mass and new technology, run by a system that prizes control and rehearsal over improvisation) is the most interesting thing about it as an RTS faction. China's real-world way of war is about mass, reach and the network: rocket-force salvos that push enemies out of a region, swarms of cheap drones launched from motherships, and a coast guard and civilian fleet that blur peace and war. It is a natural "macro" faction: slow to set up, terrifying once its kill web is complete, and vulnerable when the web is cut. The current catalog entry (Haitan Network) has the right idea in its motto but only four units and none of the signature hardware that makes the PLA visually and mechanically distinctive.
@@ -165,7 +165,7 @@ All set in fictional places against the Obsidian Directorate or Orion Group; Chi
 From the faction audit of 6 Dec 2026. Tick an item when the game has it.
 
 - [ ] Fantasy pillar:
-- [ ] Damage superweapon:
+- [x] Damage superweapon: Sky Lance, in the game since RTSAI-Mod b70ec2d (6 Dec 2026).
 - [ ] Hero units with a voice:
 - [ ] Distinct art:
 - [ ] Voice pack:

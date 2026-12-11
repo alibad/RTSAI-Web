@@ -1,10 +1,11 @@
 ---
 id: united-states
 name: United States
-status: proposed
-side: modern
+status: catalog
 accent: "#5574a8"
 researched: 2026-12-06
+family: sky
+studio: usa
 ---
 
 The United States in late 2026 is a superpower that has just spent its own magazine. In eighteen months it flew the
@@ -152,7 +153,7 @@ Strengths: range, precision, air power, best single units. Weaknesses: cost, fin
 From the faction audit of 6 Dec 2026. Tick an item when the game has it.
 
 - [ ] Fantasy pillar:
-- [ ] Damage superweapon:
+- [x] Damage superweapon: Dark Eagle Strike, in the game since RTSAI-Mod b70ec2d (6 Dec 2026).
 - [ ] Hero units with a voice:
 - [ ] Distinct art:
 - [ ] Voice pack:

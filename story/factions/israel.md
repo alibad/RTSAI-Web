@@ -2,9 +2,9 @@
 id: israel
 name: Israel
 status: catalog
-side: modern
 accent: "#80b8ff"
 researched: 2026-12-06
+family: sky
 ---
 
 In late 2026 Israel is a small state that has spent three years fighting on several fronts at once: a Gaza war that
@@ -245,7 +245,7 @@ meter globally, Israel's should read "undeclared" and never show a usable weapon
 From the faction audit of 6 Dec 2026. Tick an item when the game has it.
 
 - [ ] Fantasy pillar:
-- [ ] Damage superweapon:
+- [x] Damage superweapon: Beam Lance, in the game since RTSAI-Mod b70ec2d (6 Dec 2026).
 - [ ] Hero units with a voice:
 - [ ] Distinct art:
 - [ ] Voice pack:
