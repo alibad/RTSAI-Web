@@ -3,10 +3,10 @@
   "repository": "alibad/RTSAI-Mod",
   "published": true,
   "prerelease": true,
-  "tag": "v0.4.0-macos-alpha.20261116.2",
-  "internalVersion": "0.4.0-macos-alpha.20261116.2",
-  "publishedAt": "2026-11-16T15:49:52Z",
-  "releaseUrl": "https://github.com/alibad/RTSAI-Mod/releases/tag/v0.4.0-macos-alpha.20261116.2",
+  "tag": "v0.4.0-macos-alpha.20261219.1",
+  "internalVersion": "0.4.0-macos-alpha.20261219.1",
+  "publishedAt": "2026-12-19T18:44:41Z",
+  "releaseUrl": "https://github.com/alibad/RTSAI-Mod/releases/tag/v0.4.0-macos-alpha.20261219.1",
   "minimumMacOS": "15.0",
   "signing": "developer-id",
   "notarized": false,
@@ -18,9 +18,9 @@
   "modelsIncluded": false,
   "hostedEnabled": false,
   "asset": {
-    "name": "RTSAI-0.4.0-macos-alpha.20261116.2-macos.dmg",
-    "url": "https://github.com/alibad/RTSAI-Mod/releases/download/v0.4.0-macos-alpha.20261116.2/RTSAI-0.4.0-macos-alpha.20261116.2-macos.dmg",
-    "sizeBytes": 379639437,
-    "sha256": "dd2f791c0318bc026af5260c181f65bbae40e425b9d63ac89cb5b041cd75ea1b"
+    "name": "RTSAI-0.4.0-macos-alpha.20261219.1-macos.dmg",
+    "url": "https://github.com/alibad/RTSAI-Mod/releases/download/v0.4.0-macos-alpha.20261219.1/RTSAI-0.4.0-macos-alpha.20261219.1-macos.dmg",
+    "sizeBytes": 380500032,
+    "sha256": "bd85e15d76c6c598a76ce1040f78ca6122b1eeb39463d8e68c756a9f3b26d2b0"
   }
 }
