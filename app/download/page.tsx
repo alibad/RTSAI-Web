@@ -219,7 +219,7 @@ export default async function DownloadPage({ searchParams }: { searchParams: Pro
           {published && !published.signed && (
             <div className="unsigned-note" role="note">
               <ShieldAlert size={18} aria-hidden="true" />
-              <p><b>This alpha installer is not code-signed yet.</b> Windows SmartScreen may say &ldquo;Windows protected your PC&rdquo;. Before choosing More info, then Run anyway, check that the file&apos;s SHA-256 matches the one listed below: in PowerShell, run <code>Get-FileHash .\{installer?.name} -Algorithm SHA256</code>.</p>
+              <p><b>This alpha installer is not code-signed yet.</b> So Windows will probably stop it with a blue &ldquo;Windows protected your PC&rdquo; box from an unknown publisher. That is expected. First check that you have our file: in PowerShell, in your Downloads folder, run <code>Get-FileHash .\{installer?.name} -Algorithm SHA256</code> and compare it with the SHA-256 listed below. If it matches, choose More info, then Run anyway. If it does not match, delete the file.</p>
             </div>
           )}
           {published && mac && (

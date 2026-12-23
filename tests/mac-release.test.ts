@@ -24,7 +24,9 @@ test("Mac alpha can be published independently of the preserved Windows release"
   assert.equal(macReleaseFrom(developerId)?.asset.sha256, developerId.asset.sha256);
 });
 
-test("the page says how the Mac app is signed, and never that it is notarized", () => {
+test("the page says how the Mac app is signed, and calls it notarized only when it is", () => {
+  assert.match(macSigningSentence(macReleaseFrom({ ...developerId, notarized: true })), /Developer ID and notarized by Apple/);
+  assert.equal(macReleaseFrom({ ...developerId, notarized: "true" }), null);
   assert.match(macSigningSentence(macReleaseFrom(developerId)), /Developer ID but not notarized/);
   assert.match(macSigningSentence(macReleaseFrom(release)), /ad-hoc signature and is not notarized/);
   assert.equal(macReleaseFrom({ ...developerId, signing: "notarized" }), null);
