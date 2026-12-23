@@ -9,8 +9,8 @@ import modRelease from "../data/rtsai-mod-release.json";
 const ra2Release = (id: string) => modRelease.published && (modRelease.ra2FactionIds as string[]).includes(id) ? "In public Windows release" : "Development · release unconfirmed";
 test("shared catalog has complete faction, unit, mode and media relationships", () => {
   assert.equal(catalog.schemaVersion, 1);
-  assert.equal(new Set(factions.map(f => f.id)).size, 7);
-  assert.equal(new Set(units.map(u => u.id)).size, 124);
+  assert.equal(new Set(factions.map(f => f.id)).size, 13);
+  assert.equal(new Set(units.map(u => u.id)).size, 148);
   assert.deepEqual(catalog.modes.map(m => m.id), ["ra", "ra2"]);
   for (const f of factions) {
     assert.ok(mediaById(f.heroAssetId));
@@ -26,8 +26,17 @@ test("shared catalog has complete faction, unit, mode and media relationships", 
   // Every faction belongs to a doctrine family, and the site lists only the families its factions use.
   for (const f of factions) assert.ok(familyOf(f), `${f.id} has a family`);
   assert.deepEqual(catalog.families.map(x => x.id).sort(), [...new Set(factions.map(f => f.family))].sort());
-  // The catalog's newer factions have no art yet: they stay off the site until it exists (data/content-inputs scope).
-  for (const id of ["united-states", "poland", "russian-federation", "ukraine", "orchid-shield", "obsidian-directorate"]) assert.equal(factionById(id), undefined, id);
+  // The six newer factions, with the taglines the catalog gives them.
+  for (const id of ["united-states", "poland", "russian-federation", "ukraine", "orchid-shield", "obsidian-directorate"]) assert.ok(factionById(id)?.tagline, id);
+  // Owner's rule: Russia and Ukraine never stand next to each other, in the list or among a third faction's rivals.
+  const apart = (ids: string[]) => Math.abs(ids.indexOf("russian-federation") - ids.indexOf("ukraine")) > 1;
+  assert.ok(apart(factions.map(f => f.id)));
+  for (const f of factions) {
+    const rivals = f.rivalViews.map(v => v.rival);
+    if (rivals.includes("russian-federation") && rivals.includes("ukraine")) assert.ok(apart(rivals), `${f.id} rivals`);
+    if (f.id === "russian-federation") assert.ok(!rivals.includes("ukraine"));
+    if (f.id === "ukraine") assert.ok(!rivals.includes("russian-federation"));
+  }
   for (const profile of catalog.profiles) for (const id of profile.factionIds) assert.ok(factionById(id), `${profile.id}: ${id}`);
 });
 test("release coverage is mode-specific and unknown inputs are safe", () => {
@@ -70,7 +79,7 @@ test("complete rosters retain source names, countries and all buildings", async 
   const source = JSON.parse(await readFile(new URL("../data/standalone-facts.generated.json", import.meta.url), "utf8"));
   for (const mode of ["ra", "ra2"] as const) {
     const profile = source.profiles[mode === "ra" ? "rtsai-topdown" : "rtsai"];
-    assert.equal(rosterFactions(mode).length, 16);
+    assert.equal(rosterFactions(mode).length, 22);
     const originalActors = new Map(profile.factions.flatMap((f: {units: {id: string}[]}) => f.units.map(a => [a.id, a] as const)));
     assert.deepEqual(rosters.actors.filter(a => a.mode === mode).map(a => a.id).sort(), [...originalActors.keys()].sort());
     for (const faction of rosterFactions(mode)) {
@@ -86,7 +95,15 @@ test("complete rosters retain source names, countries and all buildings", async 
     }
   }
   assert.equal(rosterFactionById("saudi-arabia", "ra2")?.id, "saudi");
-  assert.equal(rosterFactionById("ukraine", "ra2"), undefined);
+  // Catalog ids reach the mod's own ids, and never the original country of the same nation.
+  for (const [id, engine] of [["united-states", "usa"], ["ukraine", "ukr"], ["russian-federation", "rusfed"], ["orchid-shield", "orchid"], ["obsidian-directorate", "directorate"]]) assert.equal(rosterFactionById(id, "ra2")?.id, engine);
+  assert.equal(rosterFactionById("russia", "ra2")?.id, "russia");
+  assert.equal(rosterFactionById("atlantis", "ra2"), undefined);
+  // Russia fields China's tree and Ukraine Türkiye's: those units are in the roster, as shared ones.
+  for (const [id, borrowed, own] of [["russian-federation", "ra2:r2qilin", "ra2:r2rfhowitzer"], ["ukraine", "ra2:r2bozkir", "ra2:r2ukmule"]]) {
+    const actors = rosterFactionById(id, "ra2")!.actors;
+    assert.ok(actors.includes(borrowed) && actors.includes(own), id);
+  }
   assert.equal(rosterFactionById("__proto__", "ra2"), undefined);
 });
 test("snapshot carries provenance and archive no longer offers fake modes", async () => {

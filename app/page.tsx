@@ -9,16 +9,16 @@ import { FactionCard } from "./components/FactionCard";
 import { HqHills, HqStones } from "./components/hq-path/hq-path";
 import { getModRelease, isPublished, macInstaller } from "../lib/mod-release";
 import { buildTrailer } from "../lib/trailer";
-import { factions, dossierForRoster, rosterFactions } from "../lib/game-content";
+import { factions, rosterFactionById } from "../lib/game-content";
 // Last, so the Path layer (the kit, home-path.css, pages-path.css) loads after the components' own styles.
 import { PathPage } from "./components/PathChrome";
 
 const canonicalUrl = "https://rtsai.net";
-const description = "Seven modern factions. One fictional war. A modern real-time strategy game with an AI co-commander. Play in your browser or download the Windows alpha.";
+const description = "Thirteen modern factions. One fictional war. A modern real-time strategy game with an AI co-commander. Play in your browser or download the Windows alpha.";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-const numberWords = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+const numberWords = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen"];
 const count = (n: number) => numberWords[n] ?? String(n);
 
 export default async function Home() {
@@ -52,13 +52,13 @@ export default async function Home() {
           <div className="hqp-hero-grid">
             <div className="hqp-hero-copy">
               <p className="hqp-eyebrow">RTS AI · Modern real-time strategy</p>
-              <h1 className="hqp-display" id="hero-title">Seven modern factions. <em>One fictional war.</em></h1>
+              <h1 className="hqp-display" id="hero-title">{count(modern.length)} modern factions. <em>One fictional war.</em></h1>
               <p className="hqp-lede">A real-time strategy game with its own art, sound and maps. Play it free in your browser.</p>
               <div className="hqp-ctas">
                 <a className="hqp-btn hqp-btn-ember" href="/play/" data-analytics-event="play_browser">Play in your browser</a>
                 <Link className="hqp-btn hqp-btn-ghost" href="/factions">Choose your side <ArrowRight size={17} aria-hidden="true" /></Link>
               </div>
-              <nav className="rts-flags" aria-label="The seven factions">{modern.map((f, i) =>
+              <nav className="rts-flags" aria-label="The modern factions">{modern.map((f, i) =>
                 <Link key={f.id} href={`/factions/${f.id}`} style={{ "--faction-accent": f.accent, "--i": i } as CSSProperties}><FactionFlag factionId={f.id} name={f.name} accent={f.accent} size="md" eager /><span>{f.name}</span></Link>)}</nav>
             </div>
             <div className="hqp-hero-art">
@@ -88,7 +88,7 @@ export default async function Home() {
               <div><p className="hqp-eyebrow">The factions</p><h2 className="hqp-display" id="faction-entry-title">Choose your <em>side.</em></h2></div>
               <Link className="rts-more" href="/factions">All factions <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
-            <div className="rts-factions">{rosterFactions("ra2").filter(f => dossierForRoster(f)).map(f => <FactionCard key={f.id} faction={f} compact />)}</div>
+            <div className="rts-factions">{modern.map(f => rosterFactionById(f.id, "ra2")!).map(f => <FactionCard key={f.id} faction={f} compact />)}</div>
           </div>
         </section>
 

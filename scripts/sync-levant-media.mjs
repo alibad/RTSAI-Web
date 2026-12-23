@@ -1,7 +1,8 @@
 /**
- * Israel and Lebanon dossier media, from the approved (promoted) art. Never opens original game content.
+ * Dossier media for Israel, Lebanon and the six forge factions, from the approved (promoted) art. Never opens original game content.
  * - roster: the faction lineup that scripts/export-faction-art.py composites from the approved unit renders
  *   (data/faction-art.json); run `npm run sync:faction-art` first when the art changes.
+ *   The forge factions (added 6 December 2026) have only this: their units list no assetIds in the catalog.
  * - <unit>-source: the approved unit render (RTSAI-Art units/<actor>/candidates/cameo-v3-render/render-x4.png, the
  *   render behind the installed cameo).
  * - <unit>-cameo: the installed build-menu cameo (RTSAI-Mod mods/rtsai/modern-factions/icons/<actor>.png).
@@ -17,7 +18,8 @@ const web = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const games = resolve(web, '..');
 const art = resolve(process.env.RTSAI_ART_DIR ?? join(games, 'RTSAI-Art'));
 const mod = resolve(process.env.RTSAI_MOD_DIR ?? join(games, 'RTSAI-Mod'));
-const levant = ['israel', 'lebanon'];
+const levant = ['israel', 'lebanon', 'united-states', 'poland', 'orchid-shield', 'obsidian-directorate', 'russian-federation', 'ukraine'];
+const forge = new Set(levant.slice(2));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex').slice(0, 12);
 const fromGames = path => '../' + path.slice(games.length + 1).replaceAll('\\', '/');
 
@@ -46,8 +48,8 @@ for (const faction of catalog.factions.filter(f => levant.includes(f.id))) {
   const hero = await publish(faction.id, `${faction.id}-roster`, await read(join(web, 'public', lineup.webp[widest])), 'webp');
   assets.push({ id: faction.heroAssetId, faction: faction.id, title: `${faction.name} lineup`, category: 'concept', detail: 'Faction lineup rendered from the approved 3D models', validation: 'Source artwork',
     ...hero, width: Number(widest), height: Math.round(Number(widest) * lineup.height / lineup.width),
-    sourcePath: `../RTSAI-Art/units/{${lineup.actors.join(',')}}/candidates/cameo-v3-render (lineup by scripts/export-faction-art.py)` });
-  for (const unit of catalog.units.filter(u => u.factionId === faction.id)) {
+    sourcePath: `../RTSAI-Art/units/{${[...lineup.actors, ...(lineup.support ?? [])].join(',')}}/candidates/${forge.has(faction.id) ? 'site-v1' : 'cameo-v3-render'} (lineup by scripts/export-faction-art.py)` });
+  for (const unit of catalog.units.filter(u => u.factionId === faction.id && u.assetIds.length)) {
     const actor = unit.variants.ra2.actorId;
     const renderPath = join(art, 'units', actor, 'candidates/cameo-v3-render/render-x4.png');
     const render = await publish(faction.id, `${unit.id}-source`, await read(renderPath), 'png');
@@ -62,4 +64,4 @@ for (const faction of catalog.factions.filter(f => levant.includes(f.id))) {
 assets.sort((a, b) => a.faction.localeCompare(b.faction) || a.id.localeCompare(b.id));
 await writeFile(manifestPath, JSON.stringify(assets, null, 2) + '\n');
 await writeFile(join(web, 'lib/game-media.generated.ts'), '// Generated from the project-owned media manifest.\nexport const gameMedia = ' + JSON.stringify(assets, null, 2) + ' as const;\n');
-console.log(`Added ${assets.filter(a => levant.includes(a.faction)).length} Levant media records from the approved art`);
+console.log(`Added ${assets.filter(a => levant.includes(a.faction)).length} dossier media records from the approved art`);

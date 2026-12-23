@@ -1,6 +1,6 @@
 /**
  * Renders public/social-card.png (1200 x 630, the Open Graph and Twitter image) from the approved faction art:
- * the seven faction lineups and flags in public/faction-art, the RTS AI mark, and the site's type (Geist).
+ * faction lineups and flags in public/faction-art, the RTS AI mark, and the site's type (Geist).
  *
  *   node scripts/social-card.mjs            # needs Playwright: PLAYWRIGHT_MODULE=<path to the playwright package>
  *
@@ -15,13 +15,16 @@ const web = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE ?? "playwright");
 const art = JSON.parse(readFileSync(join(web, "data/faction-art.json"), "utf8"));
-const order = ["china", "iran", "turkey", "saudi-arabia", "yemen", "israel", "lebanon"];
-const flagId = id => (id === "saudi-arabia" ? "saudi" : id);
+const { catalog } = JSON.parse(readFileSync(join(web, "data/factions.generated.json"), "utf8"));
+const order = catalog.factions.map(f => f.id);
+const flagId = id => catalog.factions.find(f => f.id === id).variants.ra2.engineFactionId;
+// The card has room for seven lineups; every faction shows its flag.
+const front = ["united-states", "china", "turkey", "poland", "iran", "orchid-shield", "israel"];
 // Inline data URIs: a page set from a string may not load file:// images.
 const mime = { ".webp": "image/webp", ".svg": "image/svg+xml", ".png": "image/png" };
 const file = path => `data:${mime[path.slice(path.lastIndexOf("."))]};base64,${readFileSync(join(web, "public", path)).toString("base64")}`;
 
-const lineups = order.map((id, i) => `<img class="unit u${i}" src="${file(art.lineups[id].webp["1440"])}" alt="">`).join("");
+const lineups = front.map((id, i) => `<img class="unit u${i}" src="${file(art.lineups[id].webp["1440"])}" alt="">`).join("");
 const flags = order.map(id => `<img class="flag" src="${file(art.flags[flagId(id)].src)}" alt="">`).join("");
 const html = `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;700&family=Geist+Mono:wght@500&display=block" rel="stylesheet">
@@ -50,7 +53,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
   <div class="copy">
     <div class="brand"><img src="${file("brand/rtsai-mark-256.png")}" alt=""><span>RTS <b>AI</b></span></div>
     <div class="kicker">Modern real-time strategy</div>
-    <h1>Seven modern factions.<br><em>One fictional war.</em></h1>
+    <h1>Thirteen modern factions.<br><em>One fictional war.</em></h1>
     <div class="flags">${flags}</div>
   </div>
   <div class="url">rtsai.net</div>

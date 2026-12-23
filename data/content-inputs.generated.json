@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "catalogBaseSha256": "e9533bf6a6e861e62b34367b3b27b08fd8214975433b6f9629199d57bb26f452",
-  "factsSha256": "ec72cf7a14d40a20670f65184a4b6085ead6863503e8e3154666eeb6cec0e71c",
-  "sourceCatalogSha256": "d3c2367a4d6bc4bfdf0c2882ce6c1ce89aadee9c60ceac9af9a0d07c358fece7",
-  "scope": "Frozen standalone input facts; refresh with explicit verified Mod/engine inputs. Human approvals and public availability are separate. Catalog base: RTSAI-Mod catalog/factions.json (sourceCatalogSha256, revision 2026-12-06.3) without flavour, limited to the seven factions with site art (china, iran, turkey, saudi-arabia, yemen, israel, lebanon), their units, profiles and families; the six newer factions join when their art exists. Roster facts keep their recorded mod and engine identities; five names follow RTSAI-Mod a6e3386 (Tidebreakers, Cedar Guard, Kartal, Reef Missile Craft, Shoal Watch Craft)."
+  "catalogBaseSha256": "d4743a648c13b73ac68b0dc036dc2f05c7981550c74d4e50631a0174112119e6",
+  "factsSha256": "28c80f7e30505ce05894ee5dea495d8ac12b78d16d28a106d967c061bd7f5d20",
+  "sourceCatalogSha256": "320109d53fb7fa4dbedb70c03227d32277992005d22951569c05f143f0f6d8ce",
+  "scope": "Frozen standalone input facts; refresh with explicit verified Mod/engine inputs. Human approvals and public availability are separate. Catalog base: RTSAI-Mod catalog/factions.json (sourceCatalogSha256, revision 2026-12-14.1) without flavour, all thirteen modern factions. Roster facts: read on 23 December 2026 from RTSAI-Mod 8c19af6 and its pinned engine 8dfa3b1."
 }

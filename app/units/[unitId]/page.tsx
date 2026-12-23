@@ -4,9 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Crosshair, ShieldAlert } from "lucide-react";
 import { ModeNav, ReleaseCallout } from "../../components/ContentGuide";
-import { Cameo, CategoryIcon, FactionFlag, SpriteLoop, StatBars, UnitRender } from "../../components/FactionVisuals";
+import { Cameo, CategoryIcon, FactionEmblem, FactionFlag, SpriteLoop, StatBars, UnitRender } from "../../components/FactionVisuals";
 import { categoryLabels, factionById, resolveMode, rosters, unitById, unitLabel, unitsForFaction } from "../../../lib/game-content";
-import { factionArtActors, unitArt, unitStats, VIEWER_READY, viewerHref } from "../../../lib/faction-art";
+import { factionArtActors, unitArt, unitStats, inViewer, viewerHref } from "../../../lib/faction-art";
 import "../../factions/factions.css";
 import { PathPage } from "../../components/PathChrome";
 
@@ -36,19 +36,19 @@ export default async function UnitPage({ params, searchParams }: Props) {
   const siblings = factionArtActors(faction.id).filter(a => a !== artId).map(a => {
     const dossier = dossiers.get(a);
     const roster = rosters.actors.find(r => r.mode === "ra2" && r.id === a);
-    return { actor: a, name: dossier ? unitLabel(dossier, mode).name : roster?.name ?? a, href: dossier ? `/units/${dossier.id}?mode=${mode}` : VIEWER_READY ? viewerHref(faction.id, a) : `/factions/${faction.id}?mode=${mode}#complete-roster-title` };
+    return { actor: a, name: dossier ? unitLabel(dossier, mode).name : roster?.name ?? a, href: dossier ? `/units/${dossier.id}?mode=${mode}` : inViewer(faction.id) ? viewerHref(faction.id, a) : `/factions/${faction.id}?mode=${mode}#complete-roster-title` };
   });
   return <PathPage><main id="main-content" className="catalog-page unit-page" style={{ "--faction-accent": faction.accent } as CSSProperties}>
     <Link className="catalog-back" href={`/factions/${faction.id}?mode=${mode}`}>← {faction.name} faction</Link>
     <header className="unit-hero">
-      <div className="unit-hero-stage">{art ? <UnitRender actorId={artId} alt={`${label.name}, rendered from its game model`} sizes="(min-width: 1000px) 560px, 92vw" priority /> : null}</div>
+      <div className="unit-hero-stage">{art ? <UnitRender actorId={artId} alt={`${label.name}, rendered from its game model`} sizes="(min-width: 1000px) 560px, 92vw" priority /> : <FactionEmblem factionId={faction.id} accent={faction.accent} size={180} />}</div>
       <div className="unit-hero-copy">
         <span className="eyebrow unit-eyebrow"><FactionFlag factionId={faction.id} name={faction.name} accent={faction.accent} size="sm" eager />{faction.name} · {label.role}</span>
         <div className="unit-title">{art && <Cameo actorId={artId} alt={`${label.name} build icon`} scale={2} />}<h1>{label.name}</h1></div>
         <p>{label.description}</p>
         <div className="roster-card-tags">{actor && <span className="category-chip"><CategoryIcon category={actor.category} size={14} />{categoryLabels[actor.category]}</span>}{cost && <span className="cost-chip">{cost}</span>}</div>
         {actor && <StatBars stats={unitStats(actor)} />}
-        {VIEWER_READY && art && <Link className="primary-action" href={viewerHref(faction.id, artId)}>Open in the Faction viewer →</Link>}
+        {inViewer(faction.id) && art && <Link className="primary-action" href={viewerHref(faction.id, artId)}>Open in the Faction viewer →</Link>}
       </div>
     </header>
     <ModeNav mode={mode} path={`/units/${unit.id}`} />

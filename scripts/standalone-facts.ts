@@ -1,11 +1,14 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { boundedPath, sha256, verifyFrozenInput } from "./frozen-inputs.mjs";
-import { loadModData, type ModReader } from "../lib/art-lab/resolve";
+import { loadDefaultExperienceData } from "../lib/art-lab/classic";
+import type { ModReader } from "../lib/art-lab/resolve";
 import { computeRosters, playableFactions } from "../lib/art-lab/roster";
 import { behaviorFacts } from "../lib/art-lab/behavior";
 import { child, childValue, traits } from "../lib/art-lab/miniyaml";
 
+/** Nine original countries and thirteen modern factions, in both modes. */
+export const STANDALONE_FACTIONS = 22;
 export function standalonePackagePath(reference: string) {
   const match = /^(ra2|rtsai|classic|rtsai-topdown|common)\|(.+)$/.exec(reference);
   if (!match || match[2].includes("\\") || match[2].split("/").some(part => !part || part === "." || part === "..")) throw new Error(`Unsupported standalone package: ${reference}`);
@@ -14,7 +17,8 @@ export function standalonePackagePath(reference: string) {
 }
 export function standaloneFacts(reader: ModReader) {
   return Object.fromEntries(["rtsai", "rtsai-topdown"].map(profile => {
-    const data = loadModData(reader, { manifestPath: `mods/${profile}/mod.yaml`, resolvePackage: standalonePackagePath });
+    // The mod turns its modern factions on through the default profile in experiences.yaml.
+    const data = loadDefaultExperienceData(reader, { manifestPath: `mods/${profile}/mod.yaml`, resolvePackage: standalonePackagePath });
     const factions = playableFactions(data), rosters = computeRosters(data, factions);
     return [profile, { grid: childValue(child(data.manifest, "MapGrid")?.value, "Type"), factions: rosters.factions.map(faction => ({ ...faction, units: faction.units.map(unit => ({ ...unit, behavior: behaviorFacts(data, unit.id), waterPlacement: traits(data.rules.get(unit.id) ?? { value: null, nodes: [] }, "Building").some(([, trait]) => (childValue(trait.value, "TerrainTypes") ?? "").split(",").map(value => value.trim()).includes("Water")) })) })) }];
   }));
@@ -30,7 +34,7 @@ if (process.argv[1]?.endsWith("standalone-facts.ts")) {
   const reader: ModReader = { text: path => readFileSync(pathFor(path), "utf8"), bytes: path => new Uint8Array(readFileSync(pathFor(path))), exists: path => { try { return existsSync(pathFor(path)); } catch { return false; } } };
   const facts = standaloneFacts(reader);
   for (const [profile, fact] of Object.entries(facts)) {
-    if (fact.factions.length !== 16 || fact.factions.some(faction => !faction.units.length)) throw new Error(`Incomplete ${profile} standalone factions`);
+    if (fact.factions.length !== STANDALONE_FACTIONS || fact.factions.some(faction => !faction.units.length)) throw new Error(`Incomplete ${profile} standalone factions`);
     if (new Set(fact.factions.map(faction => faction.id)).size !== fact.factions.length) throw new Error("Duplicate faction");
   }
   const output = JSON.stringify({ schema: 1, source: { modIdentity, engineIdentity, catalogSha256: expectedCatalog, modHead: modManifest.head, enginePin: engineManifest.commit }, scope: "Standalone roster facts; independent of historical Art catalog and human approvals; local acceptance is not publication", profiles: facts }, null, 2) + "\n";

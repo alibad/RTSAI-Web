@@ -2,6 +2,11 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { sha256 } from "./frozen-inputs.mjs";
 
+/** The order the site lists the factions in. Russia and Ukraine are never shown against each other (owner's rule), so
+ * this order keeps them apart in every layout: the flag rows (4 and 7 across) and the card grids (2 and 3 across). */
+const SITE_ORDER = ["china", "iran", "turkey", "saudi-arabia", "yemen", "israel", "lebanon", "russian-federation", "united-states", "orchid-shield", "poland", "obsidian-directorate", "ukraine"];
+const place = id => (SITE_ORDER.includes(id) ? SITE_ORDER.indexOf(id) : SITE_ORDER.length);
+
 export function standaloneSnapshot(catalogInput, facts, factsSha256, catalogSha256) {
   if (facts.schema !== 1 || facts.source.catalogSha256 !== catalogSha256) throw new Error("Standalone/catalog provenance mismatch");
   const catalog = structuredClone(catalogInput);
@@ -10,7 +15,7 @@ export function standaloneSnapshot(catalogInput, facts, factsSha256, catalogSha2
   const unitsByMode = new Map();
   for (const [profile, mode] of [["rtsai", "ra2"], ["rtsai-topdown", "ra"]]) {
     const data = facts.profiles[profile];
-    if (!data || data.factions.length !== 16) throw new Error(`Incomplete ${profile}`);
+    if (!data || data.factions.length !== 22) throw new Error(`Incomplete ${profile}`);
     rosters.sources[mode] = { commit: facts.source.modHead, snapshotSha256: factsSha256, sourceIdentity: facts.source.modIdentity, profile, grid: data.grid };
     const actors = new Map();
     for (const faction of data.factions) {
@@ -26,10 +31,26 @@ export function standaloneSnapshot(catalogInput, facts, factsSha256, catalogSha2
     unitsByMode.set(mode, actors);
     rosters.actors.push(...actors.values());
   }
+  const engineIds = new Map(catalog.factions.map(faction => [faction.id, faction.variants?.ra2?.engineFactionId ?? faction.id]));
+  // The top-down profile fields every faction. The catalog still calls the newest six "planned" there, from before it did.
+  for (const faction of catalog.factions) {
+    if (faction.variants?.ra?.status !== "planned") continue;
+    const roster = rosters.factions.find(f => f.mode === "ra" && f.id === engineIds.get(faction.id));
+    if (roster) faction.variants.ra = { ...faction.variants.ra, status: "implemented", description: "Top-down battlefield with this faction’s own rules and roster.", engineFactionId: roster.id, name: faction.name };
+  }
+  // The same rule for the rivals' views of a third faction: another rival's card stands between the two.
+  for (const faction of catalog.factions) {
+    const pair = ["russian-federation", "ukraine"], views = faction.rivalViews ?? [];
+    if (pair.every(id => views.some(view => view.rival === id))) {
+      const [first, second] = views.filter(view => pair.includes(view.rival)), others = views.filter(view => !pair.includes(view.rival));
+      faction.rivalViews = [first, ...others, second];
+    }
+  }
+  catalog.factions.sort((a, b) => place(a.id) - place(b.id));
   for (const unit of catalog.units) for (const mode of ["ra", "ra2"]) {
     const variant = unit.variants[mode] ?? (mode === "ra" ? unit.variants.ra2 : undefined);
     if (!variant) continue;
-    const roster = rosters.factions.find(faction => faction.mode === mode && faction.id === (unit.factionId === "saudi-arabia" ? "saudi" : unit.factionId));
+    const roster = rosters.factions.find(faction => faction.mode === mode && faction.id === engineIds.get(unit.factionId));
     const candidates = [variant.actorId, unit.variants.ra2?.actorId].filter(Boolean).map(id => id.toLowerCase());
     const id = candidates.find(id => roster?.actors.includes(`${mode}:${id}`));
     const actor = id && unitsByMode.get(mode).get(id);

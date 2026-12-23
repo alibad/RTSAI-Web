@@ -27,6 +27,8 @@ export type ModReader = {
 export type Ra2Hook = { record(name: string): string | null; bytes(name: string): Uint8Array };
 
 export const MODERN_FACTIONS = ["china", "iran", "turkey", "saudi", "yemen", "israel", "lebanon"] as const;
+/** The six factions of 6 December 2026. Their forge sheets are not in the Art Lab copy yet, so only the build rosters use them. */
+export const NEWER_FACTIONS = ["usa", "poland", "orchid", "directorate", "rusfed", "ukr"] as const;
 export const MOD_DIR = "mods/rtsai";
 /** The optional add-on that plays the original countries with the player's own RA2 files (`classic|` package). */
 export const CLASSIC_DIR = "mods/rtsai-classic";

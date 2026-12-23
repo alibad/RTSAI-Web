@@ -26,7 +26,7 @@ type ArtManifest = { units: Record<string, { render: { width: number; height: nu
 /** Real countries whose national flag the Factions pages don't carry (their factions are fictional forces, or new). */
 const NATIONAL: Record<string, string> = { lebanon: "/arsenal/flags/lb.svg", yemen: "/arsenal/flags/ye.svg", poland: "/arsenal/flags/pl.svg", taiwan: "/arsenal/flags/tw.svg" };
 /** Arsenal country ids and catalog faction ids, as public/faction-art names their flags. */
-const ART_FLAG: Record<string, string> = { usa: "america", "united-states": "america", "saudi-arabia": "saudi", "russian-federation": "russia" };
+const ART_FLAG: Record<string, string> = { usa: "america", "united-states": "america", "saudi-arabia": "saudi", "russian-federation": "russia", "orchid-shield": "orchid", "obsidian-directorate": "directorate" };
 
 /** The arsenal as it is on disk now, or null when RTSAI-Mod is not beside this checkout (a hosted build). */
 export function loadArsenal(webRoot: string): ArsenalData | null {

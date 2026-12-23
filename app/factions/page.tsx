@@ -10,7 +10,7 @@ import { EA_NOTICE } from "../../lib/ea-notice";
 import "./factions.css";
 import { PathPage } from "../components/PathChrome";
 
-export const metadata: Metadata = { title: "Factions | RTS AI", description: "Seven modern factions in one fictional war: their units, buildings, defenses and doctrines. A standalone game with Classic and isometric gameplay; no Red Alert installation required.", alternates: { canonical: "/factions" } };
+export const metadata: Metadata = { title: "Factions | RTS AI", description: "Thirteen modern factions in one fictional war: their units, buildings, defenses and doctrines. A standalone game with Classic and isometric gameplay; no Red Alert installation required.", alternates: { canonical: "/factions" } };
 
 export default async function FactionsPage({ searchParams }: { searchParams: Promise<{ mode?: string | string[] }> }) {
   const mode = resolveMode((await searchParams).mode);
@@ -44,7 +44,7 @@ export default async function FactionsPage({ searchParams }: { searchParams: Pro
       <li className="directory-release">{mode === "ra2" ? releaseLine : standaloneRosters ? "Standalone Classic passed local integration checks and awaits publication. This roster reflects the accepted local standalone rules." : "Standalone Classic passed local integration checks and awaits publication. This catalog describes historical Classic rules; its current standalone roster refresh is pending."} <Link href={`/download?mode=${mode}`}>Release status →</Link></li>
     </ul>
     <section className="faction-group" aria-label="Modern factions">
-      <div className="faction-group-heading"><h2>{mode === "ra2" ? "The seven factions" : `Modern factions · ${modeLabel(mode)}`}</h2><span>{modern.length} factions</span></div>
+      <div className="faction-group-heading"><h2>{mode === "ra2" ? "The modern factions" : `Modern factions · ${modeLabel(mode)}`}</h2><span>{modern.length} factions</span></div>
       <div className="faction-feature-grid">{modern.map((f, i) => <FactionCard faction={f} key={f.id} featured={i === 0} />)}</div>
     </section>
     {originals.length > 0 && <section className="faction-group classic-addon" aria-label={CLASSIC_ADDON}>

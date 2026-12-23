@@ -3,7 +3,7 @@ import { factions } from "../../lib/game-content";
 import { LineupImage } from "./FactionVisuals";
 import "../home.css";
 
-/** The seven faction lineups side by side, the project's own unit art (public/faction-art). Decorative. */
+/** The faction lineups side by side, the project's own unit art (public/faction-art). Decorative. */
 export function FrontLine({ priority = 0 }: { priority?: number }) {
   const modern = factions.filter(f => f.variants.ra2.status === "implemented");
   return <div className="home-frontline" aria-hidden="true">{modern.map((f, i) =>

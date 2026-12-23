@@ -1,5 +1,14 @@
 {
  "schemaVersion": 1,
+ "viewer": [
+  "china",
+  "iran",
+  "turkey",
+  "saudi-arabia",
+  "yemen",
+  "israel",
+  "lebanon"
+ ],
  "units": {
   "r2cnrifle": {
    "faction": "china",
@@ -3596,6 +3605,731 @@
     "frameMs": 60,
     "motion": "build"
    }
+  },
+  "r2ustyphon": {
+   "faction": "united-states",
+   "category": "vehicle",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2ustyphon-480.d10383560ea6.avif",
+     "240": "/faction-art/units/r2ustyphon-240.43a73c980c6f.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2ustyphon-480.4b18841716a2.webp",
+     "240": "/faction-art/units/r2ustyphon-240.16fdccb55548.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2ustyphon.26bdfd328c08.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2ustyphon.354683017c14.webp",
+    "frameWidth": 80,
+    "frameHeight": 76,
+    "frames": 32,
+    "frameMs": 70,
+    "motion": "turntable"
+   }
+  },
+  "r2usf47": {
+   "faction": "united-states",
+   "category": "aircraft",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2usf47-480.5f5c5ce486d7.avif",
+     "240": "/faction-art/units/r2usf47-240.f39e1f24c7a9.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2usf47-480.5684de723aa1.webp",
+     "240": "/faction-art/units/r2usf47-240.ff29eb7df0bf.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2usf47.7ff4974a76bd.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2usf47.c5f71b5ab595.webp",
+    "frameWidth": 74,
+    "frameHeight": 40,
+    "frames": 32,
+    "frameMs": 70,
+    "motion": "turntable"
+   }
+  },
+  "r2uscca": {
+   "faction": "united-states",
+   "category": "aircraft",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2uscca-480.fc3dec071992.avif",
+     "240": "/faction-art/units/r2uscca-240.70380989558f.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2uscca-480.1bd32a38084b.webp",
+     "240": "/faction-art/units/r2uscca-240.5105677342e4.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2uscca.b7c8f17287f7.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2uscca.4c3f298855f4.webp",
+    "frameWidth": 46,
+    "frameHeight": 32,
+    "frames": 32,
+    "frameMs": 70,
+    "motion": "turntable"
+   }
+  },
+  "r2uslucas": {
+   "faction": "united-states",
+   "category": "aircraft",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2uslucas-480.66b5ed7be91d.avif",
+     "240": "/faction-art/units/r2uslucas-240.4af4fa39f752.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2uslucas-480.368597ee7f1e.webp",
+     "240": "/faction-art/units/r2uslucas-240.19e0a6eee489.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2uslucas.3202751f0d5d.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2uslucas.2ad16f461826.webp",
+    "frameWidth": 42,
+    "frameHeight": 30,
+    "frames": 32,
+    "frameMs": 70,
+    "motion": "turntable"
+   }
+  },
+  "r2plk2": {
+   "faction": "poland",
+   "category": "vehicle",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2plk2-480.f6d674b1ddf5.avif",
+     "240": "/faction-art/units/r2plk2-240.c90763d4c1dd.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2plk2-480.7a8f417dee09.webp",
+     "240": "/faction-art/units/r2plk2-240.9940a61f0e06.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2plk2.f813f438167f.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2plk2.f5bdc9df8bf4.webp",
+    "frameWidth": 80,
+    "frameHeight": 60,
+    "frames": 32,
+    "frameMs": 70,
+    "motion": "turntable"
+   }
+  },
+  "r2plsan": {
+   "faction": "poland",
+   "category": "vehicle",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2plsan-480.271512a9d2ba.avif",
+     "240": "/faction-art/units/r2plsan-240.ecfdf8028a53.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2plsan-480.ea439a00dd87.webp",
+     "240": "/faction-art/units/r2plsan-240.c3fd74035e2f.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2plsan.a8ac90e59d33.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2plsan.88d83188a885.webp",
+    "frameWidth": 68,
+    "frameHeight": 58,
+    "frames": 32,
+    "frameMs": 70,
+    "motion": "turntable"
+   }
+  },
+  "r2plhomar": {
+   "faction": "poland",
+   "category": "vehicle",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2plhomar-480.23cf1d1ce2ee.avif",
+     "240": "/faction-art/units/r2plhomar-240.fcc022aa8eb0.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2plhomar-480.1bbf34a1c35f.webp",
+     "240": "/faction-art/units/r2plhomar-240.ae78d7eeb326.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2plhomar.334cbe081507.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2plhomar.52ee88b84e3b.webp",
+    "frameWidth": 74,
+    "frameHeight": 60,
+    "frames": 32,
+    "frameMs": 70,
+    "motion": "turntable"
+   }
+  },
+  "r2orreserve": {
+   "faction": "orchid-shield",
+   "category": "infantry",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2orreserve-480.2af22ad4d165.avif",
+     "240": "/faction-art/units/r2orreserve-240.a60f00ef55b6.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2orreserve-480.c77c96737eb6.webp",
+     "240": "/faction-art/units/r2orreserve-240.8f81f351132e.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2orreserve.2a5089afa170.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2orreserve.6ae6f086f058.webp",
+    "frameWidth": 26,
+    "frameHeight": 44,
+    "frames": 8,
+    "frameMs": 90,
+    "motion": "run"
+   }
+  },
+  "r2orquill": {
+   "faction": "orchid-shield",
+   "category": "vehicle",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2orquill-480.074ad014bdbf.avif",
+     "240": "/faction-art/units/r2orquill-240.f72fc0b57a82.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2orquill-480.96efce07a860.webp",
+     "240": "/faction-art/units/r2orquill-240.40a0a51f87c1.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2orquill.f69bd6716db8.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2orquill.dec35d0547c2.webp",
+    "frameWidth": 66,
+    "frameHeight": 58,
+    "frames": 32,
+    "frameMs": 70,
+    "motion": "turntable"
+   }
+  },
+  "r2orfirefly": {
+   "faction": "orchid-shield",
+   "category": "aircraft",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2orfirefly-480.6aab72629835.avif",
+     "240": "/faction-art/units/r2orfirefly-240.6aec3307a89b.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2orfirefly-480.14aad3d4a8ec.webp",
+     "240": "/faction-art/units/r2orfirefly-240.97639e7cdc09.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2orfirefly.e55da5790c0f.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2orfirefly.1eae1b0bb5bb.webp",
+    "frameWidth": 30,
+    "frameHeight": 22,
+    "frames": 32,
+    "frameMs": 70,
+    "motion": "turntable"
+   }
+  },
+  "r2orthorn": {
+   "faction": "orchid-shield",
+   "category": "ship",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2orthorn-480.6cc74e608bc3.avif",
+     "240": "/faction-art/units/r2orthorn-240.b263041ada08.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2orthorn-480.621f94edff87.webp",
+     "240": "/faction-art/units/r2orthorn-240.370fd8373783.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2orthorn.d75f9eaf89cd.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2orthorn.37608237a849.webp",
+    "frameWidth": 64,
+    "frameHeight": 42,
+    "frames": 32,
+    "frameMs": 70,
+    "motion": "turntable"
+   }
+  },
+  "r2diroperative": {
+   "faction": "obsidian-directorate",
+   "category": "infantry",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2diroperative-480.a9f1785cf030.avif",
+     "240": "/faction-art/units/r2diroperative-240.69df6760be7c.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2diroperative-480.b5dffa3f334d.webp",
+     "240": "/faction-art/units/r2diroperative-240.ccba5489a48e.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2diroperative.0777ef186c6f.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2diroperative.60bad2faccfb.webp",
+    "frameWidth": 24,
+    "frameHeight": 38,
+    "frames": 8,
+    "frameMs": 90,
+    "motion": "run"
+   }
+  },
+  "r2dirjammer": {
+   "faction": "obsidian-directorate",
+   "category": "vehicle",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2dirjammer-480.0e8d37e56d2c.avif",
+     "240": "/faction-art/units/r2dirjammer-240.d8ad9538042c.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2dirjammer-480.c27a0818e738.webp",
+     "240": "/faction-art/units/r2dirjammer-240.093d36d07448.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2dirjammer.e7874a8472a7.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2dirjammer.aaac1bf92327.webp",
+    "frameWidth": 74,
+    "frameHeight": 66,
+    "frames": 32,
+    "frameMs": 70,
+    "motion": "turntable"
+   }
+  },
+  "r2dirmast": {
+   "faction": "obsidian-directorate",
+   "category": "structure",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2dirmast-480.aa9eee955aba.avif",
+     "240": "/faction-art/units/r2dirmast-240.f9d88933d352.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2dirmast-480.9c51e9d862b9.webp",
+     "240": "/faction-art/units/r2dirmast-240.72f61ee8325a.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2dirmast.5d130f52bf9e.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2dirmast.df5b29fdcc39.webp",
+    "frameWidth": 64,
+    "frameHeight": 88,
+    "frames": 18,
+    "frameMs": 110,
+    "motion": "build"
+   }
+  },
+  "r2dirhouse": {
+   "faction": "obsidian-directorate",
+   "category": "structure",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2dirhouse-480.fbfde838437d.avif",
+     "240": "/faction-art/units/r2dirhouse-240.e8e6a7cbd761.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2dirhouse-480.0c3b244f0345.webp",
+     "240": "/faction-art/units/r2dirhouse-240.dcbf12b138eb.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2dirhouse.5b418db2d0b9.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2dirhouse.01adccee3e6d.webp",
+    "frameWidth": 184,
+    "frameHeight": 112,
+    "frames": 18,
+    "frameMs": 110,
+    "motion": "build"
+   }
+  },
+  "r2rfassault": {
+   "faction": "russian-federation",
+   "category": "infantry",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2rfassault-480.2f852eedd298.avif",
+     "240": "/faction-art/units/r2rfassault-240.643e1fc415a4.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2rfassault-480.07fc466a7290.webp",
+     "240": "/faction-art/units/r2rfassault-240.444266f4774c.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2rfassault.ebbba68fb685.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2rfassault.3a0798fc8159.webp",
+    "frameWidth": 26,
+    "frameHeight": 40,
+    "frames": 8,
+    "frameMs": 90,
+    "motion": "run"
+   }
+  },
+  "r2rfhowitzer": {
+   "faction": "russian-federation",
+   "category": "vehicle",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2rfhowitzer-480.9c55f01a9a4c.avif",
+     "240": "/faction-art/units/r2rfhowitzer-240.0767cf47bbf9.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2rfhowitzer-480.238de4fd5bcb.webp",
+     "240": "/faction-art/units/r2rfhowitzer-240.ac6bab28e079.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2rfhowitzer.4003fcadfa55.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2rfhowitzer.b179a1573897.webp",
+    "frameWidth": 80,
+    "frameHeight": 74,
+    "frames": 32,
+    "frameMs": 70,
+    "motion": "turntable"
+   }
+  },
+  "r2rfmoth": {
+   "faction": "russian-federation",
+   "category": "aircraft",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2rfmoth-480.712031f2dd6b.avif",
+     "240": "/faction-art/units/r2rfmoth-240.1c64baf79ce9.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2rfmoth-480.eef3a46ca82d.webp",
+     "240": "/faction-art/units/r2rfmoth-240.85bf42bee343.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2rfmoth.c720963c894f.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2rfmoth.e801af71a573.webp",
+    "frameWidth": 42,
+    "frameHeight": 30,
+    "frames": 32,
+    "frameMs": 70,
+    "motion": "turntable"
+   }
+  },
+  "r2swrusfed": {
+   "faction": "russian-federation",
+   "category": "structure",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2swrusfed-480.58114b1059b9.avif",
+     "240": "/faction-art/units/r2swrusfed-240.951fd31de58a.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2swrusfed-480.7520bd08265d.webp",
+     "240": "/faction-art/units/r2swrusfed-240.3389467cf183.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2swrusfed.bbe90657e0cd.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2swrusfed.d498e5e589fd.webp",
+    "frameWidth": 184,
+    "frameHeight": 104,
+    "frames": 18,
+    "frameMs": 110,
+    "motion": "build"
+   }
+  },
+  "r2ukfpv": {
+   "faction": "ukraine",
+   "category": "infantry",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2ukfpv-480.ca506d004eae.avif",
+     "240": "/faction-art/units/r2ukfpv-240.2487d32ea557.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2ukfpv-480.76e4b37121a0.webp",
+     "240": "/faction-art/units/r2ukfpv-240.ceab731f26b2.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2ukfpv.a15012df5678.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2ukfpv.6eed8d76f314.webp",
+    "frameWidth": 24,
+    "frameHeight": 38,
+    "frames": 8,
+    "frameMs": 90,
+    "motion": "run"
+   }
+  },
+  "r2ukmule": {
+   "faction": "ukraine",
+   "category": "vehicle",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2ukmule-480.ea8ac46a9093.avif",
+     "240": "/faction-art/units/r2ukmule-240.004ac30b8d13.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2ukmule-480.1c94d3823a32.webp",
+     "240": "/faction-art/units/r2ukmule-240.737bf6b534db.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2ukmule.7294b4b58ee1.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2ukmule.5903978cfb23.webp",
+    "frameWidth": 52,
+    "frameHeight": 46,
+    "frames": 32,
+    "frameMs": 70,
+    "motion": "turntable"
+   }
+  },
+  "r2ukcache": {
+   "faction": "ukraine",
+   "category": "vehicle",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2ukcache-480.fff8170a4ccd.avif",
+     "240": "/faction-art/units/r2ukcache-240.59a87e2e41d0.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2ukcache-480.42657ad62df3.webp",
+     "240": "/faction-art/units/r2ukcache-240.5be0468c1f68.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2ukcache.8a65897d0c6b.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2ukcache.de28a5b9daf8.webp",
+    "frameWidth": 72,
+    "frameHeight": 64,
+    "frames": 32,
+    "frameMs": 70,
+    "motion": "turntable"
+   }
+  },
+  "r2ukhornet": {
+   "faction": "ukraine",
+   "category": "aircraft",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2ukhornet-480.4cd8b75d7af9.avif",
+     "240": "/faction-art/units/r2ukhornet-240.aec72ced3e63.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2ukhornet-480.2e36b50a05f9.webp",
+     "240": "/faction-art/units/r2ukhornet-240.4859a4f101dc.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2ukhornet.784e80bc1bde.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2ukhornet.40f016b9d297.webp",
+    "frameWidth": 34,
+    "frameHeight": 34,
+    "frames": 32,
+    "frameMs": 70,
+    "motion": "turntable"
+   }
+  },
+  "r2ukseadrone": {
+   "faction": "ukraine",
+   "category": "ship",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2ukseadrone-480.cd63d3f3ae9e.avif",
+     "240": "/faction-art/units/r2ukseadrone-240.2b27e860a8fd.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2ukseadrone-480.c987334e3d4d.webp",
+     "240": "/faction-art/units/r2ukseadrone-240.4b9c975a0024.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2ukseadrone.db8c49a0e1ef.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2ukseadrone.f4a3b08bc962.webp",
+    "frameWidth": 62,
+    "frameHeight": 48,
+    "frames": 32,
+    "frameMs": 70,
+    "motion": "turntable"
+   }
+  },
+  "r2swukr": {
+   "faction": "ukraine",
+   "category": "structure",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2swukr-480.23785def9fb2.avif",
+     "240": "/faction-art/units/r2swukr-240.33978fe5bd0f.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2swukr-480.7a9d7179dac3.webp",
+     "240": "/faction-art/units/r2swukr-240.ba67c28a0075.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2swukr.93c2f7b4b71e.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2swukr.5fd939e4e3fb.webp",
+    "frameWidth": 184,
+    "frameHeight": 114,
+    "frames": 18,
+    "frameMs": 110,
+    "motion": "build"
+   }
   }
  },
  "lineups": {
@@ -3738,6 +4472,123 @@
     "1440": "/faction-art/lineups/lebanon-1440.a259fa42f7e4.webp",
     "720": "/faction-art/lineups/lebanon-720.f0c9438cbcb9.webp"
    }
+  },
+  "united-states": {
+   "actors": [
+    "r2uscca",
+    "r2ustyphon",
+    "r2uslucas",
+    "r2usf47"
+   ],
+   "width": 1440,
+   "height": 560,
+   "avif": {
+    "1440": "/faction-art/lineups/united-states-1440.73826406e06f.avif",
+    "720": "/faction-art/lineups/united-states-720.9b684cacc749.avif"
+   },
+   "webp": {
+    "1440": "/faction-art/lineups/united-states-1440.32844cbc8823.webp",
+    "720": "/faction-art/lineups/united-states-720.fea8bb752856.webp"
+   }
+  },
+  "poland": {
+   "actors": [
+    "r2plhomar",
+    "r2plsan",
+    "r2plk2"
+   ],
+   "support": [
+    "r2plstrikejet"
+   ],
+   "width": 1440,
+   "height": 560,
+   "avif": {
+    "1440": "/faction-art/lineups/poland-1440.0ed7e6cbccf2.avif",
+    "720": "/faction-art/lineups/poland-720.9eb023feb84f.avif"
+   },
+   "webp": {
+    "1440": "/faction-art/lineups/poland-1440.b34fd888f52e.webp",
+    "720": "/faction-art/lineups/poland-720.5520f1f7e9f7.webp"
+   }
+  },
+  "orchid-shield": {
+   "actors": [
+    "r2orfirefly",
+    "r2orthorn",
+    "r2orquill",
+    "r2orreserve"
+   ],
+   "width": 1440,
+   "height": 560,
+   "avif": {
+    "1440": "/faction-art/lineups/orchid-shield-1440.3a7965898bce.avif",
+    "720": "/faction-art/lineups/orchid-shield-720.bd6d50ea388d.avif"
+   },
+   "webp": {
+    "1440": "/faction-art/lineups/orchid-shield-1440.4cda387bf911.webp",
+    "720": "/faction-art/lineups/orchid-shield-720.23d71cb4a9ed.webp"
+   }
+  },
+  "obsidian-directorate": {
+   "actors": [
+    "r2dirmast",
+    "r2dirhouse",
+    "r2dirjammer",
+    "r2diroperative"
+   ],
+   "support": [
+    "r2dirghost"
+   ],
+   "width": 1440,
+   "height": 560,
+   "avif": {
+    "1440": "/faction-art/lineups/obsidian-directorate-1440.03283686db3e.avif",
+    "720": "/faction-art/lineups/obsidian-directorate-720.3fcc4e01e323.avif"
+   },
+   "webp": {
+    "1440": "/faction-art/lineups/obsidian-directorate-1440.487bc93b557c.webp",
+    "720": "/faction-art/lineups/obsidian-directorate-720.e14af4e84586.webp"
+   }
+  },
+  "russian-federation": {
+   "actors": [
+    "r2swrusfed",
+    "r2rfmoth",
+    "r2rfhowitzer",
+    "r2rfassault"
+   ],
+   "width": 1440,
+   "height": 560,
+   "avif": {
+    "1440": "/faction-art/lineups/russian-federation-1440.361691dfc31e.avif",
+    "720": "/faction-art/lineups/russian-federation-720.86b856a05c8c.avif"
+   },
+   "webp": {
+    "1440": "/faction-art/lineups/russian-federation-1440.80abe363691e.webp",
+    "720": "/faction-art/lineups/russian-federation-720.fc91b5cb88aa.webp"
+   }
+  },
+  "ukraine": {
+   "actors": [
+    "r2ukhornet",
+    "r2ukseadrone",
+    "r2ukcache",
+    "r2ukfpv",
+    "r2ukmule"
+   ],
+   "support": [
+    "r2ukquad"
+   ],
+   "width": 1440,
+   "height": 560,
+   "avif": {
+    "1440": "/faction-art/lineups/ukraine-1440.129d1dfd8ad7.avif",
+    "720": "/faction-art/lineups/ukraine-720.def2ce808d78.avif"
+   },
+   "webp": {
+    "1440": "/faction-art/lineups/ukraine-1440.0dda80cda2cd.webp",
+    "720": "/faction-art/lineups/ukraine-720.a09dbbad95d2.webp"
+   }
   }
  },
  "flags": {
@@ -3823,6 +4674,36 @@
   },
   "lebanon": {
    "src": "/faction-art/flags/lebanon.2b1daecb62bf.svg",
+   "width": 640,
+   "height": 480
+  },
+  "usa": {
+   "src": "/faction-art/flags/usa.52d6d3be1693.svg",
+   "width": 640,
+   "height": 480
+  },
+  "poland": {
+   "src": "/faction-art/flags/poland.5eea228daf86.svg",
+   "width": 640,
+   "height": 480
+  },
+  "rusfed": {
+   "src": "/faction-art/flags/rusfed.b632879e3bc6.svg",
+   "width": 640,
+   "height": 480
+  },
+  "ukr": {
+   "src": "/faction-art/flags/ukr.dbc3e9823bab.svg",
+   "width": 640,
+   "height": 480
+  },
+  "orchid": {
+   "src": "/faction-art/flags/orchid.8d5c4f27745d.svg",
+   "width": 640,
+   "height": 480
+  },
+  "directorate": {
+   "src": "/faction-art/flags/directorate.9c78c6e333ba.svg",
    "width": 640,
    "height": 480
   }

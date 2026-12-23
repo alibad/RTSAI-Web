@@ -43,7 +43,9 @@ test("manifest: seven factions, 124 buildable units, every one with a cameo and 
 });
 
 test("manifest: catalog units link to the right actors and factions", () => {
-  const units = catalog.catalog.units.filter(u => u.variants.ra2);
+  // The Art Lab holds the first seven factions; the six forge factions are pictured from RTSAI-Art instead (docs/faction-art.md).
+  const units = catalog.catalog.units.filter(u => u.variants.ra2 && data.factions.some(f => f.catalogId === u.factionId));
+  assert.equal(units.length, 124);
   for (const unit of units) {
     const actor = data.actors[unit.variants.ra2!.actorId];
     assert.ok(actor, `${unit.id} -> ${unit.variants.ra2!.actorId} exists in the Art Lab`);

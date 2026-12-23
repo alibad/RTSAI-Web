@@ -40,8 +40,26 @@ test("all modern units have a render and a cameo; every faction has a lineup", (
     for (const src of [...Object.values(unit.render.avif), ...Object.values(unit.render.webp), unit.cameo.src, unit.sprite?.src].filter(Boolean)) assert.ok(existsSync(join(root, "public", src)), src);
     assert.equal(unit.render.width / unit.render.height, 1.25, `${id} keeps the 5:4 render frame`);
   }
+  // The six newer factions: every unit of their own in the game's rosters, except the Phantom Tank, which wears the
+  // Battle Tank's look in the game and so has no picture of its own.
+  const { rosters, catalog } = json("data/factions.generated.json");
+  const newer = catalog.factions.filter(f => !manifest.viewer.includes(f.id));
+  assert.equal(newer.length, 6);
+  const missing = catalog.units.filter(u => !manifest.units[u.variants.ra2.actorId.toLowerCase()]).map(u => u.id);
+  assert.deepEqual(missing, ["dirphantom"]);
+  for (const f of newer) {
+    const roster = rosters.factions.find(r => r.mode === "ra2" && r.id === f.variants.ra2.engineFactionId);
+    const own = Object.keys(manifest.units).filter(id => manifest.units[id].faction === f.id);
+    assert.ok(own.length >= 3, f.id);
+    for (const id of own) {
+      const unit = manifest.units[id];
+      assert.ok(roster.actors.includes(`ra2:${id}`), `${f.id} builds ${id}`);
+      for (const src of [...Object.values(unit.render.avif), ...Object.values(unit.render.webp), unit.cameo.src, unit.sprite.src]) assert.ok(existsSync(join(root, "public", src)), src);
+      assert.equal(unit.render.width / unit.render.height, 1.25, `${id} keeps the 5:4 render frame`);
+    }
+  }
   assert.ok(Object.values(manifest.units).filter(u => u.sprite).length >= 100, "most units animate");
-  assert.deepEqual(Object.keys(manifest.lineups).sort(), artLab.factions.map(f => f.catalogId).sort());
+  assert.deepEqual(Object.keys(manifest.lineups).sort(), catalog.factions.map(f => f.id).sort());
   for (const [id, lineup] of Object.entries(manifest.lineups)) for (const actor of lineup.actors) assert.equal(manifest.units[actor].faction, id, `${id} lineup uses its own units`);
 });
 
@@ -49,7 +67,7 @@ test("every flag is a flag-icons national flag (MIT) or one of the project's own
   const licence = read("public/faction-art/flags/LICENSE.txt").toString("utf8");
   assert.match(licence, /The MIT License/);
   assert.match(licence, /Panayiotis Lipiridis/);
-  for (const id of ["china", "iran", "turkey", "saudi", "yemen", "israel", "lebanon", "america", "russia", "england", "ukraine"]) assert.ok(manifest.flags[id], id);
+  for (const id of ["china", "iran", "turkey", "saudi", "yemen", "israel", "lebanon", "america", "russia", "england", "ukraine", "usa", "poland", "rusfed", "ukr", "orchid", "directorate"]) assert.ok(manifest.flags[id], id);
   const records = new Map(provenance.files.map(f => [f.path, f]));
   for (const [id, flag] of Object.entries(manifest.flags)) {
     const svg = read(join("public", flag.src)).toString("utf8"), record = records.get(`public${flag.src}`);
@@ -58,9 +76,9 @@ test("every flag is a flag-icons national flag (MIT) or one of the project's own
     assert.match(svg, /^<svg [^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"[\s\S]*<\/svg>\s*$/, `${flag.src} is a complete SVG document`);
     assert.ok([...svg].every(c => c.charCodeAt(0) >= 32 || c === "\n" || c === "\r" || c === "\t"), `${flag.src} has no control characters`);
     // No organisation flag is published (docs/faction-art.md): every flag is 4:3, a national flag under MIT except the
-    // fictional forces' emblems (lebanon, yemen), which the project drew after the game's lobby emblems.
+    // fictional forces' emblems (lebanon, yemen, orchid, directorate), which the project drew after the game's lobby emblems.
     assert.match(svg, /^<svg[^>]+viewBox="0 0 640 480"/);
-    if (["lebanon", "yemen"].includes(id)) {
+    if (["lebanon", "yemen", "orchid", "directorate"].includes(id)) {
       assert.equal(record.kind, "emblem flag", id);
       assert.match(record.licence, /^project-made/);
       assert.match(record.derivedFrom[0].role, /identity-flags\.py/);

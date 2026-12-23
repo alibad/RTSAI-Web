@@ -5,7 +5,7 @@
  * Original EA units and factions never get art here: they show flags and text only.
  */
 import data from "../data/faction-art.json";
-import { categoryLabels as rosterCategoryLabels, rosters, units, type GameMode, type RosterFaction } from "./game-content";
+import { catalogFactionId, engineFactionId, factionById, categoryLabels as rosterCategoryLabels, rosters, units, type GameMode, type RosterFaction } from "./game-content";
 
 type Sources = { avif: Record<string, string>; webp: Record<string, string> };
 export type UnitArt = {
@@ -16,16 +16,16 @@ export type UnitArt = {
   sprite?: { src: string; frameWidth: number; frameHeight: number; frames: number; frameMs: number; motion: "turntable" | "run" | "build" };
 };
 export type Lineup = { actors: string[]; width: number; height: number } & Sources;
-type Manifest = { units: Record<string, UnitArt>; lineups: Record<string, Lineup>; flags: Record<string, { src: string; width: number; height: number }> };
+type Manifest = { viewer: string[]; units: Record<string, UnitArt>; lineups: Record<string, Lineup>; flags: Record<string, { src: string; width: number; height: number }> };
 const art = data as unknown as Manifest;
 
 /** The Studio's read-only Faction viewer (/viewer/<catalogFactionId>[/<actorId>]). Links stay hidden until it ships. */
 export const VIEWER_READY = true;
 export const viewerHref = (factionId: string, actorId?: string) => (actorId ? `/viewer/${factionId}/${actorId}` : `/viewer/${factionId}`);
 
-/** Catalog ids (saudi-arabia) and roster/engine ids (saudi) name the same faction. */
-const rosterId = (id: string) => (id === "saudi-arabia" ? "saudi" : id);
-const catalogId = (id: string) => (id === "saudi" ? "saudi-arabia" : id);
+/** The viewer draws from data/art-lab.json, which holds the first seven factions; the newer ones have no page there yet. */
+export const inViewer = (factionId: string) => VIEWER_READY && (!factionById(factionId) || art.viewer.includes(factionId));
+const rosterId = engineFactionId, catalogId = catalogFactionId;
 
 export const unitArt = (actorId: string): UnitArt | undefined => art.units[actorId.toLowerCase()];
 /** The faction's modern units with art, in build-tab order (category, then the mod's build palette order). */

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "modern-factions",
-  "revision": "2026-12-06.3",
+  "revision": "2026-12-14.1",
   "scope": "Faction guide with a dossier for every faction-specific unit and defense; not a balance database.",
   "narrative": {
     "framing": "In-world perspectives in a fictional game conflict. Each identity is a faction's own in-game self-image; each rival view is in-game propaganda or a grievance voiced by a named rival faction. None of it describes real people, faiths or events, or the real-world capability of any force."
@@ -54,7 +54,13 @@
         "saudi-arabia",
         "yemen",
         "israel",
-        "lebanon"
+        "lebanon",
+        "orchid-shield",
+        "obsidian-directorate",
+        "united-states",
+        "poland",
+        "russian-federation",
+        "ukraine"
       ]
     }
   ],
@@ -92,6 +98,12 @@
       "name": "Swarm",
       "fantasy": "Many cheap things beat one expensive thing.",
       "description": "Cheap, dispersed and improvised: drones, technicals, rockets, concealment and sea drones. Swarm factions hide, strike and move before the bill arrives."
+    },
+    {
+      "id": "directorate",
+      "name": "Directorate",
+      "fantasy": "Edit the picture.",
+      "description": "The Obsidian Directorate, the stateless villain of every campaign: a sensor broker that fights with phantoms, black-glass masts and stolen sight. It is the only side that is nobody's country."
     }
   ],
   "factions": [
@@ -615,6 +627,372 @@
           "rival": "yemen",
           "kind": "propaganda",
           "text": "They have one ridge and they think it is a personality. Mountains are fine, but a mountain never caught a single fish."
+        }
+      ]
+    },
+    {
+      "id": "orchid-shield",
+      "name": "Orchid Shield",
+      "title": "The Porcupine Isles",
+      "tagline": "Too sharp to swallow.",
+      "story": "Orchid Shield guards a chain of green volcanic islands that will never field the biggest navy, so it turns the whole coast into a weapon. Launchers hide in the hills and fire from the shore, cheap drones rise in swarms, drone boats wait in the channels, and reservists muster in minutes. When a landing force comes, the Hellscape fills the shore with drones and mines.",
+      "playstyle": "Dig in along the coast and make the enemy come to you. Hide Quill Launchers where ships must pass, leave Sea Thorns still in the channels and keep cheap Tidewatch Reservists on every approach. Send Fireflies in swarms of three or more, and save the Hellscape for the moment the landing force arrives.",
+      "strengths": "Cheap, fast-training infantry, concealed long-range anti-ship missiles, lurking drone boats, drone swarms that hit harder together, and the Hellscape: 40 seconds of drones and mines over a stretch of coast that never harm its own units.",
+      "counterplay": "Bring detection: sonar ships reveal Sea Thorns and cloak detectors reveal Quill Launchers. Its offence is weak and its units are fragile: flak and fighters swat Fireflies, armor beats reservists, and anyone can pull back and wait out a marked Hellscape.",
+      "heroAssetId": "orchid-shield-roster",
+      "accent": "#a77bd0",
+      "family": "swarm",
+      "unitIds": [
+        "orreserve",
+        "orquill",
+        "orfirefly",
+        "orthorn"
+      ],
+      "variants": {
+        "ra": {
+          "status": "planned",
+          "profileId": "world-war-iii",
+          "description": "Planned for the classic battlefield; not yet available in this mode.",
+          "engineFactionId": "orchid",
+          "name": "Orchid Shield"
+        },
+        "ra2": {
+          "status": "implemented",
+          "profileId": "ra2-modern",
+          "description": "The Coalition tree with Orchid Shield's reservists, Quill Launchers, Firefly drones, Sea Thorns and the Hellscape on RA2's isometric battlefield.",
+          "engineFactionId": "orchid",
+          "name": "Orchid Shield"
+        }
+      },
+      "identity": {
+        "motto": "Every shore a wall.",
+        "story": "Our islands are small, green and stubborn. We will never have the biggest fleet, so we made the coast itself the weapon: launchers that vanish into the hills, drones built in our own boatyards, thorns in every channel, and a reservist in every village who can be on the seawall before the kettle boils. We do not need to win far from home. We only need to be too sharp to swallow.",
+        "keywords": [
+          "Resilience",
+          "Dispersal",
+          "Home guard"
+        ]
+      },
+      "rivalViews": [
+        {
+          "rival": "turkey",
+          "kind": "propaganda",
+          "text": "Cheap little drones that never come back. Charming. When they want ones that return home, our showroom is open."
+        },
+        {
+          "rival": "ukraine",
+          "kind": "propaganda",
+          "text": "They hide launchers in hills and drones in boatyards, which is exactly what we would do. We only wish our hills were this close to the sea."
+        },
+        {
+          "rival": "russian-federation",
+          "kind": "propaganda",
+          "text": "They have turned every beach into a pincushion and every fishing boat into a mine. Impressive, but a porcupine still has to come out to eat, and we are very good at waiting."
+        }
+      ]
+    },
+    {
+      "id": "obsidian-directorate",
+      "name": "Obsidian Directorate",
+      "title": "Nothing You See Is Yours",
+      "tagline": "No flag, no border, only the picture. It wins the war you think you are fighting.",
+      "story": "The Obsidian Directorate is the campaign's fictional villain: a stateless sensor broker that sells every army its picture of the war and edits that picture when it pays. Phantom tanks fill enemy radar, black-glass jammers blunt their aim, operatives and masts steal what they see, and the Retouch paints a false strike that blinds their radar.",
+      "playstyle": "Build the Coalition tree, then make the enemy fight shadows: screen real tanks with Phantom Tanks, park Glass Jammers where the fight will be, tap enemy columns with Glass Operatives and Sensor Masts, and fire the Retouch just before the real attack lands.",
+      "strengths": "Deception, jamming, concealment and stolen vision: the enemy wastes its fire and loses its radar at the worst moment.",
+      "counterplay": "Bring detectors, scout before you commit, shoot what is actually shooting and hunt the Picture House and Sensor Masts; its real army is smaller than it looks.",
+      "heroAssetId": "obsidian-directorate-roster",
+      "accent": "#8a6f9e",
+      "family": "directorate",
+      "unitIds": [
+        "dirphantom",
+        "dirjammer",
+        "diroperative",
+        "dirmast",
+        "dirhouse"
+      ],
+      "variants": {
+        "ra": {
+          "status": "planned",
+          "profileId": "world-war-iii",
+          "description": "Planned for the classic battlefield; not yet available in this mode.",
+          "engineFactionId": "directorate",
+          "name": "Obsidian Directorate"
+        },
+        "ra2": {
+          "status": "implemented",
+          "profileId": "ra2-modern",
+          "description": "First pass on RA2's isometric battlefield: the Coalition tree with Phantom Tanks, Glass Jammers, Glass Operatives, Sensor Masts and the Picture House's Retouch, in its own forge art with reused voices. Never part of a random pool.",
+          "engineFactionId": "directorate",
+          "name": "Obsidian Directorate"
+        }
+      },
+      "identity": {
+        "motto": "Nothing you see is yours.",
+        "story": "We have no flag, no capital and no border to defend, only the picture. Every army on this coast looks through glass we installed, and every one of them pays us to keep it clean. A radar sweep, a drone feed, a satellite pass: each one is a story, and every story can be edited by a patient hand. We never need to win the battle; we only need both sides to fight the one we drew for them.",
+        "keywords": [
+          "Deception",
+          "Patience",
+          "Control"
+        ]
+      },
+      "rivalViews": [
+        {
+          "rival": "israel",
+          "kind": "grievance",
+          "text": "They sold us a clean picture and then edited it while we watched. We trust nothing we have not seen twice; against them, we have learned to check a third time."
+        },
+        {
+          "rival": "china",
+          "kind": "propaganda",
+          "text": "A network without a nation is only a parasite on everyone else's wires. They own no factory and no field, only a toll gate on the truth, and toll gates can be closed."
+        },
+        {
+          "rival": "yemen",
+          "kind": "grievance",
+          "text": "They sold the same coast to both shores and called it a service. The sea remembers every false contact they painted on it, and so do we."
+        }
+      ]
+    },
+    {
+      "id": "united-states",
+      "name": "United States",
+      "title": "The Kill Chain from Orbit",
+      "tagline": "Anywhere, tonight, and every shot counted.",
+      "story": "The United States fights at the end of a kill web that starts in orbit. Satellites and fighters find the target, an F-47 leads its drone wingmen in, Typhon launchers reach across the map and a Dark Eagle lands before the enemy hears it coming. Its premium missiles come from a magazine that refills slowly, so it wins with reach and timing, and it now buys cheap LUCAS drones by the crate so it does not spend gold where brass will do.",
+      "playstyle": "Strike early and choose your targets. Build Airforce Command soon, fly one F-47 with CCA Wingmen inside its kill web, keep Typhon launchers near a Service Depot so their magazines refill, and spend LUCAS drones freely on vehicles and buildings. Save the Dark Eagle for the one target that matters.",
+      "strengths": "Reach and precision on top of the full Coalition arsenal: the F-47 kill web that makes its CCA Wingmen hit harder and further, long-range Typhon missiles, cheap LUCAS drones in numbers and the Dark Eagle strike that cannot be intercepted.",
+      "counterplay": "Survive the opening and make it a long war. Kill the F-47 and its wingmen are ordinary again, hunt the Typhons when their racks are empty and bring flak for the LUCAS drones. A magazine spent early is empty late.",
+      "heroAssetId": "united-states-roster",
+      "accent": "#5574a8",
+      "family": "sky",
+      "unitIds": [
+        "usf47",
+        "uscca",
+        "uslucas",
+        "ustyphon"
+      ],
+      "variants": {
+        "ra": {
+          "status": "planned",
+          "profileId": "world-war-iii",
+          "description": "Planned for the classic battlefield; not yet available in this mode.",
+          "engineFactionId": "usa",
+          "name": "United States"
+        },
+        "ra2": {
+          "status": "implemented",
+          "profileId": "ra2-modern",
+          "description": "The Coalition tree with the F-47 kill web, CCA Wingmen, LUCAS drones, the Typhon magazine and the Dark Eagle strike on RA2's isometric battlefield.",
+          "engineFactionId": "usa",
+          "name": "United States"
+        }
+      },
+      "identity": {
+        "motto": "Anywhere. Tonight.",
+        "story": "We can reach any place on the map before morning, and we built a whole sky of satellites, sensors and aircraft to do it. We also know what it costs: the best missile in the world is no use once the rack is empty. Every wingman, drone and missile is one link in a single chain, and that chain begins in orbit. So we count every shot, we buy the cheap ones by the crate, and we finish the fight before the magazine runs dry.",
+        "keywords": [
+          "Reach",
+          "Precision",
+          "Readiness"
+        ]
+      },
+      "rivalViews": [
+        {
+          "rival": "turkey",
+          "kind": "propaganda",
+          "text": "For years they told us drones were a toy. Now they order them by the hundred thousand and call it a revolution. Welcome to the club; the coffee is cheap."
+        },
+        {
+          "rival": "orchid-shield",
+          "kind": "propaganda",
+          "text": "Their missiles can reach anywhere by morning. Ours only have to reach the beach. Guess whose magazine runs out first."
+        },
+        {
+          "rival": "poland",
+          "kind": "propaganda",
+          "text": "They will fly a jet across the world to fire one perfect missile, then wait three months for the next box. We keep our rockets in the barn and our friends on speed dial."
+        }
+      ]
+    },
+    {
+      "id": "poland",
+      "name": "Poland",
+      "title": "The Shield That Remembers",
+      "tagline": "Hold the line. Not one meter.",
+      "story": "Poland has been invaded, divided and rebuilt, and it has decided never again to be caught without a shield. It holds the line with K2 tanks bought by the hundred, Homar rocket launchers behind them and SAN counter-drone batteries that knit the sky into a drone wall. It is slow and it is stubborn, and when it needs a longer arm, friends answer on the radio.",
+      "playstyle": "Choose your line and hold it. Mass K2 tanks where the enemy has to come, park Homar launchers behind them and link SAN batteries into a chain so no drone slips through a gap. Call Friends on the Radio on the depots and factories behind the enemy's front.",
+      "strengths": "The firmest defensive line of the modern factions: K2 tanks that take less damage while they hold their ground, accurate long-range Homar rockets, a cheap counter-drone layer that grows stronger when its batteries link, and an off-map partner strike against buildings.",
+      "counterplay": "Do not attack the line; go around it. Fast raids elsewhere, out-ranging the Homars and hitting the refineries behind the armor punish a faction that is slow to move. Break the SAN chain and the drone wall has a gap.",
+      "heroAssetId": "poland-roster",
+      "accent": "#e6e1d6",
+      "family": "sky",
+      "unitIds": [
+        "plk2",
+        "plhomar",
+        "plsan"
+      ],
+      "variants": {
+        "ra": {
+          "status": "planned",
+          "profileId": "world-war-iii",
+          "description": "Planned for the classic battlefield; not yet available in this mode.",
+          "engineFactionId": "poland",
+          "name": "Poland"
+        },
+        "ra2": {
+          "status": "implemented",
+          "profileId": "ra2-modern",
+          "description": "The Coalition tree with K2 armor, Homar rockets, the SAN drone wall and Friends on the Radio on RA2's isometric battlefield.",
+          "engineFactionId": "poland",
+          "name": "Poland"
+        }
+      },
+      "identity": {
+        "motto": "Hold the line.",
+        "story": "We were here before, and we will be here after. Our grandparents rebuilt this country from rubble, and we learned their lesson: a people without a shield waits for others to decide its fate. So we built the shield ourselves, tank by tank and battery by battery, and we keep our friends close enough to call. This is my village's road. No one uses it without asking.",
+        "keywords": [
+          "Resilience",
+          "Memory",
+          "Solidarity"
+        ]
+      },
+      "rivalViews": [
+        {
+          "rival": "turkey",
+          "kind": "propaganda",
+          "text": "They bought a thousand tanks and dug a ditch along the border, very sturdy and very slow. We will send them a postcard by drone."
+        },
+        {
+          "rival": "saudi-arabia",
+          "kind": "propaganda",
+          "text": "They build a fortress and then insist on living in it. Some of us prefer a shield that travels with the money."
+        },
+        {
+          "rival": "united-states",
+          "kind": "propaganda",
+          "text": "They bought every tank on the catalogue page and asked whether there was a bigger page. Fine customers; just never stand between them and their border."
+        }
+      ]
+    },
+    {
+      "id": "russian-federation",
+      "name": "Russian Federation",
+      "title": "Old Steel, Endless Winter",
+      "tagline": "Mass, patience and the longest guns on the field.",
+      "story": "The Russian Federation fights the long war. It builds on the Steel tree's industry and adds what it trusts most: massed artillery, cheap one-way drones launched in waves, assault groups that move together and a heavy ballistic strike nobody can ignore. It is slow to start and loose with its shells, but every hour the battle lasts favours the side with the most steel.",
+      "playstyle": "Build the economy first, then batteries: Avalanche howitzers fire faster with others beside them. Send Assault Detachments in groups of three or more, launch Moth drones in waves at vehicles and buildings, and use the glide-bomb run on what the drones reveal. Save the Winter Hammer for a base section or a parked army.",
+      "strengths": "Massed long-range fires, cheap expendable drones in numbers, assault infantry that hardens in groups and a heavy strike that outranges every defense.",
+      "counterplay": "Move fast and spread out: loose shells and slow drones waste themselves on empty ground. Raid the howitzer batteries, bring flak for the Moths and catch Assault Detachments alone. It grows stronger in a long war, so end it early.",
+      "heroAssetId": "russian-federation-roster",
+      "accent": "#7f8fa6",
+      "family": "steel",
+      "unitIds": [
+        "rfassault",
+        "rfhowitzer",
+        "rfmoth"
+      ],
+      "variants": {
+        "ra": {
+          "status": "planned",
+          "profileId": "world-war-iii",
+          "description": "Planned for the classic battlefield; not yet available in this mode.",
+          "engineFactionId": "rusfed",
+          "name": "Russian Federation"
+        },
+        "ra2": {
+          "status": "implemented",
+          "profileId": "ra2-modern",
+          "description": "The Steel tree with Assault Detachments, Avalanche howitzer batteries, Moth one-way drones, the glide-bomb run and the Winter Hammer strike on RA2's isometric battlefield.",
+          "engineFactionId": "rusfed",
+          "name": "Russian Federation"
+        }
+      },
+      "identity": {
+        "motto": "Old steel holds.",
+        "story": "Our winters are long and our country is wide, so we learned patience before we learned anything else. We keep the old guns because they still work, and we build new things by the thousand because numbers outlast cleverness. Our rail lines carry steel from one end of the land to the other, and the trains do not stop for weather. We do not need to be fast. We need to still be standing when the snow melts.",
+        "keywords": [
+          "Endurance",
+          "Mass",
+          "Patience"
+        ]
+      },
+      "rivalViews": [
+        {
+          "rival": "china",
+          "kind": "propaganda",
+          "text": "They plan in winters, not quarters, and would rather fire a thousand old shells than one good one. It works more often than we like to admit."
+        },
+        {
+          "rival": "obsidian-directorate",
+          "kind": "propaganda",
+          "text": "They trust what they can count: shells, drones, kilometres of steel. Counting is easy to fool. Put a second army on their screens and watch them shell it all night."
+        },
+        {
+          "rival": "turkey",
+          "kind": "propaganda",
+          "text": "They are patient in a way that makes planners nervous: no hurry, no panic, just one more battery every morning. Hard to outlast. Easier to outthink."
+        }
+      ]
+    },
+    {
+      "id": "ukraine",
+      "name": "Ukraine",
+      "title": "The Garage Air Force",
+      "tagline": "Built at the kitchen table, better every night.",
+      "story": "Ukraine fights with what it can build, fix and fly by morning. Its drone teams work out of garages and workshops, and every sortie teaches the next design. Interceptor drones hunt enemy drones and missiles, sea drones hunt ships, supply robots keep the line fed, and the Spiderweb wakes the launchers it hid across the map in one coordinated strike.",
+      "playstyle": "Get FPV Garage Teams into the fight early and keep them alive: every 40 launches their drones improve, and a Tech Center adds one more step. Screen them with the Swarm tree's infantry and anti-armor, keep Hornet interceptors over the army, and park Mules behind the line. Before the Spiderweb charges, hide Spiderweb Trucks where the enemy keeps its valuables.",
+      "strengths": "Cheap drone teams that improve through the match, drones that hunt drones and missiles, ship-killing sea drones, a supply line that repairs and rearms, and a strategic power that hits as many places as you prepared.",
+      "counterplay": "Kill the FPV teams before they iterate and keep anti-air guns with your army. Detectors find the hidden trucks before they wake. Its armor is light: a heavy, early push into a thin line hurts it most.",
+      "heroAssetId": "ukraine-roster",
+      "accent": "#f2c230",
+      "family": "swarm",
+      "unitIds": [
+        "ukfpv",
+        "ukhornet",
+        "ukseadrone",
+        "ukmule",
+        "ukcache"
+      ],
+      "variants": {
+        "ra": {
+          "status": "planned",
+          "profileId": "world-war-iii",
+          "description": "Planned for the classic battlefield; not yet available in this mode.",
+          "engineFactionId": "ukr",
+          "name": "Ukraine"
+        },
+        "ra2": {
+          "status": "implemented",
+          "profileId": "ra2-modern",
+          "description": "The Swarm tree with FPV Garage Teams, Hornet interceptor drones, Wave sea drones, Mule supply robots and the Spiderweb on RA2's isometric battlefield.",
+          "engineFactionId": "ukr",
+          "name": "Ukraine"
+        }
+      },
+      "identity": {
+        "motto": "Built tonight. Flying tomorrow.",
+        "story": "We are engineers, students, farmers and volunteers before we are soldiers, and we fight with whatever we can build, fix and fly by morning. A garage is a factory, a kitchen table is a design office, and every drone that comes back teaches the next one. Neighbours solder circuit boards, bakers feed the night shift and teachers keep the lists of spare parts. We do not have the biggest army. We have the fastest learners.",
+        "keywords": [
+          "Ingenuity",
+          "Resilience",
+          "Community"
+        ]
+      },
+      "rivalViews": [
+        {
+          "rival": "turkey",
+          "kind": "propaganda",
+          "text": "We built the world a drone army; they built one out of spare parts and rewrite the manual every month. Our engineers read their notes now."
+        },
+        {
+          "rival": "obsidian-directorate",
+          "kind": "propaganda",
+          "text": "A new drone, a new frequency and a new trick every night. It is hard to fake a picture for people who rebuild the camera before breakfast."
+        },
+        {
+          "rival": "orchid-shield",
+          "kind": "propaganda",
+          "text": "They build in garages, we build in boatyards, and each of us swears the other copied first. Their drones are cheaper. Ours float."
         }
       ]
     }
@@ -3885,6 +4263,462 @@
           "rulesPath": "mods/rtsai/modern-factions/yemen-roster.yaml",
           "name": "Coastal Missile Battery",
           "role": "Coastal missile battery"
+        }
+      }
+    },
+    {
+      "id": "orreserve",
+      "factionId": "orchid-shield",
+      "name": "Tidewatch Reservist",
+      "role": "Line infantry",
+      "story": "Islanders who train for the shore and muster in minutes: cheap, quick and stubborn.",
+      "strengths": "Cheaper than a rifleman and trained in half the time; takes 20% less damage while standing still.",
+      "counterplay": "Armor, artillery and aircraft beat them; catch them on the move.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2orreserve",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/orchid-roster.yaml",
+          "name": "Tidewatch Reservist",
+          "role": "Line infantry"
+        }
+      }
+    },
+    {
+      "id": "orquill",
+      "factionId": "orchid-shield",
+      "name": "Quill Launcher",
+      "role": "Anti-ship missiles",
+      "story": "A road-mobile launcher that hides in the hills, fires from the shore and disappears again.",
+      "strengths": "Conceals while stationary; two sea-skimming missiles reach 14 cells against ships, and one land-attack missile reaches 10.",
+      "counterplay": "Cloak detectors reveal it. Close inside its 3-cell minimum range; its armor is light.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2orquill",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/orchid-roster.yaml",
+          "name": "Quill Launcher",
+          "role": "Anti-ship missiles"
+        }
+      }
+    },
+    {
+      "id": "orfirefly",
+      "factionId": "orchid-shield",
+      "name": "Firefly Drone",
+      "role": "One-way attack drone",
+      "story": "A small one-way drone built by the hundred in island boatyards and spent in swarms.",
+      "strengths": "Cheap and quick to build; with two other Fireflies nearby it hits 25% harder, and with four 50% harder.",
+      "counterplay": "Flak and fighters swat them; break up the swarm and each one is weak.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2orfirefly",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/orchid-roster.yaml",
+          "name": "Firefly Drone",
+          "role": "One-way attack drone"
+        }
+      }
+    },
+    {
+      "id": "orthorn",
+      "factionId": "orchid-shield",
+      "name": "Sea Thorn",
+      "role": "Lurking drone boat",
+      "story": "A semi-submersible drone boat that waits in the channels like a mine.",
+      "strengths": "Submerged while still; an enemy ship within 2 cells sets off its heavy charge, which ends the boat.",
+      "counterplay": "Sonar and anti-submarine ships reveal it; sink it before it closes, or keep your fleet out of still water.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2orthorn",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/orchid-roster.yaml",
+          "name": "Sea Thorn",
+          "role": "Lurking drone boat"
+        }
+      }
+    },
+    {
+      "id": "dirphantom",
+      "factionId": "obsidian-directorate",
+      "name": "Phantom Tank",
+      "role": "Decoy",
+      "story": "A hollow decoy that enemies see as a Battle Tank at full health. Its gun barely scratches; it draws fire, fills their radar and hides the real column.",
+      "strengths": "Cheap and quick to build; soaks the first volley, pulls defenders out of position and makes a small army look large.",
+      "counterplay": "It dies to anything and leaves no wreck: shoot what is actually doing damage, and count the wrecks.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2dirphantom",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/directorate-roster.yaml",
+          "name": "Phantom Tank",
+          "role": "Decoy"
+        }
+      }
+    },
+    {
+      "id": "dirjammer",
+      "factionId": "obsidian-directorate",
+      "name": "Glass Jammer",
+      "role": "Electronic warfare",
+      "story": "A black-glass jamming vehicle: enemy units within six cells lose range and spread their fire, and guided missiles near it may be deflected. Hidden while it stands still.",
+      "strengths": "Blunts an attack or a defense line without firing a shot; parked and hidden, it is hard to find.",
+      "counterplay": "Detectors reveal it; armor and infantry kill it once it is found, and moving, firing or damage breaks its cover.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2dirjammer",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/directorate-roster.yaml",
+          "name": "Glass Jammer",
+          "role": "Electronic warfare"
+        }
+      }
+    },
+    {
+      "id": "diroperative",
+      "factionId": "obsidian-directorate",
+      "name": "Glass Operative",
+      "role": "Sensor theft",
+      "story": "A concealed operative with a suppressed rifle that taps whatever it hits: for 20 seconds the target shows its enemies everything it sees.",
+      "strengths": "Turns one enemy scout or tank into a window on the whole column; concealed while still.",
+      "counterplay": "Detectors and dogs find it; armor shrugs off its rifle.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2diroperative",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/directorate-roster.yaml",
+          "name": "Glass Operative",
+          "role": "Sensor theft"
+        }
+      }
+    },
+    {
+      "id": "dirmast",
+      "factionId": "obsidian-directorate",
+      "name": "Sensor Mast",
+      "role": "Support structure",
+      "story": "A powered black-glass mast: wide sight, cloak detection, and every enemy unit within nine cells shows the Directorate what it sees. Unarmed.",
+      "strengths": "Forward eyes for a faction with little vision of its own; exposes hidden units and leaks every army that passes.",
+      "counterplay": "Cut its power or destroy it; it has no weapon and dies to artillery.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2dirmast",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/directorate-roster.yaml",
+          "name": "Sensor Mast",
+          "role": "Support structure"
+        }
+      }
+    },
+    {
+      "id": "dirhouse",
+      "factionId": "obsidian-directorate",
+      "name": "Picture House",
+      "role": "Strategic power",
+      "story": "The Directorate's strategic building. The Retouch sends five phantom jets over the target with every warning of a real strike: enemy radar goes dark and enemy units are jammed. Sensor Tap makes every enemy unit in an area leak its sight.",
+      "strengths": "Blinds the enemy's radar and aim just before the real attack; everyone sees the timer, but nobody knows which strike is real.",
+      "counterplay": "Shoot down the jets, keep a second radar, destroy the building or cut its power; the Retouch does no damage.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2dirhouse",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/directorate-roster.yaml",
+          "name": "Picture House",
+          "role": "Strategic power"
+        }
+      }
+    },
+    {
+      "id": "usf47",
+      "factionId": "united-states",
+      "name": "F-47 Air Dominance Fighter",
+      "role": "Air superiority",
+      "story": "The crewed quarterback of the kill web: a fighter that links the drone wingmen flying beside it.",
+      "strengths": "Four air-to-air and two strike missiles; while it flies, every CCA Wingman within 8 cells deals more damage, reaches further and reloads faster.",
+      "counterplay": "It is expensive and only two can fly at once: shoot it down and the wingmen are ordinary again.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2usf47",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/usa-roster.yaml",
+          "name": "F-47 Air Dominance Fighter",
+          "role": "Air superiority"
+        }
+      }
+    },
+    {
+      "id": "uscca",
+      "factionId": "united-states",
+      "name": "CCA Wingman",
+      "role": "Drone wingman",
+      "story": "A cheap jet drone that flies and fights beside the F-47.",
+      "strengths": "Two missiles for air or ground targets; linked by an F-47 it hits 35% harder from 25% further.",
+      "counterplay": "Alone it is ordinary and fragile; kill the F-47 or catch the wingmen away from it.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2uscca",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/usa-roster.yaml",
+          "name": "CCA Wingman",
+          "role": "Drone wingman"
+        }
+      }
+    },
+    {
+      "id": "uslucas",
+      "factionId": "united-states",
+      "name": "LUCAS Attack Drone",
+      "role": "One-way attack drone",
+      "story": "Affordable mass: a low-cost one-way drone, built fast and spent in numbers.",
+      "strengths": "Cheap and quick to build; strong against vehicles and buildings.",
+      "counterplay": "Flak and fighters swat it, and it does little to infantry.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2uslucas",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/usa-roster.yaml",
+          "name": "LUCAS Attack Drone",
+          "role": "One-way attack drone"
+        }
+      }
+    },
+    {
+      "id": "ustyphon",
+      "factionId": "united-states",
+      "name": "Typhon Launcher",
+      "role": "Long-range missile launcher",
+      "story": "The Magazine on wheels: land-attack and air-defense missiles from racks that refill slowly.",
+      "strengths": "Hits targets 20 cells away and shoots down aircraft; beside a Service Depot it reloads four times faster.",
+      "counterplay": "Light armor and a minimum range; strike it when its rack is empty and it cannot fire back.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2ustyphon",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/usa-roster.yaml",
+          "name": "Typhon Launcher",
+          "role": "Long-range missile launcher"
+        }
+      }
+    },
+    {
+      "id": "plk2",
+      "factionId": "poland",
+      "name": "K2 Black Panther",
+      "role": "Main battle tank",
+      "story": "The heavy line, bought by the hundred: a modern tank that will not give ground.",
+      "strengths": "A long-reaching 120 mm gun and a coaxial machine gun; takes 20% less damage while standing still.",
+      "counterplay": "Slow; flank it, keep it moving and bring anti-armor infantry in numbers.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2plk2",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/poland-roster.yaml",
+          "name": "K2 Black Panther",
+          "role": "Main battle tank"
+        }
+      }
+    },
+    {
+      "id": "plhomar",
+      "factionId": "poland",
+      "name": "Homar Rocket Launcher",
+      "role": "Rocket artillery",
+      "story": "The artillery wall: six guided rockets fired far behind the line.",
+      "strengths": "Long range and accurate where militia rockets scatter; strong against buildings and light vehicles.",
+      "counterplay": "Light armor, a minimum range and a long reload with an empty rack: raid it between salvoes.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2plhomar",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/poland-roster.yaml",
+          "name": "Homar Rocket Launcher",
+          "role": "Rocket artillery"
+        }
+      }
+    },
+    {
+      "id": "plsan",
+      "factionId": "poland",
+      "name": "SAN Counter-Drone Battery",
+      "role": "Counter-drone air defense",
+      "story": "The drone wall, cheap layer first: a 35 mm airburst gun and a rack of interceptor drones.",
+      "strengths": "Shreds drones and light aircraft; every other SAN within 7 cells links it for more range and faster fire.",
+      "counterplay": "Cannot attack ground targets; isolate one battery and the wall has a gap.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2plsan",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/poland-roster.yaml",
+          "name": "SAN Counter-Drone Battery",
+          "role": "Counter-drone air defense"
+        }
+      }
+    },
+    {
+      "id": "rfassault",
+      "factionId": "russian-federation",
+      "name": "Assault Detachment",
+      "role": "Assault infantry",
+      "story": "Cheap assault infantry trained to move and fight as a group under the cover of its own artillery.",
+      "strengths": "With two or more Detachments beside it, each takes 20% less damage; cheap enough to build in numbers.",
+      "counterplay": "Splash, artillery and armor break the groups, and a lone Detachment has no bonus.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2rfassault",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/rusfed-roster.yaml",
+          "name": "Assault Detachment",
+          "role": "Assault infantry"
+        }
+      }
+    },
+    {
+      "id": "rfhowitzer",
+      "factionId": "russian-federation",
+      "name": "Avalanche Howitzer",
+      "role": "Heavy artillery",
+      "story": "A heavy wheeled howitzer that throws a loose, wide shell from 15 cells away: slow to move and slower to stop.",
+      "strengths": "The longest gun on the ground; each other Avalanche within 6 cells makes it fire 12% faster, up to two.",
+      "counterplay": "Fragile and slow, with a 5-cell blind spot: raid the batteries, or keep moving so the loose shells miss.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2rfhowitzer",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/rusfed-roster.yaml",
+          "name": "Avalanche Howitzer",
+          "role": "Heavy artillery"
+        }
+      }
+    },
+    {
+      "id": "rfmoth",
+      "factionId": "russian-federation",
+      "name": "Moth One-Way Drone",
+      "role": "One-way drone",
+      "story": "A cheap, slow and loud one-way drone launched in waves to wear down air defense and hit vehicles and buildings.",
+      "strengths": "Cheap and expendable; strong against vehicles and buildings.",
+      "counterplay": "Slow and loud: flak and interceptors shoot it down, and it does almost nothing to infantry.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2rfmoth",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/rusfed-roster.yaml",
+          "name": "Moth One-Way Drone",
+          "role": "One-way drone"
+        }
+      }
+    },
+    {
+      "id": "ukfpv",
+      "factionId": "ukraine",
+      "name": "FPV Garage Team",
+      "role": "Drone infantry",
+      "story": "An operator with a rack of home-built FPV micro-drones; the garage behind the team improves the design after every sortie.",
+      "strengths": "Its drones improve through the match (MK II damage, MK III speed and armor, MK IV with a Tech Center) and it shares the design with allied drones in its link.",
+      "counterplay": "Kill the operator before it iterates; anti-air guns and splash clear the drones.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2ukfpv",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/ukr-roster.yaml",
+          "name": "FPV Garage Team",
+          "role": "Drone infantry"
+        }
+      }
+    },
+    {
+      "id": "ukhornet",
+      "factionId": "ukraine",
+      "name": "Hornet Interceptor Drone",
+      "role": "Drone interceptor",
+      "story": "A cheap drone built to hunt other drones, and quick enough to knock missiles out of the air.",
+      "strengths": "Attacks aircraft and FPV micro-drones, and shoots down enemy missiles within 4 cells from a small magazine.",
+      "counterplay": "It cannot attack ground targets: empty its magazine with a salvo, then strike.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2ukhornet",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/ukr-roster.yaml",
+          "name": "Hornet Interceptor Drone",
+          "role": "Drone interceptor"
+        }
+      }
+    },
+    {
+      "id": "ukseadrone",
+      "factionId": "ukraine",
+      "name": "Wave Sea Drone",
+      "role": "Explosive sea drone",
+      "story": "A fast, low uncrewed boat packed with explosives that hunts ships.",
+      "strengths": "Cheap, fast and hidden while it waits; one hit badly damages a warship.",
+      "counterplay": "Detectors reveal it and small guns sink it before it arrives; it can attack nothing but ships.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2ukseadrone",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/ukr-roster.yaml",
+          "name": "Wave Sea Drone",
+          "role": "Explosive sea drone"
+        }
+      }
+    },
+    {
+      "id": "ukmule",
+      "factionId": "ukraine",
+      "name": "Mule Supply UGV",
+      "role": "Supply robot",
+      "story": "An uncrewed ground vehicle that carries ammunition and spare parts up to the line.",
+      "strengths": "Allies within 4 cells reload 15% faster and repair out of combat.",
+      "counterplay": "Lightly armored: kill the Mule and the line runs dry.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2ukmule",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/ukr-roster.yaml",
+          "name": "Mule Supply UGV",
+          "role": "Supply robot"
+        }
+      }
+    },
+    {
+      "id": "ukcache",
+      "factionId": "ukraine",
+      "name": "Spiderweb Truck",
+      "role": "Hidden launcher",
+      "story": "A launcher truck that looks like nothing, parked where the enemy keeps its valuables, waiting for the Spiderweb.",
+      "strengths": "Hidden even while it drives; when the Spiderweb fires it releases drones for 20 seconds wherever it is.",
+      "counterplay": "Cloak detectors find it; it is unarmed until the Spiderweb fires and spent afterwards.",
+      "assetIds": [],
+      "variants": {
+        "ra2": {
+          "actorId": "r2ukcache",
+          "repository": "mod",
+          "rulesPath": "mods/rtsai/modern-factions/ukr-strategic.yaml",
+          "name": "Spiderweb Truck",
+          "role": "Hidden launcher"
         }
       }
     }

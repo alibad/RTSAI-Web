@@ -115,7 +115,7 @@ test("renders a focused homepage: the standalone RTS AI promise, real flags, app
   assert.match(html, /application\/ld\+json/);
   assert.match(html, /"VideoGame"/);
   assert.match(html, /Modern real-time strategy/);
-  assert.match(html, /Seven modern factions\.(?:<br\/>)?/);
+  assert.match(html, /Thirteen modern factions\.(?:<br\/>)?/);
   assert.match(html, /One fictional war\./);
   assert.match(html, /Play in your browser/);
   if (modRelease.published) assert.match(html, new RegExp(`Windows <small>${escapeRegExp(modRelease.version)}</small>`), "the Windows platform label shows the release");
@@ -131,8 +131,8 @@ test("renders a focused homepage: the standalone RTS AI promise, real flags, app
     assert.doesNotMatch(html, /<video/, "without trailer files the CompanionDemo remains visible");
   }
   assert.match(html, /Review before applying/);
-  for (const id of ["china", "iran", "turkey", "saudi", "yemen", "israel", "lebanon"]) assert.match(html, new RegExp(`/faction-art/flags/${id}\\.[0-9a-f]{12}\\.svg`), `${id} flag`);
-  assert.ok((html.match(/\/faction-art\/lineups\/[a-z-]+-1440\.[0-9a-f]{12}\.avif/g) ?? []).length >= 7, "the front line shows every faction's lineup");
+  for (const id of ["china", "iran", "turkey", "saudi", "yemen", "israel", "lebanon", "usa", "poland", "orchid", "directorate", "rusfed", "ukr"]) assert.match(html, new RegExp(`/faction-art/flags/${id}\\.[0-9a-f]{12}\\.svg`), `${id} flag`);
+  assert.ok((html.match(/\/faction-art\/lineups\/[a-z-]+-1440\.[0-9a-f]{12}\.avif/g) ?? []).length >= 13, "the front line shows every faction's lineup");
   assert.match(html, /Türkiye/);
   // Standalone: no Red Alert in the headlines or the metadata, and nothing claimed as live or free.
   const head = html.slice(0, html.indexOf("</head>"));
@@ -355,7 +355,7 @@ test("faction pages are visual and player-facing: flags, project art only, no ad
     assert.doesNotMatch(html, /loading-line|voiceIdeas/);
     assert.equal(f.flavour?.voiceIdeas, undefined, `${f.id}: the snapshot drops the audio team's voice ideas`);
   }
-  assert.equal((directory.match(/\/faction-art\/lineups\/[a-z-]+-720\.[0-9a-f]{12}\.avif/g) ?? []).length >= 7, true, "every modern card shows its lineup");
+  assert.equal((directory.match(/\/faction-art\/lineups\/[a-z-]+-720\.[0-9a-f]{12}\.avif/g) ?? []).length >= 13, true, "every modern card shows its lineup");
   const american = await (await render("/factions/america?mode=ra2")).text();
   assert.doesNotMatch(american, /\/faction-art\/(units|cameos|sprites|lineups)\//, "original factions show flags and text only");
   assert.match(american, /Between the Lines/, "campaigns appear on the faction they are played as");
@@ -369,7 +369,7 @@ test("faction pages are visual and player-facing: flags, project art only, no ad
 
 test("faction-to-unit-to-install journey retains mode and refuses unsupported combinations", async () => {
   const directory = await (await render("/factions?mode=ra2")).text();
-  assert.match(directory, /7(?:<!-- -->)? modern factions have detailed dossiers/);
+  assert.match(directory, /13(?:<!-- -->)? modern factions have detailed dossiers/);
   const defaultDirectory = await (await render("/factions")).text();
   assert.match(defaultDirectory, /\/factions\/china\?mode=ra2/);
   assert.match(directory, /\/factions\/china\?mode=ra2/);
@@ -378,7 +378,7 @@ test("faction-to-unit-to-install journey retains mode and refuses unsupported co
   // Both modes belong to RTS AI; the historical original roster stays separate from modern factions.
   assert.match(directory, /<b>RTS AI<\/b>/);
   assert.match(directory, /href="\/factions\?mode=ra"/);
-  assert.ok(directory.indexOf("The seven factions") < directory.indexOf('aria-label="Original roster"'), "modern factions lead");
+  assert.ok(directory.indexOf("The modern factions") < directory.indexOf('aria-label="Original roster"'), "modern factions lead");
   assert.match(directory, /No Red Alert installation is required\./);
   assert.doesNotMatch(directory, /Own Red Alert 2\?/);
   assert.doesNotMatch(directory.slice(0, directory.indexOf('aria-label="Original roster"')), /Own Red Alert/, "no ownership prerequisite above the original roster");
@@ -434,7 +434,7 @@ test("the complete faction guide covers every current country and building, clai
       if (mode === "ra2") assert.equal(/In public Windows release/.test(html), claimedByRelease(id), `${id}: release claim matches the manifest`);
     }
   }
-  for (const mode of ["ra", "ra2"]) assert.equal((await render(`/factions/ukraine?mode=${mode}`)).status, 404);
+  for (const mode of ["ra", "ra2"]) assert.equal((await render(`/factions/atlantis?mode=${mode}`)).status, 404);
   const stockDownload = await (await render("/download?faction=america&mode=ra2")).text();
   assert.match(stockDownload, /America \/ RTS AI/);
   assert.match(stockDownload, /Not released yet/);

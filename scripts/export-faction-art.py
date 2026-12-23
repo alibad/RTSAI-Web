@@ -1,7 +1,14 @@
 """Export the project's own faction art for the public Factions pages into public/faction-art/.
 
+The six factions added on 6 December 2026 have no art-lab entry: their units come from the Concept Forge.
+  unit renders   RTSAI-Art units/<actor>/candidates/site-v1/render.png (960x768, tools/forge/forge_site.py).
+  units listed   the faction's own units in data/standalone-facts.generated.json that have a render; the Phantom Tank
+                 has none, because in the game it wears the Battle Tank's look.
+  sprites        the indexed sheets the game draws, modern-factions/forge/<actor>/ with <faction>-sequences.yaml.
+
 usage (from the RTSAI-Web root; `npm run sync:faction-art` picks a Python with numpy and Pillow):
     python scripts/export-faction-art.py           # (re)write public/faction-art/ and data/faction-art*.json
+    python scripts/export-faction-art.py --forge   # the same for the forge factions and the flags only; the rest is kept
     python scripts/export-faction-art.py --check   # verify outputs against the provenance record; nothing written
 
 Everything exported here is made by the project. No EA/RA2 file is ever opened.
@@ -79,7 +86,28 @@ ORGANISATION_FLAGS: dict[str, dict[str, str]] = {}
 EMBLEM_FLAGS: dict[str, str] = {
     "lebanon": "RTSAI-Mod tools/identity-flags.py cedar_guard()",
     "yemen": "RTSAI-Mod tools/identity-flags.py tidebreakers()",
+    "orchid": "RTSAI-Mod tools/identity-flags.py orchid()",
+    "directorate": "RTSAI-Mod tools/identity-flags.py directorate()",
 }
+
+# The forge factions: catalog id -> (the mod's faction id, hero lineup back to front). They have few units each, so a
+# lineup places them freely: (actor, centre x, anchor y, anchor, max width, max height, shade), as SLOTS below. The jets
+# and the quad belong to a support power or another unit, so they have a render but no roster entry.
+FORGE_FACTIONS = {
+    "united-states": ("usa", [("r2uscca", .20, .03, "top", .27, .42, .80), ("r2uscca", .47, .00, "top", .20, .30, .70), ("r2ustyphon", .76, 1.00, "bottom", .46, .92, .96),
+                              ("r2uslucas", .13, .98, "bottom", .25, .42, .92), ("r2usf47", .39, 1.00, "bottom", .46, .74, 1.00)]),
+    "poland": ("poland", [("r2plstrikejet", .27, .00, "top", .28, .42, .80), ("r2plstrikejet", .55, .02, "top", .19, .30, .70), ("r2plhomar", .82, .96, "bottom", .38, .80, .92),
+                          ("r2plsan", .16, .95, "bottom", .35, .62, .92), ("r2plk2", .49, 1.00, "bottom", .46, .72, 1.00)]),
+    "orchid-shield": ("orchid", [("r2orfirefly", .48, .00, "top", .23, .38, .82), ("r2orfirefly", .28, .04, "top", .15, .26, .70), ("r2orthorn", .35, .78, "bottom", .34, .50, .78),
+                                 ("r2orquill", .72, 1.00, "bottom", .46, .84, .96), ("r2orreserve", .12, 1.32, "bottom", .40, 1.28, 1.00), ("r2orthorn", .43, 1.00, "bottom", .33, .46, 1.00)]),
+    "obsidian-directorate": ("directorate", [("r2dirmast", .90, .92, "bottom", .20, .92, .82), ("r2dirhouse", .36, .72, "bottom", .40, .62, .78), ("r2dirghost", .64, .00, "top", .30, .42, .84),
+                                             ("r2dirjammer", .56, 1.00, "bottom", .42, .76, 1.00), ("r2diroperative", .12, 1.32, "bottom", .40, 1.28, 1.00), ("r2diroperative", .82, 1.00, "bottom", .18, .66, .96)]),
+    "russian-federation": ("rusfed", [("r2swrusfed", .84, .76, "bottom", .34, .62, .76), ("r2rfmoth", .30, .00, "top", .23, .38, .82), ("r2rfmoth", .84, .00, "top", .16, .26, .72),
+                                      ("r2rfhowitzer", .53, 1.00, "bottom", .50, .90, 1.00), ("r2rfassault", .12, 1.32, "bottom", .40, 1.28, 1.00), ("r2rfassault", .86, 1.00, "bottom", .18, .68, .96)]),
+    "ukraine": ("ukr", [("r2ukhornet", .33, .00, "top", .22, .40, .84), ("r2ukquad", .56, .02, "top", .16, .26, .76), ("r2ukseadrone", .33, .74, "bottom", .32, .42, .78),
+                        ("r2ukcache", .78, .94, "bottom", .40, .76, .92), ("r2ukfpv", .12, 1.36, "bottom", .40, 1.34, 1.00), ("r2ukmule", .46, 1.00, "bottom", .36, .58, 1.00)]),
+}
+FORGE_RENDER = "site-v1"
 
 # Hero lineup per faction: back to front. Slots place each unit's trimmed render on the lineup canvas.
 LINEUPS = {
@@ -187,6 +215,12 @@ def unit_render(actor: str) -> tuple[Image.Image, list[dict]]:
             return feather(big), [source(cache, "480x384 Blender Cycles render (tools/cameo_render.py)"), *sources]
         print(f"  {actor}: cached render does not match render-x4.png; using the 240px render", file=sys.stderr)
     return feather(Image.open(x4).convert("RGBA")), sources
+
+
+def forge_render(actor: str) -> tuple[Image.Image, list[dict]]:
+    """A forge unit's 960x768 site render; the pages get its halves, the lineups the full size."""
+    path = ART / "units" / actor / "candidates" / FORGE_RENDER / "render.png"
+    return feather(Image.open(path).convert("RGBA")), [source(path, "960x768 Blender Cycles render (tools/forge/forge_site.py)")]
 
 
 # ---------------------------------------------------------------- SHP / PAL / MiniYaml
@@ -366,6 +400,72 @@ def sequences_for(actor: str):
     return None
 
 
+def forge_sheet(path: Path):
+    """A forge layer's frames (indexed PNG sheet with FrameSize): frame(i) as an index array."""
+    im = Image.open(path)
+    fw, fh = (int(v) for v in im.text["FrameSize"].split(","))
+    px, per_row = np.asarray(im), im.width // fw
+
+    def frame(i: int) -> np.ndarray:
+        y, x = divmod(i, per_row)
+        return px[y * fh:(y + 1) * fh, x * fw:(x + 1) * fw]
+    return frame
+
+
+def forge_layers(faction: str, actor: str):
+    """(kind, the layers each animation step draws, frame time, sources) of a forge unit, as its sequences place them."""
+    seq_file = MAIN / f"{faction}-sequences.yaml"
+    block = parse_miniyaml(seq_file.read_text(encoding="utf8"))[actor]["children"]
+    pal_path = MAIN / "forge" / f"{faction}.pal"
+    pal, files, sheets = read_pal(pal_path), [seq_file, pal_path], {}
+
+    def layer(name: str, facing: int, k: int, dx=0, dy=0):
+        info = seq_info(block[name])
+        path = MAIN / info["file"].split("|modern-factions/")[1]
+        if path not in sheets:
+            sheets[path] = forge_sheet(path)
+            files.append(path)
+        f = sheets[path](frame_index(info, facing, k))
+        ox, oy = (round(float(v)) for v in block[name]["children"].get("Offset", {"value": "0,0"})["value"].split(",")[:2])
+        shadow = np.where(f == 1, 1, 0).astype(np.uint8)            # index 1 is the sheet's own shadow
+        return [(shadow, pal, dx + ox, dy + oy, True), (f, pal, dx + ox, dy + oy, False)]
+
+    if "run" in block:
+        info = seq_info(block["run"])
+        facing = 3 * info["facings"] // 8
+        return "run", [layer("run", facing, k) for k in range(info["length"])], info["tick"], files
+    info = seq_info(block["idle"])
+    if info["facings"] == 1:
+        steps = [layer("make", 0, k) for k in range(seq_info(block["make"])["length"])] if "make" in block else []
+        return "build", [*steps, *(layer("idle", 0, k) for k in range(max(10, info["length"])))], max(60, info["tick"]), files
+    roster = parse_miniyaml((MAIN / f"{faction}-roster.yaml").read_text(encoding="utf8")) if (MAIN / f"{faction}-roster.yaml").exists() else {}
+    offset = roster.get(actor, {"children": {}})["children"].get("Turreted", {"children": {}})["children"].get("Offset", {"value": "0,0,0"})["value"]
+    toff, n, steps = tuple(int(v) for v in offset.split(",")), info["facings"], []
+    for t in range(n):
+        f = (n - t) % n
+        parts = layer("idle", f, t)
+        if "turret" in block:
+            parts += layer("turret", f * seq_info(block["turret"])["facings"] // n, 0, *turret_offset(toff, f, n))
+        steps.append(parts)
+    return "turntable", steps, 70, files
+
+
+def forge_strip(faction: str, actor: str):
+    kind, steps, tick, files = forge_layers(faction, actor)
+    size = tuple(2 * 64 + max(layer[0].shape[axis] for step in steps for layer in step) for axis in (1, 0))
+    return (*crop_strip([compose(size, step) for step in steps]), tick, kind, files)
+
+
+def crop_strip(out: list[np.ndarray]):
+    """The frames cropped to what they draw, side by side: (strip, frame width, frame height, frames)."""
+    alpha = np.stack([o[..., 3] for o in out]).max(axis=0)
+    ys, xs = np.nonzero(alpha)
+    x0, x1, y0, y1 = max(0, xs.min() - 2), xs.max() + 3, max(0, ys.min() - 2), ys.max() + 3
+    x1 += (x1 - x0) % 2
+    y1 += (y1 - y0) % 2
+    return Image.fromarray(np.concatenate([o[y0:y1, x0:x1] for o in out], axis=1), "RGBA"), int(x1 - x0), int(y1 - y0), len(out)
+
+
 def sprite_strip(actor: str):
     """The unit's installed sprite as one horizontal animation strip (frames, frame size, frame time, sources)."""
     found = sequences_for(actor)
@@ -419,17 +519,9 @@ def sprite_strip(actor: str):
         tf = (3 * turret["facings"] // 8) if turret else 0
         for _ in range(max(10, make["length"])):
             out.append(compose(size, body_layers(idle, turret, 0, 0, tf)))
-    alpha = np.stack([o[..., 3] for o in out]).max(axis=0)
-    ys, xs = np.nonzero(alpha)
-    if not len(xs):
+    if not any(o[..., 3].any() for o in out):
         return None
-    x0, x1, y0, y1 = max(0, xs.min() - 2), xs.max() + 3, max(0, ys.min() - 2), ys.max() + 3
-    x1 += (x1 - x0) % 2
-    y1 += (y1 - y0) % 2
-    crops = [o[y0:y1, x0:x1] for o in out]
-    fw, fh = int(x1 - x0), int(y1 - y0)
-    strip = np.concatenate(crops, axis=1)
-    return Image.fromarray(strip, "RGBA"), fw, fh, len(crops), tick, kind, [*files, pal_path]
+    return (*crop_strip(out), tick, kind, [*files, pal_path])
 
 
 # ---------------------------------------------------------------- lineups
@@ -441,14 +533,15 @@ def trim(im: Image.Image) -> Image.Image:
     return im.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
 
 
-def lineup(picks: dict, renders: dict) -> Image.Image:
+def places_of(picks: dict) -> list[tuple]:
+    """The seven factions' slot lineups as places."""
+    return [(picks[slot], *SLOTS[slot]) for slot in ("air", "sea", "def", "veh", "inf", "main") if picks.get(slot)]
+
+
+def lineup(places: list[tuple], renders: dict) -> Image.Image:
     W, H = LINEUP_SIZE
     canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    for slot in ("air", "sea", "def", "veh", "inf", "main"):
-        actor = picks.get(slot)
-        if not actor:
-            continue
-        cx, ay, anchor, mw, mh, shade = SLOTS[slot]
+    for actor, cx, ay, anchor, mw, mh, shade in places:
         im = trim(renders[actor])
         scale = min(mw * W / im.width, mh * H / im.height, 1.12)
         im = im.resize((max(1, round(im.width * scale)), max(1, round(im.height * scale))), Image.LANCZOS)
@@ -535,51 +628,95 @@ def add_flag(w: "Writer", fid: str, svg: str, kind: str) -> dict:
 # ---------------------------------------------------------------- main
 
 
-def build() -> tuple[dict[str, bytes], dict, dict]:
+def add_unit(w: Writer, manifest: dict, actor: str, faction: str, category: str, render: Image.Image, render_sources: list[dict], icon: Path, strip) -> None:
+    """One unit's render, cameo and sprite strip: the files, their provenance and the manifest entry."""
+    entry: dict = {"faction": faction, "category": category}
+    ratio = render.height / render.width
+    srcs: dict = {"avif": {}, "webp": {}}
+    for width in RENDER_WIDTHS:
+        if width > render.width:
+            continue
+        im = render if width == render.width else render.resize((width, round(width * ratio)), Image.LANCZOS)
+        for fmt in ("avif", "webp"):
+            srcs[fmt][str(width)] = w.add("units", f"{actor}-{width}", fmt, encode(im, fmt),
+                                          {"kind": "unit render", "actor": actor, "derivedFrom": render_sources,
+                                           "method": f"shadow faded at the frame edge, resized to {width}px wide, encoded {fmt}"})
+    widest = min(render.width, max(RENDER_WIDTHS))
+    entry["render"] = {"width": widest, "height": round(widest * ratio), **srcs}
+    entry["cameo"] = {"src": w.add("cameos", actor, "png", icon.read_bytes(), {"kind": "cameo", "actor": actor, "derivedFrom": [source(icon, "installed cameo")], "method": "copied unchanged"}),
+                      "width": 60, "height": 48}
+    if strip:
+        im, fw, fh, n, tick, kind, files = strip
+        decoded = "forge sheets" if any(f.suffix == ".png" for f in files) else "SHP"
+        entry["sprite"] = {"src": w.add("sprites", actor, "webp", encode(im, "webp", lossless=True),
+                                        {"kind": f"sprite strip ({kind})", "actor": actor, "derivedFrom": [source(f, "installed sprite data") for f in files],
+                                         "method": f"{n} frames decoded from the installed {decoded} with player colour F21818, cropped to {fw}x{fh}, lossless webp"}),
+                           "frameWidth": fw, "frameHeight": fh, "frames": n, "frameMs": tick, "motion": kind}
+    manifest["units"][actor] = entry
+
+
+def add_lineup(w: Writer, manifest: dict, fid: str, places: list[tuple], renders: dict) -> None:
+    im = lineup(places, renders)
+    ratio = im.height / im.width
+    actors = list(dict.fromkeys(place[0] for place in places))
+    srcs = {"avif": {}, "webp": {}}
+    for width in LINEUP_WIDTHS:
+        scaled = im if width == im.width else im.resize((width, round(width * ratio)), Image.LANCZOS)
+        for fmt in ("avif", "webp"):
+            srcs[fmt][str(width)] = w.add("lineups", f"{fid}-{width}", fmt, encode(scaled, fmt),
+                                          {"kind": "faction lineup", "faction": fid,
+                                           "derivedFrom": [{"role": "unit render", "actor": a} for a in actors],
+                                           "method": f"composited from the faction's unit renders, {width}px wide, {fmt}"})
+    # Pictured without a roster entry of their own (a support power's jet): named apart, so "actors" stays the roster's.
+    support = [a for a in actors if a not in manifest["units"]]
+    manifest["lineups"][fid] = {"actors": [a for a in actors if a not in support], **({"support": support} if support else {}),
+                                "width": im.width, "height": im.height, **srcs}
+
+
+def build_forge(w: Writer, manifest: dict) -> None:
+    facts = json.loads((WEB / "data" / "standalone-facts.generated.json").read_text(encoding="utf8"))
+    rosters = {f["id"]: f["units"] for f in facts["profiles"]["rtsai"]["factions"]}
+    for fid, (engine_id, places) in FORGE_FACTIONS.items():
+        renders: dict[str, Image.Image] = {}
+        for unit in (u for u in rosters[engine_id] if u["origin"] == "new"):
+            actor = unit["id"]
+            if not (ART / "units" / actor / "candidates" / FORGE_RENDER / "render.png").exists():
+                print(f"{fid:>20} {actor}: no render, listed without a picture")
+                continue
+            print(f"{fid:>20} {actor}")
+            renders[actor], sources = forge_render(actor)
+            add_unit(w, manifest, actor, fid, unit["category"], renders[actor], sources, MAIN / "icons" / f"{actor}.png", forge_strip(engine_id, actor))
+        for actor in {place[0] for place in places} - set(renders):
+            renders[actor] = forge_render(actor)[0]
+        add_lineup(w, manifest, fid, places, renders)
+
+
+def build(forge_only: bool) -> tuple[dict[str, bytes], dict, dict]:
     art_lab = json.loads((WEB / "data" / "art-lab.json").read_text(encoding="utf8"))
     w = Writer()
-    manifest: dict = {"schemaVersion": 1, "units": {}, "lineups": {}, "flags": {}}
-    renders: dict[str, Image.Image] = {}
-    for faction in art_lab["factions"]:
-        for actor in faction["actors"]:
-            print(f"{faction['catalogId']:>13} {actor}")
-            render, render_sources = unit_render(actor)
-            renders[actor] = render
-            entry: dict = {"faction": faction["catalogId"], "category": art_lab["actors"][actor]["category"]}
-            ratio = render.height / render.width
-            srcs: dict = {"avif": {}, "webp": {}}
-            for width in RENDER_WIDTHS:
-                if width > render.width:
-                    continue
-                im = render if width == render.width else render.resize((width, round(width * ratio)), Image.LANCZOS)
-                for fmt in ("avif", "webp"):
-                    srcs[fmt][str(width)] = w.add("units", f"{actor}-{width}", fmt, encode(im, fmt),
-                                                  {"kind": "unit render", "actor": actor, "derivedFrom": render_sources,
-                                                   "method": f"shadow faded at the frame edge, resized to {width}px wide, encoded {fmt}"})
-            entry["render"] = {"width": render.width, "height": render.height, **srcs}
-            icon = installed_root(actor)[0] / "icons" / f"{actor}.png"
-            entry["cameo"] = {"src": w.add("cameos", actor, "png", icon.read_bytes(), {"kind": "cameo", "actor": actor, "derivedFrom": [source(icon, "installed cameo")], "method": "copied unchanged"}),
-                              "width": 60, "height": 48}
-            strip = sprite_strip(actor)
-            if strip:
-                im, fw, fh, n, tick, kind, files = strip
-                entry["sprite"] = {"src": w.add("sprites", actor, "webp", encode(im, "webp", lossless=True),
-                                                {"kind": f"sprite strip ({kind})", "actor": actor, "derivedFrom": [source(f, "installed sprite data") for f in files],
-                                                 "method": f"{n} frames decoded from the installed SHP with player colour F21818, cropped to {fw}x{fh}, lossless webp"}),
-                                   "frameWidth": fw, "frameHeight": fh, "frames": n, "frameMs": tick, "motion": kind}
-            manifest["units"][actor] = entry
-    for fid, picks in LINEUPS.items():
-        im = lineup(picks, renders)
-        ratio = im.height / im.width
-        srcs = {"avif": {}, "webp": {}}
-        for width in LINEUP_WIDTHS:
-            scaled = im if width == im.width else im.resize((width, round(width * ratio)), Image.LANCZOS)
-            for fmt in ("avif", "webp"):
-                srcs[fmt][str(width)] = w.add("lineups", f"{fid}-{width}", fmt, encode(scaled, fmt),
-                                              {"kind": "faction lineup", "faction": fid,
-                                               "derivedFrom": [d for a in picks.values() for d in [{"role": "unit render", "actor": a}]],
-                                               "method": f"composited from the faction's unit renders, {width}px wide, {fmt}"})
-        manifest["lineups"][fid] = {"actors": list(picks.values()), "width": im.width, "height": im.height, **srcs}
+    # "viewer": the factions the Faction viewer has pages for (it reads the same art-lab.json).
+    manifest: dict = {"schemaVersion": 1, "viewer": [f["catalogId"] for f in art_lab["factions"]], "units": {}, "lineups": {}, "flags": {}}
+    recorded = json.loads(PROVENANCE.read_text(encoding="utf8")) if forge_only else None
+    if forge_only:
+        # Keep the first seven factions exactly as recorded: their full-size renders live in a cache on the art PC.
+        old, seven = json.loads(MANIFEST.read_text(encoding="utf8")), set(manifest["viewer"])
+        manifest["units"] = {a: u for a, u in old["units"].items() if u["faction"] in seven}
+        manifest["lineups"] = {f: v for f, v in old["lineups"].items() if f in seven}
+        for r in recorded["files"]:
+            if r.get("actor") in manifest["units"] or (r["kind"] == "faction lineup" and r["faction"] in seven):
+                w.files[r["path"][len("public/faction-art/"):]] = (WEB / r["path"]).read_bytes()
+                w.records.append(r)
+    else:
+        renders: dict[str, Image.Image] = {}
+        for faction in art_lab["factions"]:
+            for actor in faction["actors"]:
+                print(f"{faction['catalogId']:>20} {actor}")
+                renders[actor], sources = unit_render(actor)
+                add_unit(w, manifest, actor, faction["catalogId"], art_lab["actors"][actor]["category"], renders[actor], sources,
+                         installed_root(actor)[0] / "icons" / f"{actor}.png", sprite_strip(actor))
+        for fid, picks in LINEUPS.items():
+            add_lineup(w, manifest, fid, places_of(picks), renders)
+    build_forge(w, manifest)
     licence = FLAG_LICENSE.read_bytes()
     w.files["flags/LICENSE.txt"] = licence
     w.records.append({"path": "public/faction-art/flags/LICENSE.txt", "bytes": len(licence), "sha256": sha256(licence), "kind": "licence",
@@ -590,7 +727,8 @@ def build() -> tuple[dict[str, bytes], dict, dict]:
         "schemaVersion": 1,
         "generatedBy": "scripts/export-faction-art.py",
         "policy": "Only project-made images and MIT national flags (docs/faction-art.md). No EA/RA2 file is opened or exported.",
-        "sources": {"RTSAI-Art": git_head(ART), "art-preview overlay": git_head(OVERLAY_REPO), "RTSAI-Mod main": git_head(MAIN_REPO),
+        "sources": {**(recorded["sources"] if recorded else {"RTSAI-Art": git_head(ART), "art-preview overlay": git_head(OVERLAY_REPO), "RTSAI-Mod main": git_head(MAIN_REPO)}),
+                    "forge factions": {"RTSAI-Art": git_head(ART), "RTSAI-Mod main": git_head(MAIN_REPO)},
                     "flag-icons": {"version": "7.3.2", "licence": "MIT", "url": "https://github.com/lipis/flag-icons/tree/v7.3.2/flags/4x3"}},
         "files": sorted(w.records, key=lambda r: r["path"]),
     }
@@ -622,9 +760,11 @@ def check() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true")
-    if ap.parse_args().check:
+    ap.add_argument("--forge", action="store_true", help="rebuild only the forge factions and the flags; keep the first seven factions' files as recorded")
+    args = ap.parse_args()
+    if args.check:
         return check()
-    files, manifest, provenance = build()
+    files, manifest, provenance = build(args.forge)
     keep = set(files)
     if OUT.exists():
         for p in OUT.rglob("*"):

@@ -1,6 +1,6 @@
 # Website faction guide
 
-The live pages lead with RTS AI's five modern nations. `/factions` also lists
+The live pages lead with RTS AI's thirteen modern factions. `/factions` also lists
 every original country in the selected mode, with full build rosters including
 buildings and defenses. RA2 is the default; Classic is a separate mode.
 

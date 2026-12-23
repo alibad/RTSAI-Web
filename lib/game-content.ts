@@ -12,12 +12,15 @@ export const modes = catalog.modes;
 export const rosters = snapshot.rosters;
 export const standaloneRosters = (snapshot as { derivation?: { type: string } }).derivation?.type === "standalone-frozen-facts";
 export type RosterFaction = (typeof rosters.factions)[number];
+/** Catalog ids (saudi-arabia, united-states) and the mod's own faction ids (saudi, usa) name the same faction. */
+export const engineFactionId = (id: string) => factions.find(f => f.id === id)?.variants.ra2.engineFactionId ?? id;
+export const catalogFactionId = (id: string) => factions.find(f => f.variants.ra2.engineFactionId === id)?.id ?? id;
 export function rosterFactions(mode: GameMode) { return rosters.factions.filter(f => f.mode === mode); }
 export function rosterFactionById(id: string, mode: GameMode) {
-  return rosterFactions(mode).find(f => f.id === (id === "saudi-arabia" ? "saudi" : id));
+  return rosterFactions(mode).find(f => f.id === engineFactionId(id));
 }
 export function rosterActors(faction: RosterFaction) { const keys = new Set(faction.actors); return rosters.actors.filter(a => keys.has(a.key)); }
-export function dossierForRoster(faction: RosterFaction) { return factionById(faction.id === "saudi" ? "saudi-arabia" : faction.id); }
+export function dossierForRoster(faction: RosterFaction) { return factionById(catalogFactionId(faction.id)); }
 export function rosterHref(faction: RosterFaction) { return `/factions/${dossierForRoster(faction)?.id ?? faction.id}?mode=${faction.mode}`; }
 export const categoryLabels: Record<string, string> = { infantry: "Infantry", vehicle: "Vehicles", aircraft: "Aircraft", ship: "Naval", defense: "Defenses", structure: "Buildings" };
 /**

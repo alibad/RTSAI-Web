@@ -6,7 +6,7 @@
 
 | Folder | Content | Source |
 |---|---|---|
-| `units/` | 3D render of each modern unit (480 and 240 px, AVIF + WebP) | The 480x384 Blender render behind the unit's installed build-menu cameo (RTSAI-Art `tools/cameo_render.py`). The script checks that its Lanczos reduction equals the committed `render-x4.png`, then fades the frame edge so cut ground shadows end softly. |
+| `units/` | 3D render of each modern unit (480 and 240 px, AVIF + WebP) | The first seven factions: the 480x384 Blender render behind the unit's installed build-menu cameo (RTSAI-Art `tools/cameo_render.py`). The script checks that its Lanczos reduction equals the committed `render-x4.png`, then fades the frame edge so cut ground shadows end softly. |
 | `cameos/` | The 60x48 build-menu cameo with its name bar | The installed art (`mods/rtsai/art-preview/icons/`), copied unchanged |
 | `sprites/` | One animation strip per unit: vehicles, ships and aircraft turn, infantry run, buildings build up | The installed SHP and PAL files, decoded with OpenRA's frame layout, turret offsets and player-colour remap (lobby red `F21818`) |
 | `lineups/` | One hero composite per modern faction (1440 and 720 px) | That faction's unit renders, arranged back to front |
@@ -21,10 +21,22 @@
 - a source outside RTSAI-Art, the mod's own art or the Studio's flag set;
 - a modern unit with no art.
 
+## The six forge factions (added 23 December 2026)
+
+United States, Poland, Orchid Shield, Obsidian Directorate, Russian Federation and Ukraine (`FORGE_FACTIONS` in the exporter) get their pictures from the Concept Forge models behind their in-game art:
+
+- **Renders:** RTSAI-Art `tools/forge/forge_site.py` renders each unit at 960x768 with the camera, light and team red of the first seven (`units/<actor>/candidates/site-v1/`).
+- **Sprites:** decoded from the indexed sheets the game draws (RTSAI-Mod `modern-factions/forge/`).
+- **Lineups:** placed by hand per faction, because each has only three to six units of its own.
+- **The Phantom Tank has no picture** on purpose: in the game it wears the Battle Tank's look.
+- **Rebuild them alone** with `python scripts/export-faction-art.py --forge`. The first seven stay as recorded, since their full-size renders live in a cache on the art PC.
+- **The Faction viewer has no pages for them yet.** `inViewer()` in `lib/faction-art.ts` hides its links until `data/art-lab.json` includes them.
+- **Russia and Ukraine are kept apart** in every list and grid (owner's rule). `SITE_ORDER` in `scripts/standalone-content.mjs` sets the order.
+
 ## Rules
 
 - **No EA art.** Original factions (America, Russia and so on) show their national flag and their unit names as text. Shared original units on a modern faction's page are named, never pictured.
-- **Every faction shows a flag:** its national flag, or, for the fictional forces (catalog ids `lebanon` and `yemen`), the project's emblem flag. The original `lebanon` glyph (`FactionEmblem`, a ridge line over a firing slit) stays in the code, retired (`retiredEmblems`), in case it is needed again. To hide a flag, list the faction in `NO_FLAG` in the exporter and re-run it; the pages then fall back to the glyph.
+- **Every faction shows a flag:** its national flag, or, for the fictional forces (catalog ids `lebanon`, `yemen`, `orchid-shield` and `obsidian-directorate`), the project's emblem flag. The original `lebanon` glyph (`FactionEmblem`, a ridge line over a firing slit) stays in the code, retired (`retiredEmblems`), in case it is needed again. To hide a flag, list the faction in `NO_FLAG` in the exporter and re-run it; the pages then fall back to the glyph.
 - **No admin material.** Public pages show no review state, candidate names or version history. Provenance stays in `data/`.
 - **Names come from the catalog.** Card titles are roster names (`npm run sync:content`), never hand-written.
 

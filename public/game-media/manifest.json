@@ -2329,7 +2329,7 @@
   {
     "id": "lebanon-roster",
     "faction": "lebanon",
-    "title": "Lebanon lineup",
+    "title": "Cedar Guard lineup",
     "category": "concept",
     "detail": "Faction lineup rendered from the approved 3D models",
     "validation": "Source artwork",
@@ -2338,6 +2338,45 @@
     "width": 1440,
     "height": 560,
     "sourcePath": "../RTSAI-Art/units/{r2hzdrone,r2hzmissileboat,r2hzaanest,r2hzrockets,r2hzrifle,r2hzrecoilless}/candidates/cameo-v3-render (lineup by scripts/export-faction-art.py)"
+  },
+  {
+    "id": "obsidian-directorate-roster",
+    "faction": "obsidian-directorate",
+    "title": "Obsidian Directorate lineup",
+    "category": "concept",
+    "detail": "Faction lineup rendered from the approved 3D models",
+    "validation": "Source artwork",
+    "src": "/game-media/obsidian-directorate/obsidian-directorate-roster.487bc93b557c.webp",
+    "bytes": 58332,
+    "width": 1440,
+    "height": 560,
+    "sourcePath": "../RTSAI-Art/units/{r2dirmast,r2dirhouse,r2dirjammer,r2diroperative,r2dirghost}/candidates/site-v1 (lineup by scripts/export-faction-art.py)"
+  },
+  {
+    "id": "orchid-shield-roster",
+    "faction": "orchid-shield",
+    "title": "Orchid Shield lineup",
+    "category": "concept",
+    "detail": "Faction lineup rendered from the approved 3D models",
+    "validation": "Source artwork",
+    "src": "/game-media/orchid-shield/orchid-shield-roster.4cda387bf911.webp",
+    "bytes": 77058,
+    "width": 1440,
+    "height": 560,
+    "sourcePath": "../RTSAI-Art/units/{r2orfirefly,r2orthorn,r2orquill,r2orreserve}/candidates/site-v1 (lineup by scripts/export-faction-art.py)"
+  },
+  {
+    "id": "poland-roster",
+    "faction": "poland",
+    "title": "Poland lineup",
+    "category": "concept",
+    "detail": "Faction lineup rendered from the approved 3D models",
+    "validation": "Source artwork",
+    "src": "/game-media/poland/poland-roster.b34fd888f52e.webp",
+    "bytes": 74824,
+    "width": 1440,
+    "height": 560,
+    "sourcePath": "../RTSAI-Art/units/{r2plhomar,r2plsan,r2plk2,r2plstrikejet}/candidates/site-v1 (lineup by scripts/export-faction-art.py)"
   },
   {
     "id": "red-sea-ah64sa-contact-sheet",
@@ -3014,6 +3053,19 @@
     "height": 48,
     "bytes": 3676,
     "sourcePath": "generated/red-sea-sprites/yspoticon-review.png"
+  },
+  {
+    "id": "russian-federation-roster",
+    "faction": "russian-federation",
+    "title": "Russian Federation lineup",
+    "category": "concept",
+    "detail": "Faction lineup rendered from the approved 3D models",
+    "validation": "Source artwork",
+    "src": "/game-media/russian-federation/russian-federation-roster.80abe363691e.webp",
+    "bytes": 67466,
+    "width": 1440,
+    "height": 560,
+    "sourcePath": "../RTSAI-Art/units/{r2swrusfed,r2rfmoth,r2rfhowitzer,r2rfassault}/candidates/site-v1 (lineup by scripts/export-faction-art.py)"
   },
   {
     "id": "turkey-ai-progression",
@@ -3794,5 +3846,31 @@
     "height": 48,
     "bytes": 1450,
     "sourcePath": "generated/turkey-sprites/yildirimicon-review.png"
+  },
+  {
+    "id": "ukraine-roster",
+    "faction": "ukraine",
+    "title": "Ukraine lineup",
+    "category": "concept",
+    "detail": "Faction lineup rendered from the approved 3D models",
+    "validation": "Source artwork",
+    "src": "/game-media/ukraine/ukraine-roster.0dda80cda2cd.webp",
+    "bytes": 72902,
+    "width": 1440,
+    "height": 560,
+    "sourcePath": "../RTSAI-Art/units/{r2ukhornet,r2ukseadrone,r2ukcache,r2ukfpv,r2ukmule,r2ukquad}/candidates/site-v1 (lineup by scripts/export-faction-art.py)"
+  },
+  {
+    "id": "united-states-roster",
+    "faction": "united-states",
+    "title": "United States lineup",
+    "category": "concept",
+    "detail": "Faction lineup rendered from the approved 3D models",
+    "validation": "Source artwork",
+    "src": "/game-media/united-states/united-states-roster.32844cbc8823.webp",
+    "bytes": 62462,
+    "width": 1440,
+    "height": 560,
+    "sourcePath": "../RTSAI-Art/units/{r2uscca,r2ustyphon,r2uslucas,r2usf47}/candidates/site-v1 (lineup by scripts/export-faction-art.py)"
   }
 ]

@@ -4,7 +4,7 @@
  * Today the Campaign Studio's data is its starter campaign; add further authored campaigns to allCampaigns().
  */
 import { starterCampaign, type Campaign } from "./campaign";
-import type { GameMode } from "./game-content";
+import { catalogFactionId, engineFactionId, type GameMode } from "./game-content";
 
 export type { Campaign };
 
@@ -16,6 +16,6 @@ export function allCampaigns(mode: GameMode): Campaign[] {
 
 /** Campaigns played as this faction: catalog (saudi-arabia) or roster (saudi) ids both work. */
 export function campaignsForFaction(factionId: string, mode: GameMode): Campaign[] {
-  const ids = new Set([factionId, factionId === "saudi-arabia" ? "saudi" : factionId === "saudi" ? "saudi-arabia" : factionId]);
+  const ids = new Set([factionId, engineFactionId(factionId), catalogFactionId(factionId)]);
   return allCampaigns(mode).filter(c => ids.has(c.faction));
 }

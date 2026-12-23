@@ -28,6 +28,18 @@ const emblemGlyphs: Record<string, ReactNode> = {
   yemen: <><path d="M12 44l10-12 8 7 12-17 10 22Z" fill="none" strokeWidth="3" strokeLinejoin="round" /><circle cx="44" cy="15" r="4" /></>,
   // Precision support: a reticle inside the formation.
   israel: <><path d="M32 12 52 32 32 52 12 32Z" fill="none" strokeWidth="3" /><circle cx="32" cy="32" r="7" fill="none" strokeWidth="3" /><path d="M32 18v8M32 38v8M18 32h8M38 32h8" strokeWidth="2.5" /></>,
+  // United States: one aim point, fed from orbit.
+  "united-states": <><circle cx="32" cy="38" r="9" fill="none" strokeWidth="3" /><circle cx="32" cy="38" r="2.5" /><path d="M12 26a24 24 0 0 1 40 0" fill="none" strokeWidth="3" /><circle cx="46" cy="18" r="4" /><path d="M43 21 36 31" strokeWidth="2.5" /></>,
+  // Poland: a wall of shields that does not give ground.
+  poland: <><path d="M12 20h11v13l-5.5 8-5.5-8ZM26.5 20h11v13l-5.5 8-5.5-8ZM41 20h11v13l-5.5 8-5.5-8Z" fill="none" strokeWidth="2.5" strokeLinejoin="round" /><path d="M12 48h40" strokeWidth="4" /></>,
+  // Orchid Shield: quills raised around a small island.
+  "orchid-shield": <><path d="M32 42V14M32 42 20 18M32 42 44 18M32 42 13 28M32 42 51 28" strokeWidth="3" /><path d="M16 48c5-7 27-7 32 0Z" /></>,
+  // Obsidian Directorate: a watching eye behind a cut pane.
+  "obsidian-directorate": <><path d="M12 32c10-14 30-14 40 0-10 14-30 14-40 0Z" fill="none" strokeWidth="3" /><circle cx="32" cy="32" r="6" /><path d="M46 14 18 50" strokeWidth="3" /></>,
+  // Russian Federation: mass, rank behind rank, under falling snow.
+  "russian-federation": <><path d="M14 48h36M18 40h28M22 32h20" strokeWidth="5" /><path d="M32 12v12M26.8 15l10.4 6M37.2 15l-10.4 6" strokeWidth="2.5" /></>,
+  // Ukraine: a small drone built on a workbench.
+  ukraine: <><path d="M20 20l24 20M44 20 20 40" strokeWidth="3" /><circle cx="18" cy="18" r="5" fill="none" strokeWidth="2.5" /><circle cx="46" cy="18" r="5" fill="none" strokeWidth="2.5" /><circle cx="18" cy="42" r="5" fill="none" strokeWidth="2.5" /><circle cx="46" cy="42" r="5" fill="none" strokeWidth="2.5" /><path d="M27 25h10v10H27Z" /><path d="M14 52h36" strokeWidth="3" /></>,
   // Cedar Guard (lebanon): a ridge line with a firing slit beneath. Original mark, kept but not shown (retiredEmblems).
   lebanon: <><path d="M10 38 22 22l8 9 8-13 16 20" fill="none" strokeWidth="3.5" strokeLinejoin="round" /><path d="M14 46h36" strokeWidth="3" /><path d="M24 46h16" strokeWidth="6" /></>,
 };

@@ -5,7 +5,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { artLab } from "../lib/art-lab/manifest";
 import { conditionHolds, encodePng, mountedDirs } from "../lib/art-lab/originals";
-import { loadModData, type ModReader } from "../lib/art-lab/resolve";
+import { loadModData, NEWER_FACTIONS, type ModReader } from "../lib/art-lab/resolve";
 import { loadDefaultExperienceData } from "../lib/art-lab/classic";
 import { buildableFor, computeRosters, pickReference, type RosterUnit } from "../lib/art-lab/roster";
 
@@ -110,10 +110,13 @@ test("every faction's real roster from the sibling RTSAI-Mod (skipped without th
   };
   const { factions, stock } = computeRosters(loadDefaultExperienceData(reader));
   const without: string[] = [];
-  assert.equal(factions.length, 16, "all nine original and seven modern selectable countries");
+  assert.equal(factions.length, 22, "all nine original and thirteen modern selectable countries");
   for (const f of factions) {
-    const fresh = f.units.filter(u => u.origin === "new").map(u => u.id).sort();
-    assert.deepEqual(fresh, [...(artLab.factions.find(a => a.id === f.id)?.actors ?? [])].sort(), `${f.id}: every new unit, as the Art Lab lists them`);
+    // Strategic weapon buildings (r2sw<faction>) and the six forge factions are not in the Art Lab yet.
+    const fresh = f.units.filter(u => u.origin === "new" && u.id !== `r2sw${f.id}`).map(u => u.id).sort();
+    const listed = artLab.factions.find(a => a.id === f.id)?.actors;
+    if (listed) assert.deepEqual(fresh, [...listed].sort(), `${f.id}: every new unit, as the Art Lab lists them`);
+    else assert.equal(fresh.length > 0, (NEWER_FACTIONS as readonly string[]).includes(f.id), `${f.id}: only the newer factions have units the Art Lab lacks`);
     for (const u of f.units) assert.ok(!f.replaced.includes(u.id), `${f.id}: ${u.id} is gated off but listed`);
     // Every Reference shares its unit's domain (infantry, ground, air, naval, defence, base building).
     for (const u of f.units.filter(x => x.origin === "new")) {

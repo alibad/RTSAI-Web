@@ -10,7 +10,7 @@ import { FactionNarrative } from "../../components/FactionNarrative";
 import { rosterCounts } from "../../components/FactionCard";
 import { CountChips, FactionEmblem, FactionFlag, LineupImage } from "../../components/FactionVisuals";
 import { CLASSIC_ADDON, factionById, familyOf, modeLabel, resolveMode, rosterFactionById, rosters, type GameMode } from "../../../lib/game-content";
-import { flagSrc, hasFlag, VIEWER_READY, viewerHref } from "../../../lib/faction-art";
+import { flagSrc, hasFlag, inViewer, viewerHref } from "../../../lib/faction-art";
 import "../factions.css";
 import { PathPage } from "../../components/PathChrome";
 
@@ -48,7 +48,7 @@ export default async function FactionPage({ params, searchParams }: Props) {
         <h1>{name}</h1>
         {faction ? <p className="faction-hero-tagline">{faction.tagline}</p> : <p className="faction-hero-tagline">The original {side === "Allies" ? "Allied" : "Soviet"} arsenal, as the game builds it.</p>}
         {roster && <CountChips counts={rosterCounts(roster)} />}
-        {VIEWER_READY && mode === "ra2" && roster && <Link className="primary-action" href={viewerHref(faction?.id ?? id)}>Open in the Faction viewer →</Link>}
+        {inViewer(faction?.id ?? id) && mode === "ra2" && roster && <Link className="primary-action" href={viewerHref(faction?.id ?? id)}>Open in the Faction viewer →</Link>}
       </div>
       {faction && <div className="faction-hero-stage"><LineupImage factionId={faction.id} alt={`${faction.name} lineup: infantry, armor, aircraft, ships and defenses`} sizes="(min-width: 1100px) 760px, 100vw" priority /></div>}
     </header>

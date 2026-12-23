@@ -14,7 +14,7 @@
  * a ship), chosen in this order: replaced by this faction and the same role; the same role; replaced; any.
  */
 import { child, childValue, traits, type Yaml } from "./miniyaml";
-import { categorize, MODERN_FACTIONS, type ModData } from "./resolve";
+import { categorize, MODERN_FACTIONS, NEWER_FACTIONS, type ModData } from "./resolve";
 import type { ArtCategory } from "./types";
 
 export type RosterOrigin = "new" | "original" | "modified";
@@ -53,6 +53,7 @@ export type FactionRoster = {
   replaced: string[];
 };
 
+const OWN_ROSTERS: readonly string[] = [...MODERN_FACTIONS, ...NEWER_FACTIONS];
 const list = (value: string | null | undefined) => (value ?? "").split(",").map(s => s.trim()).filter(Boolean);
 const QUEUES = new Set(["Infantry", "Vehicle", "Aircraft", "Ship", "Building", "Defense", "Support"]);
 const WEAPONS = ["Armament", "AttackTurreted", "AttackOmni", "AttackTesla", "AttackGarrisoned"];
@@ -221,8 +222,8 @@ export function computeRosters(data: ModData, factionIds: readonly string[] = pl
   for (const [name, actor] of data.rules) {
     if (name.startsWith("^")) continue;
     const ts = tokens(actor);
-    const f = MODERN_FACTIONS.find(id => ts.some(t => !t.negated && (t.name === id || t.name === `faction.${id}` || t.name === `country.${id}` || t.name.endsWith(`.${id}`))))
-      ?? MODERN_FACTIONS.find(id => list(childValue(child(actor, "Buildable")?.value, "Prerequisites")).includes(id));
+    const f = OWN_ROSTERS.find(id => ts.some(t => !t.negated && (t.name === id || t.name === `faction.${id}` || t.name === `country.${id}` || t.name.endsWith(`.${id}`))))
+      ?? OWN_ROSTERS.find(id => list(childValue(child(actor, "Buildable")?.value, "Prerequisites")).includes(id));
     if (f) modern.set(name, f);
   }
   // Every stock unit any faction (modern or classic) can build: the pool for references.
@@ -241,7 +242,9 @@ export function computeRosters(data: ModData, factionIds: readonly string[] = pl
     for (const [name, actor] of data.rules) {
       if (name.startsWith("^") || !child(actor, "Buildable")) continue;
       if (modern.get(name) === id) { const u = unitOf(data, name, "new"); if (u) units.push(u); continue; }
-      if (modern.has(name)) continue;
+      // Another faction's own unit: this one has it only when the rules hand it that faction's tree (Russia fields
+      // China's, Ukraine Türkiye's). It counts as shared, never as this faction's own.
+      if (modern.has(name)) { if (owned.has(name)) { const u = unitOf(data, name, "original"); if (u) units.push(u); } continue; }
       if (tokens(actor).some(t => t.negated && t.name === `faction.${id}`)) { const u = allStock.get(name); if (u) replaced.push(u); continue; }
       if (owned.has(name)) { const u = allStock.get(name); if (u) units.push({ ...u }); }
     }
