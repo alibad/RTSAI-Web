@@ -135,7 +135,7 @@ export default async function DownloadPage({ searchParams }: { searchParams: Pro
           <span className="eyebrow">{mac ? "RTS AI / BROWSER, WINDOWS AND MACOS" : "RTS AI / BROWSER AND WINDOWS"}</span>
           <h1>Play RTS AI.<br /><em>{published ? "Out now." : "Now in your browser."}</em></h1>
           <p>On Windows, RTS AI opens a library of three games. Classic: the original, with your additions. RA2: the isometric game, expanded. RTS: new ideas on a separate playground. Nothing else to install: RTS AI brings its own art, sound and maps.</p>
-          <p>No Red Alert installation is needed. Classic asks to download the free Red Alert content the first time you open it. In your browser, play both Classic/top-down and isometric modes. The separate Mac alpha below is the earlier two-mode game.</p>
+          <p>No Red Alert installation is needed. Classic asks to download the free Red Alert content the first time you open it. In your browser, play both Classic/top-down and isometric modes. The Mac download below opens the same kind of library: Classic, RA2 and RTS.</p>
           <div className={`play-options ${mac ? "has-three" : ""}`}>
             <article className="play-option">
               <Globe size={24} aria-hidden="true" />
@@ -258,7 +258,7 @@ export default async function DownloadPage({ searchParams }: { searchParams: Pro
           <div className="download-intro">
             <span className="section-number">{macAlphaRelease ? "MAC ALPHA / SEPARATE PRERELEASE" : "LOCAL ACCEPTANCE / NOT PUBLISHED"}</span>
             <h2 id="local-mac-title">{macAlphaRelease ? "Standalone Mac alpha." : "Standalone Mac candidate."}</h2>
-            <p>{`The macOS 15+ build passed local checks in both modes. ${macSigningSentence(macAlphaRelease)} Game binaries are universal; the bundled companion supports Apple silicon only. Intel execution and another Mac remain pending. No model, microphone transcription or speech runtime is included. Grounded advice and individually reviewed native orders were checked locally; neural inference and voice conversations were not.`}</p>
+            <p>{`The macOS 15+ build passed local checks in every game in its library. ${macSigningSentence(macAlphaRelease)} Game binaries are universal; the bundled companion supports Apple silicon only. Intel execution and another Mac remain pending. No model, microphone transcription or speech runtime is included. Grounded advice and individually reviewed native orders were checked locally; neural inference and voice conversations were not.`}</p>
             <p>Native and browser unit-voice settings support faction-language defaults and an English override. Fluent listening review remains pending.</p>
             {macAlphaRelease ? <>
               <a className="primary-action" href={macAlphaRelease.asset.url} data-analytics-event="mod_download" data-platform="macos-alpha-dmg"><Download size={17} /> Download Mac alpha</a>
