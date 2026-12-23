@@ -7,7 +7,7 @@
  * Original EA units, and Red Alert 2's nine countries, carry text only here: the browser draws them with Westwood's art
  * from the Faction Studio's published snapshot (lib/original-art.ts), never bundled with the site.
  */
-import { artFactionByCatalogId, artLab, renderSpec, spriteWithUrls } from "./art-lab/manifest";
+import { artFactionByCatalogId, artLab, fileUrl, hasPublishedArt, renderSpec, spriteWithUrls } from "./art-lab/manifest";
 import { sharedUnitCost, sharedUnitStats } from "./shared-content";
 import type { RenderSpec } from "./art-lab/spec";
 import type { SpriteArt } from "./art-lab/types";
@@ -16,7 +16,7 @@ import { factionNarrative, type FactionIdentity } from "./faction-narrative";
 import { roleLabel } from "./art-lab/labels";
 import { unitArt, unitStats, flagSrc, type UnitStat } from "./faction-art";
 import { projectEffects, unitSounds, type PublicClip, type PublicSoundGroup } from "./faction-audio";
-import { CLASSIC_ADDON, dossierForRoster, factionById, familyOf, rosterActors, rosterFactionById, rosterFactions, rosters, units as catalogUnits, unitLabel, type RosterFaction } from "./game-content";
+import { catalog, CLASSIC_ADDON, dossierForRoster, factionById, familyOf, rosterActors, rosterFactionById, rosterFactions, rosters, units as catalogUnits, unitLabel, type RosterFaction } from "./game-content";
 import { demoWeapons, DUMMY_ACTORS, DUMMY_NAMES, type DemoWeapon, type DummyKind, type ViewerDummy } from "./weapon-demo";
 
 export type ViewerWeapon = { id: string; projectile: string; range: number | null; reloadSeconds: number | null; damage: number | null; targets: string[] };
@@ -37,6 +37,8 @@ export type ViewerUnit = {
   cameo: string | null;
   /** The game's own drawing data; null for original EA units, which the viewer shows as text only. */
   art: { spec: RenderSpec; sprite: SpriteArt | null } | null;
+  /** A disguised unit (the Phantom Tank): the original unit whose look it wears, drawn from the browser's snapshot. */
+  look: string | null;
   /** The unit's own, licensed sounds (voice lines, its weapon and death sounds where the project made them). */
   sounds: PublicSoundGroup[];
   /** What the stage's Attack demo fires: the armaments the unit uses as it stands, and a switchable mode or two. */
@@ -83,7 +85,7 @@ const ORDER = ["infantry", "vehicle", "aircraft", "ship", "defense", "structure"
 
 /** The modern factions the viewer covers, by catalog id (china, …, saudi-arabia), in catalog order. */
 function modernIds(): string[] {
-  return artLab.factions.flatMap(f => (f.catalogId && factionById(f.catalogId) ? [f.catalogId] : []));
+  return catalog.factions.filter(f => artFactionByCatalogId(f.id)).map(f => f.id);
 }
 /** Red Alert 2's nine countries (america, …, russia), Allies first, as the Factions page lists them. */
 function originalRosters(): RosterFaction[] {
@@ -112,14 +114,16 @@ function viewerUnit(actor: RosterActor, dossier: (typeof catalogUnits)[number] |
   const label = dossier ? unitLabel(dossier, "ra2") : null;
   const override = sharedUnitStats('ra2', actor.id);
   const b = actor.behavior;
+  const drawn = own && hasPublishedArt(own) ? own : undefined;
   return {
     id, name: label?.name ?? actor.name, role: label?.role ?? (own ? roleLabel(own) : role), category: actor.category, cost: sharedUnitCost('ra2', id, actor.cost ?? null),
     description: label?.description ?? b.description?.split("\n")[0] ?? "",
     strengths: dossier?.strengths ?? null, counterplay: dossier?.counterplay ?? null, dossier: dossier ? `/units/${dossier.id}?mode=ra2` : null,
     stats: unitStats(actor, override),
     weapons: b.weapons.map(w => ({ id: w.id, projectile: w.projectile ?? "Weapon", range: w.range ?? null, reloadSeconds: w.reload ? Math.round((w.reload * 40) / 100) / 10 : null, damage: w.damage ?? null, targets: w.targets ?? [] })),
-    cameo: own ? unitArt(id)?.cameo.src ?? null : null,
-    art: own ? { spec: renderSpec(own), sprite: spriteWithUrls(own) } : null,
+    cameo: own ? unitArt(id)?.cameo.src ?? fileUrl(own.cameo.file) : null,
+    art: drawn ? { spec: renderSpec(drawn), sprite: spriteWithUrls(drawn) } : null,
+    look: own && !drawn ? own.voxel?.image ?? own.sprite?.image ?? null : null,
     sounds: own ? unitSounds(id) : [],
     attack: demoWeapons(b.weapons),
     health: b.health ?? null,
@@ -143,10 +147,15 @@ export function viewerFaction(catalogId: string): ViewerFaction | null {
     return country ? originalFaction(country) : null;
   }
   const modern = new Set(art.actors);
-  const dossiers = new Map(catalogUnits.filter(u => u.factionId === catalogId && u.variants.ra2).map(u => [u.variants.ra2!.actorId.toLowerCase(), u]));
-  const list = rosterActors(roster).map(actor => { const id = actor.id.toLowerCase(); return viewerUnit(actor, dossiers.get(id), modern.has(id) ? artLab.actors[id] : undefined); });
-  // Project units first in build-tab order; the shared original units after them.
-  const rank = (u: ViewerUnit) => (u.art ? 0 : 1) * 100 + ORDER.indexOf(u.category);
+  const dossiers = new Map(catalogUnits.filter(u => u.variants.ra2).map(u => [u.variants.ra2!.actorId.toLowerCase(), u]));
+  // A unit from another modern faction's tree (Russia fields China's, Ukraine Türkiye's) has the project's art too.
+  // The first seven's strategic weapon buildings (r2sw*) are drawn from the standalone base kit, which is not published here.
+  const list = rosterActors(roster).filter(a => !a.id.toLowerCase().startsWith("r2") || artLab.actors[a.id.toLowerCase()]).map(actor => {
+    const id = actor.id.toLowerCase(), unit = viewerUnit(actor, dossiers.get(id), artLab.actors[id]);
+    return artLab.actors[id] && !modern.has(id) ? { ...unit, role: ["Shared", unit.role].filter(Boolean).join(" · ") } : unit;
+  });
+  // The faction's own units first in build-tab order, then those it borrows, then the shared original units.
+  const rank = (u: ViewerUnit) => (modern.has(u.id) ? 0 : u.art ? 1 : 2) * 100 + ORDER.indexOf(u.category);
   const order = (u: ViewerUnit) => artLab.actors[u.id]?.buildPaletteOrder ?? 9999;
   list.sort((a, b) => rank(a) - rank(b) || order(a) - order(b) || a.name.localeCompare(b.name));
   return {

@@ -14,8 +14,8 @@ export type ProvenanceRecord = {
   files: Record<string, ProvenanceEntry>;
 };
 
-export const PUBLISHABLE_ORIGINS = new Set(["generated", "procedural", "rendered-from-project-geometry"]);
-export const PUBLISHABLE_GENERATORS = new Set(["qwen-image", "project-geometry", "forge-voxel"]);
+export const PUBLISHABLE_ORIGINS = new Set(["generated", "procedural", "rendered-from-project-geometry", "rendered-from-procedural-model"]);
+export const PUBLISHABLE_GENERATORS = new Set(["qwen-image", "project-geometry", "forge-voxel", "concept-forge"]);
 
 export class ProvenanceError extends Error {
   constructor(public readonly problems: string[]) {
@@ -39,6 +39,8 @@ export function assertPublishable(keys: Iterable<string>, record: ProvenanceReco
     if (!PUBLISHABLE_ORIGINS.has(entry.origin)) problems.push(`${key}: origin "${entry.origin}" is not publishable`);
     if (!PUBLISHABLE_GENERATORS.has(entry.generator)) problems.push(`${key}: generator "${entry.generator}" is not publishable`);
     if (entry.generator === "forge-voxel" && (entry.source?.repo !== "RTSAI-Art (local)" || !/^[a-f0-9]{7,40}$/.test(entry.source?.commit ?? "") || !/^units\/[a-z0-9]+\/candidates\/[a-z0-9-]+\//.test(entry.source?.path ?? "") || entry.source?.path?.includes("..") || entry.generation?.model !== "gpt-image-2.5-sunburst")) problems.push(`${key}: Forge source must identify the committed authored candidate and its image model`);
+    // Concept Forge art is a procedural model authored in Python: its record must name the committed RTSAI-Art candidate.
+    if (entry.generator === "concept-forge" && (entry.source?.repo !== "RTSAI-Art (local)" || !/^[a-f0-9]{7,40}$/.test(entry.source?.commit ?? "") || !/^units\/[a-z0-9]+\/candidates\/[a-z0-9-]+\//.test(entry.source?.path ?? "") || entry.source?.path?.includes(".."))) problems.push(`${key}: Concept Forge source must identify the committed candidate`);
     const actual = sha256Of(key);
     if (actual !== entry.sha256) problems.push(`${key}: bytes (sha256 ${actual.slice(0, 12)}…) differ from the provenance record (${entry.sha256.slice(0, 12)}…)`);
     entries.set(key, entry);

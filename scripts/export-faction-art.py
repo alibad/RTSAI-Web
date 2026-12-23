@@ -699,7 +699,7 @@ def build(forge_only: bool) -> tuple[dict[str, bytes], dict, dict]:
     recorded = json.loads(PROVENANCE.read_text(encoding="utf8")) if forge_only else None
     if forge_only:
         # Keep the first seven factions exactly as recorded: their full-size renders live in a cache on the art PC.
-        old, seven = json.loads(MANIFEST.read_text(encoding="utf8")), set(manifest["viewer"])
+        old, seven = json.loads(MANIFEST.read_text(encoding="utf8")), set(manifest["viewer"]) - set(FORGE_FACTIONS)
         manifest["units"] = {a: u for a, u in old["units"].items() if u["faction"] in seven}
         manifest["lineups"] = {f: v for f, v in old["lineups"].items() if f in seven}
         for r in recorded["files"]:
@@ -708,7 +708,7 @@ def build(forge_only: bool) -> tuple[dict[str, bytes], dict, dict]:
                 w.records.append(r)
     else:
         renders: dict[str, Image.Image] = {}
-        for faction in art_lab["factions"]:
+        for faction in (f for f in art_lab["factions"] if f["catalogId"] not in FORGE_FACTIONS):
             for actor in faction["actors"]:
                 print(f"{faction['catalogId']:>20} {actor}")
                 renders[actor], sources = unit_render(actor)

@@ -112,11 +112,11 @@ test("every faction's real roster from the sibling RTSAI-Mod (skipped without th
   const without: string[] = [];
   assert.equal(factions.length, 22, "all nine original and thirteen modern selectable countries");
   for (const f of factions) {
-    // Strategic weapon buildings (r2sw<faction>) and the six forge factions are not in the Art Lab yet.
-    const fresh = f.units.filter(u => u.origin === "new" && u.id !== `r2sw${f.id}`).map(u => u.id).sort();
+    // The first seven factions' strategic weapon buildings (r2sw<faction>) are not in the Art Lab yet.
+    const fresh = f.units.filter(u => u.origin === "new" && (u.id !== `r2sw${f.id}` || (NEWER_FACTIONS as readonly string[]).includes(f.id))).map(u => u.id).sort();
     const listed = artLab.factions.find(a => a.id === f.id)?.actors;
     if (listed) assert.deepEqual(fresh, [...listed].sort(), `${f.id}: every new unit, as the Art Lab lists them`);
-    else assert.equal(fresh.length > 0, (NEWER_FACTIONS as readonly string[]).includes(f.id), `${f.id}: only the newer factions have units the Art Lab lacks`);
+    else assert.equal(fresh.length, 0, `${f.id}: an original country has no new units`);
     for (const u of f.units) assert.ok(!f.replaced.includes(u.id), `${f.id}: ${u.id} is gated off but listed`);
     // Every Reference shares its unit's domain (infantry, ground, air, naval, defence, base building).
     for (const u of f.units.filter(x => x.origin === "new")) {

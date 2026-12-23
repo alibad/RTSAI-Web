@@ -27,7 +27,7 @@ export type ModReader = {
 export type Ra2Hook = { record(name: string): string | null; bytes(name: string): Uint8Array };
 
 export const MODERN_FACTIONS = ["china", "iran", "turkey", "saudi", "yemen", "israel", "lebanon"] as const;
-/** The six factions of 6 December 2026. Their forge sheets are not in the Art Lab copy yet, so only the build rosters use them. */
+/** The six factions of 6 December 2026, drawn from the Concept Forge's PNG sheets instead of voxels and SHPs. */
 export const NEWER_FACTIONS = ["usa", "poland", "orchid", "directorate", "rusfed", "ukr"] as const;
 export const MOD_DIR = "mods/rtsai";
 /** The optional add-on that plays the original countries with the player's own RA2 files (`classic|` package). */
@@ -148,7 +148,7 @@ export type Resolution = {
   shadowColor: [number, number, number, number];
 };
 
-const FACTION_ACCENTS: Record<string, string> = { china: "#cb4c3b", iran: "#3f9a5b", turkey: "#d9473f", saudi: "#2e8b57", yemen: "#b8873b", israel: "#80b8ff", lebanon: "#b3b881" };
+const FACTION_ACCENTS: Record<string, string> = { china: "#cb4c3b", iran: "#3f9a5b", turkey: "#d9473f", saudi: "#2e8b57", yemen: "#b8873b", israel: "#80b8ff", lebanon: "#b3b881", usa: "#5574a8", poland: "#e6e1d6", orchid: "#a77bd0", directorate: "#8a6f9e", rusfed: "#7f8fa6", ukr: "#f2c230" };
 
 export function resolveArtLab(reader: ModReader, data: ModData): Resolution {
   const files = new Map<string, FileUse>();
@@ -190,7 +190,7 @@ export function resolveArtLab(reader: ModReader, data: ModData): Resolution {
   const normalsTypes = new Map(traits(world, "VoxelNormalsPalette").map(([, n]) => [childValue(n.value, "Name") ?? "normals", (childValue(n.value, "Type") ?? "TiberianSun") as "RedAlert2" | "TiberianSun"]));
   const presetColors = list(childValue(child(world, "ColorPickerManager")?.value, "PresetColors"));
 
-  const factions: FactionArt[] = MODERN_FACTIONS.map(id => {
+  const factions: FactionArt[] = [...MODERN_FACTIONS, ...NEWER_FACTIONS].map(id => {
     const trait = traits(world, "Faction").map(([, n]) => n).find(n => childValue(n.value, "InternalName") === id);
     if (!trait) throw new Error(`World has no Faction with InternalName ${id}`);
     return {
@@ -208,6 +208,8 @@ export function resolveArtLab(reader: ModReader, data: ModData): Resolution {
     const faction = factions.find(f => prereqs.includes(`~faction.${f.id}`));
     if (!faction) continue;
     const art = resolveActor(reader, data, name, actor, faction.id, { palettes, normalsTypes, recordFile });
+    // Drawn entirely from outside modern-factions (the first seven's strategic weapon buildings): nothing to publish.
+    if (!art.files.length) continue;
     actors[name] = art;
     faction.actors.push(name);
   }

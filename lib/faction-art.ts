@@ -23,7 +23,7 @@ const art = data as unknown as Manifest;
 export const VIEWER_READY = true;
 export const viewerHref = (factionId: string, actorId?: string) => (actorId ? `/viewer/${factionId}/${actorId}` : `/viewer/${factionId}`);
 
-/** The viewer draws from data/art-lab.json, which holds the first seven factions; the newer ones have no page there yet. */
+/** The viewer draws from data/art-lab.json, which holds every modern faction (the manifest lists them). */
 export const inViewer = (factionId: string) => VIEWER_READY && (!factionById(factionId) || art.viewer.includes(factionId));
 const rosterId = engineFactionId, catalogId = catalogFactionId;
 

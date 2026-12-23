@@ -33,8 +33,8 @@ test("every public faction-art file is recorded, content-hashed and made by the 
 
 test("all modern units have a render and a cameo; every faction has a lineup", () => {
   const actors = artLab.factions.flatMap(f => f.actors);
-  assert.equal(actors.length, 124);
-  for (const id of actors) {
+  assert.equal(actors.length, 150);
+  for (const id of actors.filter(id => id !== "r2dirphantom")) {
     const unit = manifest.units[id];
     assert.ok(unit, id);
     for (const src of [...Object.values(unit.render.avif), ...Object.values(unit.render.webp), unit.cameo.src, unit.sprite?.src].filter(Boolean)) assert.ok(existsSync(join(root, "public", src)), src);
@@ -43,8 +43,9 @@ test("all modern units have a render and a cameo; every faction has a lineup", (
   // The six newer factions: every unit of their own in the game's rosters, except the Phantom Tank, which wears the
   // Battle Tank's look in the game and so has no picture of its own.
   const { rosters, catalog } = json("data/factions.generated.json");
-  const newer = catalog.factions.filter(f => !manifest.viewer.includes(f.id));
+  const newer = catalog.factions.filter(f => artLab.factions.findIndex(a => a.catalogId === f.id) >= 7);
   assert.equal(newer.length, 6);
+  assert.deepEqual([...manifest.viewer].sort(), catalog.factions.map(f => f.id).sort(), "every modern faction opens in the viewer");
   const missing = catalog.units.filter(u => !manifest.units[u.variants.ra2.actorId.toLowerCase()]).map(u => u.id);
   assert.deepEqual(missing, ["dirphantom"]);
   for (const f of newer) {

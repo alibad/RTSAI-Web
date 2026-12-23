@@ -72,7 +72,7 @@ export function FactionViewer({ faction, factions, initial, marks, lineup, artFa
   // Shared original units: Westwood's art, loaded once for factions that build any.
   const original = useOriginalArt(units.some(u => !u.art));
   const items = useMemo(() => new Map(units.flatMap(u => {
-    const art = u.art ?? original[u.id.toLowerCase()];
+    const art = u.art ?? original[(u.look ?? u.id).toLowerCase()];
     return art ? [[u.id, { key: u.id, spec: art.spec, sprite: art.sprite } as StageItem]] : [];
   })), [units, original]);
   const item = unit ? items.get(unit.id) ?? null : null;
@@ -111,8 +111,8 @@ export function FactionViewer({ faction, factions, initial, marks, lineup, artFa
   useEffect(() => { document.title = `${unit ? `${unit.name} · ` : ""}${faction.name} · Faction viewer | RTS AI`; }, [unit, faction.name]);
 
   // An original country lists its whole roster by build tab; a modern faction its own units, then the shared ones.
-  const project = faction.original ? units : units.filter(u => u.art), shared = faction.original ? [] : units.filter(u => !u.art);
-  const cameoOf = (u: ViewerUnit) => u.cameo ?? original[u.id.toLowerCase()]?.spec.cameo ?? null;
+  const project = faction.original ? units : units.filter(u => u.art || u.look), shared = faction.original ? [] : units.filter(u => !u.art && !u.look);
+  const cameoOf = (u: ViewerUnit) => u.cameo ?? original[(u.look ?? u.id).toLowerCase()]?.spec.cameo ?? null;
   const identity = faction.narrative?.identity ?? null;
   const link = (u: ViewerUnit) => (e: React.MouseEvent) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); select(u.id); };
 
@@ -298,6 +298,7 @@ function UnitInfo({ unit, sounds }: { unit: ViewerUnit; sounds: ShownGroup[] }) 
     <header className="viewer-info-head"><span className="eyebrow">{unit.role || groups.find(g => g[0] === unit.category)?.[1]}</span><h2>{unit.name}</h2>
       {unit.cost != null && <span className="viewer-cost">${unit.cost.toLocaleString("en")}</span>}</header>
     {unit.description && <p className="viewer-lead">{unit.description}</p>}
+    {unit.look && <p className="viewer-note">Shown as enemies see it: disguised as an original tank, in Westwood’s original art. {EA_NOTICE}</p>}
     <Stats unit={unit} />
     {unit.attack.length > 0 ? <section className="viewer-block"><h3><Crosshair size={15} aria-hidden="true" />Weapons</h3><ul className="viewer-weapons">
       {/* What the unit fires (and a switchable mode), as the Attack demo plays it; elite variants are left out. */}

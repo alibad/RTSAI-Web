@@ -48,7 +48,7 @@ export default async function UnitPage({ params, searchParams }: Props) {
         <p>{label.description}</p>
         <div className="roster-card-tags">{actor && <span className="category-chip"><CategoryIcon category={actor.category} size={14} />{categoryLabels[actor.category]}</span>}{cost && <span className="cost-chip">{cost}</span>}</div>
         {actor && <StatBars stats={unitStats(actor)} />}
-        {inViewer(faction.id) && art && <Link className="primary-action" href={viewerHref(faction.id, artId)}>Open in the Faction viewer →</Link>}
+        {inViewer(faction.id) && <Link className="primary-action" href={viewerHref(faction.id, artId)}>Open in the Faction viewer →</Link>}
       </div>
     </header>
     <ModeNav mode={mode} path={`/units/${unit.id}`} />

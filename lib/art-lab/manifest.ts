@@ -26,6 +26,9 @@ export function paletteSpec(name: string | undefined): PaletteSpec | null {
   return p && url ? { name: p.name, url, remap: p.remap, transparent: p.transparent, shadow: p.shadow } : null;
 }
 
+/** True when the published files draw the unit itself. The Phantom Tank wears an original tank's look, so it has only a cameo. */
+export const hasPublishedArt = (actor: ActorArt) => actor.voxel ? actor.voxel.parts.some(p => p.model.vxl) : Boolean(actor.sprite?.sequences.some(s => s.file && s.file !== actor.cameo.file));
+
 export function renderSpec(actor: ActorArt): RenderSpec {
   return buildRenderSpec(actor, fileUrl, paletteSpec);
 }

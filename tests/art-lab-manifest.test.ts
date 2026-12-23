@@ -20,20 +20,22 @@ const list = (dir: string): string[] => readdirSync(dir).flatMap(name => {
   return statSync(full).isDirectory() ? list(full) : [relative(publicDir, full).split(sep).join("/")];
 });
 
-test("manifest: seven factions, 124 buildable units, every one with a cameo and drawable art", () => {
-  assert.deepEqual(data.factions.map(f => f.id), ["china", "iran", "turkey", "saudi", "yemen", "israel", "lebanon"]);
-  assert.equal(Object.keys(data.actors).length, 124);
+test("manifest: thirteen factions, 150 buildable units, every one with a cameo and drawable art", () => {
+  assert.deepEqual(data.factions.map(f => f.id), ["china", "iran", "turkey", "saudi", "yemen", "israel", "lebanon", "usa", "poland", "orchid", "directorate", "rusfed", "ukr"]);
+  assert.equal(Object.keys(data.actors).length, 150);
   for (const faction of data.factions) for (const id of faction.actors) {
     const actor = data.actors[id];
     assert.equal(actor.factionId, faction.id);
     assert.ok(actor.name && actor.name !== id, `${id} has a display name from the mod's Fluent text`);
     assert.ok(actor.cameo.file, `${id} has a published cameo`);
+    // The Phantom Tank wears an original tank's look, so only its cameo is the project's.
+    if (id === "r2dirphantom") { assert.deepEqual(actor.files, [actor.cameo.file]); continue; }
     if (actor.render === "voxel") {
       assert.ok(actor.voxel!.parts.length > 0 && actor.voxel!.parts.every(p => p.model.vxl && p.model.hva), `${id} voxel parts are published`);
       assert.ok(actor.voxel!.parts.every(p => p.model.problems.length === 0), `${id} has consistent VXL/HVA files`);
       assert.ok(data.palettes[actor.voxel!.palette]?.remap.length === 16, `${id} draws with a remappable player palette`);
     } else {
-      assert.ok(actor.sprite!.sequences.some(s => s.file?.endsWith(".shp") && !s.inherited), `${id} has its own SHP sequences`);
+      assert.ok(actor.sprite!.sequences.some(s => /\.(shp|png)$/.test(s.file ?? "") && !s.inherited), `${id} has its own sheet`);
       assert.ok(data.palettes[actor.sprite!.palette]?.remap.length === 16, `${id} draws with a remappable player palette`);
     }
     // Before the promotion the generator was looked up in OpenRA-AI's builders; the promoted art records how each
@@ -43,9 +45,8 @@ test("manifest: seven factions, 124 buildable units, every one with a cameo and 
 });
 
 test("manifest: catalog units link to the right actors and factions", () => {
-  // The Art Lab holds the first seven factions; the six forge factions are pictured from RTSAI-Art instead (docs/faction-art.md).
-  const units = catalog.catalog.units.filter(u => u.variants.ra2 && data.factions.some(f => f.catalogId === u.factionId));
-  assert.equal(units.length, 124);
+  const units = catalog.catalog.units.filter(u => u.variants.ra2);
+  assert.equal(units.length, 148, "every unit but the two forge strategic weapon buildings has a dossier");
   for (const unit of units) {
     const actor = data.actors[unit.variants.ra2!.actorId];
     assert.ok(actor, `${unit.id} -> ${unit.variants.ra2!.actorId} exists in the Art Lab`);
@@ -61,7 +62,7 @@ test("published files: exactly the manifest's files, byte-identical to their pro
     const bytes = new Uint8Array(readFileSync(join(publicDir, key)));
     assert.equal(sha256(bytes), file.sha256, `${key} bytes`);
     assert.equal(file.provenance.sha256, file.sha256, `${key} matches ART-PROVENANCE.json`);
-    assert.ok(["generated", "procedural", "rendered-from-project-geometry"].includes(file.provenance.origin), `${key} origin`);
+    assert.ok(["generated", "procedural", "rendered-from-project-geometry", "rendered-from-procedural-model"].includes(file.provenance.origin), `${key} origin`);
     assert.equal(file.url, `/art-lab/${key}`);
   }
   const referenced = new Set(Object.values(data.actors).flatMap(a => a.files));
@@ -107,6 +108,10 @@ test("provenance guard: refuses unrecorded, altered, flagged or non-project file
   assert.match(refuse(["voxels/b.vxl"]), /not recorded in ART-PROVENANCE\.json/);
   assert.match(refuse(["voxels/a.vxl"], record, () => "ff"), /differ from the provenance record/);
   assert.match(refuse(["voxels/ea.vxl"]), /origin "extracted" is not publishable/);
+  const forge = (source: Record<string, unknown>) => ({ ...record, files: { "voxels/a.vxl": { sha256: "aa", type: "sheet", origin: "rendered-from-procedural-model", generator: "concept-forge", source } } }) as unknown as ProvenanceRecord;
+  const candidate = { repo: "RTSAI-Art (local)", path: "units/r2plk2/candidates/forge-v1/hull.png", commit: "03756a0bdd14" };
+  assert.equal(assertPublishable(["voxels/a.vxl"], forge(candidate), sha).size, 1, "Concept Forge art with a committed candidate is publishable");
+  assert.match(refuse(["voxels/a.vxl"], forge({ ...candidate, commit: "" })), /must identify the committed candidate/);
   assert.match(refuse(["../uibits/buttons.png#china"]), /not a whole file/);
   assert.match(refuse(["voxels/a.vxl"], { ...record, summary: { flags: { "voxels/a.vxl": "suspect" } } }), /flags files/);
 });
@@ -115,7 +120,7 @@ test("resolver: art outside modern-factions is recorded as external, never publi
   const files: Record<string, string | Uint8Array> = {
     "mods/rtsai/mod.yaml": "Rules:\n\tra2|rules/r.yaml\nSequences:\n\tra2|sequences/s.yaml\nModelSequences:\n\tra2|sequences/v.yaml\nFluentMessages:\n\tra2|f.ftl\n",
     "mods/rtsai/rules/r.yaml": [
-      "World:", "\tFaction@c:", "\t\tName: c-name", "\t\tInternalName: china", ...["iran", "turkey", "saudi", "yemen", "israel", "lebanon"].flatMap(f => [`\tFaction@${f}:`, `\t\tInternalName: ${f}`]),
+      "World:", "\tFaction@c:", "\t\tName: c-name", "\t\tInternalName: china", ...["iran", "turkey", "saudi", "yemen", "israel", "lebanon", "usa", "poland", "orchid", "directorate", "rusfed", "ukr"].flatMap(f => [`\tFaction@${f}:`, `\t\tInternalName: ${f}`]),
       "\tPaletteFromFile@p:", "\t\tName: p", "\t\tFilename: ra2|modern-factions/x.pal",
       "\tPlayerColorPalette@p:", "\t\tBasePalette: p", "\t\tBaseName: pp", "\t\tRemapIndex: 16, 17",
       "^Inf:", "\tWithInfantryBody:", "\tRenderSprites:", "\t\tPlayerPalette: pp",
@@ -145,5 +150,5 @@ test("resolver: art outside modern-factions is recorded as external, never publi
 
 test("sync:art --check: the committed copy matches the sibling RTSAI-Mod (skipped without the checkout)", { skip: !existsSync(join(web, "../RTSAI-Mod/mods/rtsai/mod.yaml")) }, () => {
   const output = execFileSync(process.execPath, ["--import", "tsx", "scripts/sync-mod-art.mjs", "--check"], { cwd: web, encoding: "utf8" });
-  assert.match(output, /124 actors in 7 factions/);
+  assert.match(output, /150 actors in 13 factions/);
 });

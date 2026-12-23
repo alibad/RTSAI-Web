@@ -30,7 +30,7 @@ United States, Poland, Orchid Shield, Obsidian Directorate, Russian Federation a
 - **Lineups:** placed by hand per faction, because each has only three to six units of its own.
 - **The Phantom Tank has no picture** on purpose: in the game it wears the Battle Tank's look.
 - **Rebuild them alone** with `python scripts/export-faction-art.py --forge`. The first seven stay as recorded, since their full-size renders live in a cache on the art PC.
-- **The Faction viewer has no pages for them yet.** `inViewer()` in `lib/faction-art.ts` hides its links until `data/art-lab.json` includes them.
+- **The Faction viewer** draws them from the game's own forge sheets: `npm run sync:art` copies the sheets and palettes, `npm run sync:audio` the voices. The Phantom Tank shows the original tank it disguises itself as.
 - **Russia and Ukraine are kept apart** in every list and grid (owner's rule). `SITE_ORDER` in `scripts/standalone-content.mjs` sets the order.
 
 ## Rules

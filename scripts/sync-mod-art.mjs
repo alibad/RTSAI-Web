@@ -1,4 +1,4 @@
-// Sync the five modern factions' art from the sibling RTSAI-Mod checkout into the Faction Art Lab.
+// Sync the modern factions' art from the sibling RTSAI-Mod checkout into the Faction Art Lab.
 //
 //   npm run sync:art                      # write public/art-lab/, data/art-lab.json, lib/art-lab/normals.generated.ts
 //   npm run sync:art -- --check           # fail if the committed copies are stale
@@ -177,7 +177,11 @@ const manifest = {
 };
 
 // RA2 / TS voxel normal tables: format data parsed from OpenRA's GPL-3.0 VoxelNormalsPalette.cs.
-const normalsSource = reader.text("engine/OpenRA.Mods.Cnc/Traits/World/VoxelNormalsPalette.cs");
+// A mod checkout without a fetched engine/ falls back to the sibling OpenRA fork (--engine=<path> to name another).
+const normalsFile = "OpenRA.Mods.Cnc/Traits/World/VoxelNormalsPalette.cs";
+const normalsPath = [join(modRoot, "engine", normalsFile), join(resolve(web, arg("engine", "../OpenRA")), normalsFile)].find(p => existsSync(p));
+if (!normalsPath) throw new Error("VoxelNormalsPalette.cs not found in the mod's engine/ or the OpenRA checkout; pass --engine=<path>");
+const normalsSource = readFileSync(normalsPath, "utf8");
 const table = name => {
   const raw = normalsSource.split(`float[] ${name} =`)[1].split("];")[0];
   return [...raw.matchAll(/(-?\d+(?:\.\d+)?)f/g)].map(m => Number(m[1]));

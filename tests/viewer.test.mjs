@@ -14,12 +14,14 @@ async function render(pathname) {
     { waitUntil() {}, passThroughOnException() {} },
   );
 }
+// In the site's order, which keeps Russia and Ukraine apart.
+const MODERN = ["china", "iran", "turkey", "saudi-arabia", "yemen", "israel", "lebanon", "russian-federation", "united-states", "orchid-shield", "poland", "obsidian-directorate", "ukraine"];
 const adminBuild = process.env.RTSAI_ADMIN === "1";
 // What only the admin build may show: the Studio, History, candidates and the dev API.
 const adminOnly = /Open in the Studio|Historical|History<\/summary>|candidate|\/api\/art-review|\/api\/sound-review|Sound desk/;
 
 test("the Faction viewer: every modern faction, its units drawn from the game's art, doctrine and campaigns", async () => {
-  for (const id of ["china", "iran", "turkey", "saudi-arabia", "yemen", "israel", "lebanon"]) {
+  for (const id of MODERN) {
     const response = await render(`/viewer/${id}`);
     assert.equal(response.status, 200, id);
     const html = await response.text();
@@ -61,8 +63,8 @@ test("a unit in the viewer: stats, weapons and doctrine; original units are text
   assert.match(html, /HP · Heavy/);
   assert.match(html, /Read the full dossier/);
   assert.match(html, /Voice and sound/);
-  assert.match(html, /\/faction-audio\/rcn-vehicle-select-zh\.[0-9a-f]{12}\.mp3/, "the unit's own voice lines are published");
-  assert.match(html, /装甲平台在线/, "with what they say");
+  assert.match(html, /\/faction-audio\/v2-china-vehicle-select-1-zh-cn\.[0-9a-f]{12}\.mp3/, "the unit's own voice lines are published");
+  assert.match(html, /车组就位/, "with what they say");
   if (!adminBuild) assert.doesNotMatch(html, adminOnly);
   const engineer = await (await render("/viewer/china/engineer")).text();
   assert.match(engineer, /An (<!-- -->)?Original roster(<!-- -->)? unit, in Westwood’s original art/, "original units are distinguished and drawn with Westwood's art (loaded in the browser)");
@@ -112,17 +114,32 @@ test("the stage's Attack demo: armed units fire their real weapons at their real
   assert.doesNotMatch(kunlun, /viewer-attack/, "with no Attack control");
 });
 
-test("the faction bar offers all sixteen factions at once: the modern ones by name, the original countries by flag", async () => {
+test("the faction bar offers all twenty-two factions at once: the modern ones by name, the original countries by flag", async () => {
   const html = await (await render("/viewer/russia/ttnk")).text();
   const nav = /<nav class="viewer-factions"[^>]*>([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? "";
   const links = [...nav.matchAll(/href="\/viewer\/([a-z-]+)"/g)].map(m => m[1]);
-  assert.deepEqual(links, ["china", "iran", "turkey", "saudi-arabia", "yemen", "israel", "lebanon", "america", "germany", "england", "france", "korea", "cuba", "libya", "iraq", "russia"]);
+  assert.deepEqual(links, [...MODERN, "america", "germany", "england", "france", "korea", "cuba", "libya", "iraq", "russia"]);
   assert.match(nav, /class="viewer-factions-group is-original" role="group" aria-label="Original countries"/, "the original countries are one compact group");
   assert.match(nav, /aria-current="page" title="Russia"/, "the current one is marked (and named)");
   const cssDir = new URL("../dist/client/_next/static/css/", import.meta.url);
   const css = readdirSync(cssDir).filter(f => f.endsWith(".css")).map(f => readFileSync(new URL(f, cssDir), "utf8")).join("\n");
   assert.match(css, /\.viewer-factions\{[^}]*flex-wrap:wrap/, "the bar wraps instead of scrolling");
   assert.doesNotMatch(css, /\.viewer-factions\{[^}]*overflow-x:auto/);
+});
+
+test("the newer factions: their own units from the forge sheets, borrowed ones marked, and the Phantom Tank's disguise", async () => {
+  const data = html => html.replace(/\\"/g, '"').replace(/<!-- -->/g, "");
+  const k2 = data(await (await render("/viewer/poland/r2plk2")).text());
+  assert.match(k2, /\/art-lab\/forge\/r2plk2\/turret\.png/, "the K2 is drawn from the game's own sheets");
+  assert.match(k2, /"label":"K2 Gun"/, "a weapon's name drops the faction tag");
+  const russia = data(await (await render("/viewer/russian-federation")).text());
+  assert.match(russia, /Avalanche Howitzer/);
+  assert.match(russia, /Shared · Precision armor/, "China's units in Russia's tree are shown as shared");
+  const phantom = data(await (await render("/viewer/obsidian-directorate/r2dirphantom")).text());
+  assert.match(phantom, /"look":"mtnk"/, "the Phantom Tank wears an original tank's look");
+  assert.match(phantom, /Shown as enemies see it/);
+  assert.match(await (await render("/factions/ukraine?mode=ra2")).text(), /href="\/viewer\/ukraine/);
+  assert.match(await (await render("/units/dirphantom?mode=ra2")).text(), /href="\/viewer\/obsidian-directorate\/r2dirphantom"/);
 });
 
 test("a unit's sounds: voice lines, and its weapon and death sounds, each playable", async () => {
@@ -138,7 +155,7 @@ test("faction and unit pages link into the viewer, and it is in the sitemap", as
   assert.match(await (await render("/factions/china?mode=ra2")).text(), /href="\/viewer\/china/);
   assert.match(await (await render("/units/cnqilin?mode=ra2")).text(), /href="\/viewer\/china\/r2qilin"/);
   const sitemap = await (await render("/sitemap.xml")).text();
-  for (const id of ["china", "saudi-arabia", "lebanon", "america", "russia"]) assert.match(sitemap, new RegExp(`/viewer/${id}<`));
+  for (const id of ["china", "saudi-arabia", "lebanon", "ukraine", "america", "russia"]) assert.match(sitemap, new RegExp(`/viewer/${id}<`));
 });
 
 test("public builds carry no admin viewer code", { skip: adminBuild }, () => {
