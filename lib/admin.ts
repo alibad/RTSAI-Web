@@ -20,7 +20,7 @@ export const onThisMachine = () => ADMIN_BUILD && typeof window !== "undefined" 
 /** The local app, where the tools that need this machine run. */
 export const LOCAL_APP = "http://127.0.0.1:3450";
 
-export type AdminSurfaceId = "inbox" | "story" | "campaigns" | "arena" | "evals" | "content" | "review" | "forge" | "art";
+export type AdminSurfaceId = "inbox" | "walkthroughs" | "story" | "campaigns" | "arena" | "evals" | "content" | "review" | "forge" | "art";
 export type AdminSurface = {
   id: AdminSurfaceId; title: string; href: string; about: string;
   /** What it needs on this machine; null when it works on rtsai.net too. */
@@ -33,6 +33,8 @@ export type AdminSurface = {
 export const ADMIN_SURFACES: AdminSurface[] = [
   { id: "inbox", title: "Review inbox", href: "/admin/review", needs: null,
     about: "Clips of the game from every front. Answer each with Looks good, Skip or a voice note; fixed clips come back to check." },
+  { id: "walkthroughs", title: "Walkthroughs", href: "/admin/walkthroughs", needs: null,
+    about: "Guided tours of the game: a narrated film, and a live guide that plays the real game until you take over." },
   { id: "story", title: "Story & Research", href: "/admin/story", needs: null,
     about: "Every faction's research dossier, the story bible, the campaign arcs, and the Arsenal wall: real weapon systems and the units that stand for them. Read-only here; edit and decide in the local app." },
   { id: "campaigns", title: "Campaign studio", href: "/workshop/campaigns?mode=ra2", needs: null,

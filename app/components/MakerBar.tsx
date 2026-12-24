@@ -14,7 +14,7 @@
 import { useSyncExternalStore } from "react";
 import "./maker-bar.css";
 
-export type MakerPlace = "board" | "unit" | "forge" | "viewer" | "simulator" | "map" | "story" | "campaigns" | "arena" | "evals" | "review" | "play";
+export type MakerPlace = "board" | "unit" | "forge" | "viewer" | "simulator" | "map" | "story" | "campaigns" | "arena" | "evals" | "review" | "walkthroughs" | "play";
 
 type Item = {
   id: MakerPlace; label: string; href: string; title: string;
@@ -47,6 +47,7 @@ const GROUPS: { label: string; items: Item[] }[] = [
   ] },
   { label: "Game", items: [
     { id: "review", label: "Review", href: "/admin/review", own: true, site: true, title: "Review inbox: clips of the game from every front, answered with Looks good, Skip or a voice note" },
+    { id: "walkthroughs", label: "Walkthroughs", href: "/admin/walkthroughs", own: true, site: true, title: "Guided tours of the game: the narrated film, and the live guide you can take over" },
     { id: "play", label: "Play", href: "/play/", site: true, game: true, title: "Play the game (opens the game)" },
   ] },
 ];

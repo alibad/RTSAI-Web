@@ -1,0 +1,29 @@
+.wt { width: min(1240px, calc(100% - 40px)); margin: 0 auto; padding: 40px 0 72px; }
+.wt header { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; justify-content: space-between; margin-bottom: 20px; }
+.wt header h1 { margin: 6px 0 0; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; }
+.wt button { font: inherit; color: inherit; cursor: pointer; border: 1px solid #2c3326; background: #151c17; }
+.wt button[aria-pressed="true"] { border-color: var(--gold); background: #241f14; }
+.wt :is(button, a, video):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.wt-pills { display: flex; gap: 6px; }
+.wt-pills button { padding: 8px 16px; min-height: 40px; border-radius: 999px; font-size: 14px; }
+.wt-tours { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+.wt-tours button { display: grid; gap: 4px; align-content: start; padding: 12px 14px; border-radius: 10px; text-align: start; }
+.wt-tours small { color: #b8bfae; font-size: 12px; }
+.wt-tours b { font-size: 14px; font-weight: 600; line-height: 1.35; }
+.wt-main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+.wt-main section { padding: 16px; border: 1px solid #2c3326; border-radius: 12px; background: #151c17; }
+.wt-main h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 16px; }
+.wt-main h2 svg { color: var(--gold); }
+.wt-film video { display: block; width: 100%; aspect-ratio: 1360 / 820; border-radius: 8px; background: #000; }
+.wt-missing { display: grid; place-content: center; justify-items: center; gap: 10px; aspect-ratio: 1360 / 820; padding: 20px; border-radius: 8px; background: #0f130e; text-align: center; }
+.wt-missing p, .wt-live p { margin: 0; color: #b8bfae; font-size: 14px; line-height: 1.5; }
+.wt-main a:not(.primary-action) { color: var(--gold); display: inline-flex; align-items: center; gap: 6px; }
+.wt-live { display: grid; gap: 14px; }
+.wt-live h2 { margin: 0; }
+.wt-live ol { margin: 0; list-style: decimal; padding-inline-start: 22px; display: grid; gap: 8px; font-size: 14px; }
+.wt-live .primary-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.wt-live small { color: #a3ab9b; font-size: 12px; line-height: 1.5; }
+@media (max-width: 900px) {
+  .wt-tours { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wt-main { grid-template-columns: minmax(0, 1fr); }
+}
