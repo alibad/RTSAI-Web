@@ -184,6 +184,21 @@ The transcript comes from the browser's own speech recognition while the owner t
 audio is the truth. When a note has no transcript, fetch the audio, transcribe it locally (Hangar's `transcribe`
 tool, which runs Whisper on this machine; nothing is sent anywhere or billed), and store the result with `transcript`.
 
+### Unit scores (24 December 2026)
+
+In the Faction viewer (`/viewer/<faction>/<unit>`) the owner, signed in, scores a unit from 1 to 10 and leaves voice or
+typed notes on it. A strip under the score walks through every tank with its score. Players never see any of it.
+
+```sh
+node tools/review.mjs units            # every scored unit, lowest first, with the notes
+node tools/review.mjs units r2plk2     # one unit
+```
+
+`audio` and `transcript` take the same ids as for a clip (`unit-r2plk2 <note>`). The notes live beside the inbox's
+(`reviewClips/unit-<actor>/notes`, `lib/unit-score.ts`) under the same Firestore rule; no clip document exists for a
+unit, so the inbox itself never shows them. After changing a unit, ask the owner to score it again: the newest score
+counts.
+
 ### 3. Send a fix back
 
 ```sh

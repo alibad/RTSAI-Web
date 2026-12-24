@@ -231,6 +231,25 @@ export type ActorContext = {
   ra2?: Ra2Hook;
 };
 
+/**
+ * WithTrueForm (the Phantom Tank): the actor's own body is a disguise only enemies see. Its side sees this trait's
+ * sprites, which are the project's art, so the actor is resolved as if it were drawn from them.
+ */
+function trueForm(actor: Yaml): Yaml | null {
+  const form = child(actor, "WithTrueForm")?.value;
+  if (!form) return null;
+  const node = (key: string, value: string | null, nodes: YamlNode[] = []): YamlNode => ({ key, value: { value, nodes }, location: "" });
+  const set = (yaml: Yaml, key: string, value: string | null): Yaml => ({ ...yaml, nodes: [...yaml.nodes.filter(n => n.key !== key), node(key, value)] });
+  return {
+    ...actor,
+    nodes: [
+      ...actor.nodes.filter(n => !/^(WithTrueForm|RenderVoxels|WithVoxel\w*|RenderSprites)(@|$)/.test(n.key)).map(n => (n.key === "Turreted" ? { ...n, value: set(n.value, "Offset", childValue(form, "TurretOffset")) } : n)),
+      node("RenderSprites", null, [node("Image", childValue(form, "Image")), node("PlayerPalette", childValue(form, "PlayerPalette"))]),
+      node("WithMoveAnimation", null, [node("MoveSequence", childValue(form, "MoveSequence") ?? "move")]),
+    ],
+  };
+}
+
 /** Resolves one buildable actor's art (cameo, voxel parts or sprite sequences) the way the game draws it. */
 export function resolveActor(reader: ModReader, data: ModData, name: string, actor: Yaml, factionId: string | null, ctx: ActorContext): ResolvedActor {
   const { palettes, normalsTypes, recordFile, ra2 } = ctx;
@@ -253,6 +272,12 @@ export function resolveActor(reader: ModReader, data: ModData, name: string, act
   if (cameoRef.path && provenanceKey(cameoRef.path)) cameo.file = recordFile(cameoRef.path);
   else if (ra2Cameo) cameo.file = ra2Cameo;
   else cameo.external = { ref: cameoRef.ref ?? `${spriteImage}.${iconSequence}`, reason: cameoRef.reason ?? "not modern-faction art" };
+
+  const form = trueForm(actor);
+  if (form) {
+    const own = resolveActor(reader, data, name, form, factionId, ctx);
+    return { ...own, cameo, trueForm: true, files: [...new Set([...own.files, ...(cameo.file ? [cameo.file] : [])])].sort() };
+  }
 
   const renderVoxels = child(actor, "RenderVoxels")?.value;
   const voxel = renderVoxels ? resolveVoxel(reader, data, actor, renderVoxels, name, palettes, normalsTypes, recordFile, ra2) : null;

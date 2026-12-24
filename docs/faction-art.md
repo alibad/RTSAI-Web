@@ -28,9 +28,9 @@ United States, Poland, Orchid Shield, Obsidian Directorate, Russian Federation a
 - **Renders:** RTSAI-Art `tools/forge/forge_site.py` renders each unit at 960x768 with the camera, light and team red of the first seven (`units/<actor>/candidates/site-v1/`).
 - **Sprites:** decoded from the indexed sheets the game draws (RTSAI-Mod `modern-factions/forge/`).
 - **Lineups:** placed by hand per faction, because each has only three to six units of its own.
-- **The Phantom Tank has no picture** on purpose: in the game it wears the Battle Tank's look.
+- **The Phantom Tank** is pictured as its own side sees it (24 December 2026). In the game, enemies see a Battle Tank.
 - **Rebuild them alone** with `python scripts/export-faction-art.py --forge`. The first seven stay as recorded, since their full-size renders live in a cache on the art PC.
-- **The Faction viewer** draws them from the game's own forge sheets: `npm run sync:art` copies the sheets and palettes, `npm run sync:audio` the voices. The Phantom Tank shows the original tank it disguises itself as.
+- **The Faction viewer** draws them from the game's own forge sheets: `npm run sync:art` copies the sheets and palettes, `npm run sync:audio` the voices.
 - **Russia and Ukraine are kept apart** in every list and grid (owner's rule). `SITE_ORDER` in `scripts/standalone-content.mjs` sets the order.
 
 ## Rules

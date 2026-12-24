@@ -165,6 +165,8 @@ export type ActorArt = {
   render: "voxel" | "sprite";
   voxel: VoxelArt | null;
   sprite: SpriteArt | null;
+  /** Drawn as its own side sees it; enemies see another unit's body (WithTrueForm, the Phantom Tank). */
+  trueForm?: boolean;
   generator: GeneratorRef[];
   /** Files this actor's art reads, all present in ART-PROVENANCE.json. */
   files: string[];

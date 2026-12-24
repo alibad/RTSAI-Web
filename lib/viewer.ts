@@ -17,6 +17,7 @@ import { roleLabel } from "./art-lab/labels";
 import { unitArt, unitStats, flagSrc, type UnitStat } from "./faction-art";
 import { projectEffects, unitSounds, type PublicClip, type PublicSoundGroup } from "./faction-audio";
 import { catalog, CLASSIC_ADDON, dossierForRoster, factionById, familyOf, rosterActors, rosterFactionById, rosterFactions, rosters, units as catalogUnits, unitLabel, type RosterFaction } from "./game-content";
+import type { ScoreStop } from "./unit-score";
 import { demoWeapons, DUMMY_ACTORS, DUMMY_NAMES, type DemoWeapon, type DummyKind, type ViewerDummy } from "./weapon-demo";
 
 export type ViewerWeapon = { id: string; projectile: string; range: number | null; reloadSeconds: number | null; damage: number | null; targets: string[] };
@@ -37,7 +38,9 @@ export type ViewerUnit = {
   cameo: string | null;
   /** The game's own drawing data; null for original EA units, which the viewer shows as text only. */
   art: { spec: RenderSpec; sprite: SpriteArt | null } | null;
-  /** A disguised unit (the Phantom Tank): the original unit whose look it wears, drawn from the browser's snapshot. */
+  /** Drawn as its own side sees it, while enemies see another tank (the Phantom Tank). */
+  trueForm: boolean;
+  /** A disguised unit with no art of its own: the original unit whose look it wears, drawn from the browser's snapshot. */
   look: string | null;
   /** The unit's own, licensed sounds (voice lines, its weapon and death sounds where the project made them). */
   sounds: PublicSoundGroup[];
@@ -123,6 +126,7 @@ function viewerUnit(actor: RosterActor, dossier: (typeof catalogUnits)[number] |
     weapons: b.weapons.map(w => ({ id: w.id, projectile: w.projectile ?? "Weapon", range: w.range ?? null, reloadSeconds: w.reload ? Math.round((w.reload * 40) / 100) / 10 : null, damage: w.damage ?? null, targets: w.targets ?? [] })),
     cameo: own ? unitArt(id)?.cameo.src ?? fileUrl(own.cameo.file) : null,
     art: drawn ? { spec: renderSpec(drawn), sprite: spriteWithUrls(drawn) } : null,
+    trueForm: Boolean(drawn?.trueForm),
     look: own && !drawn ? own.voxel?.image ?? own.sprite?.image ?? null : null,
     sounds: own ? unitSounds(id) : [],
     attack: demoWeapons(b.weapons),
@@ -137,6 +141,15 @@ export function viewerDummies(): ViewerDummy[] {
     const actor = rosters.actors.find(a => a.mode === "ra2" && a.id.toLowerCase() === DUMMY_ACTORS[kind]);
     const health = actor?.behavior.health;
     return actor && health ? [{ kind, name: DUMMY_NAMES[kind], health, armor: actor.behavior.armor ?? "None" }] : [];
+  });
+}
+
+/** Every tank the project drew, one stop each under the faction it belongs to (the owner's scoring strip). */
+export function viewerTanks(): ScoreStop[] {
+  return modernIds().flatMap(factionId => {
+    const own = new Set(artFactionByCatalogId(factionId)!.actors), faction = viewerFaction(factionId)!;
+    return faction.units.filter(u => own.has(u.id) && u.category === "vehicle" && u.art && /\btank\b/i.test(`${u.name} ${u.role}`))
+      .map(u => ({ id: u.id, name: u.name, faction: factionId, factionName: faction.name, cameo: u.cameo }));
   });
 }
 

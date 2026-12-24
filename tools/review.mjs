@@ -4,6 +4,7 @@
 //
 //   node tools/review.mjs add <folder> [--only id,id]         the clips named by <folder>/clips.json
 //   node tools/review.mjs feedback [--front battles] [--json] open notes with each clip's facts, time, transcript
+//   node tools/review.mjs units [<actor>] [--json]            the owner's 1 to 10 scores and notes from the Faction viewer
 //   node tools/review.mjs audio <clip> <note> [--out <file>]  a voice note's audio
 //   node tools/review.mjs files <clip> <note> [--out <folder>] a note's pictures (a frame the owner circled, a screenshot) and videos
 //   node tools/review.mjs transcript <clip> <note> --text ".." store a transcript made locally (Whisper)
@@ -96,11 +97,11 @@ function fromValue(v) {
 const fromFields = (f) => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, fromValue(v)]));
 const docOf = (d) => ({ id: d.name.split("/").pop(), ...fromFields(d.fields ?? {}) });
 
-async function list(collection) {
+async function list(collection, missing = false) {
   const out = [];
   let pageToken = "";
   do {
-    const page = await call("GET", `/${collection}?pageSize=300${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`);
+    const page = await call("GET", `/${collection}?pageSize=300${missing ? "&showMissing=true" : ""}${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`);
     out.push(...(page?.documents ?? []).map(docOf));
     pageToken = page?.nextPageToken ?? "";
   } while (pageToken);
@@ -321,6 +322,29 @@ if (verb === "add") {
       for (const i of c.dismissed ?? []) if (c.suspects?.[i]) console.log(`  ○ ${clock(c.suspects[i].t)}  the owner says this suspect is fine: ${JSON.stringify(c.suspects[i].text)}`);
     }
   }
+} else if (verb === "units") {
+  // The owner's scores and notes from the Faction viewer (lib/unit-score.ts): notes under unit-<actor>, which has no
+  // clip document of its own, so Firestore lists it only as a missing document.
+  const only = positional[0]?.toLowerCase().replace(/^unit-/, "");
+  const ids = (await list("reviewClips", true)).map((c) => c.id).filter((id) => id.startsWith("unit-") && (!only || id === `unit-${only}`));
+  const units = await Promise.all(ids.map(async (id) => {
+    const notes = (await list(`reviewClips/${id}/notes`)).sort((a, b) => b.created - a.created);
+    const score = (n) => (n.said === "typed" ? /^Score (10|[1-9])\/10$/.exec(n.text)?.[1] : null);
+    return { id, unit: id.slice(5), score: Number(notes.map(score).find(Boolean)) || null, notes: notes.filter((n) => !score(n)) };
+  }));
+  units.sort((a, b) => (a.score ?? 11) - (b.score ?? 11) || a.unit.localeCompare(b.unit));
+  if (flag("json")) console.log(JSON.stringify(units, null, 2));
+  else {
+    console.log(`${units.filter((u) => u.score).length} unit(s) scored, ${units.reduce((s, u) => s + u.notes.length, 0)} note(s)${emulator ? " (local preview)" : ""}, lowest score first`);
+    for (const u of units) {
+      console.log(`\n${u.unit}  ${u.score ? `${u.score}/10` : "not scored"}`);
+      for (const n of u.notes) {
+        console.log(`  ● [${n.said === "voice" ? `voice ${clock(n.audio?.seconds ?? 0)}, transcript: ${n.transcript}` : "typed"}]  note ${n.id}  ${n.state}`);
+        console.log(`      ${n.text ? JSON.stringify(n.text) : "(no transcript yet: fetch the audio, transcribe it, store it with `transcript`)"}`);
+        if (n.audio) console.log(`      audio: node tools/review.mjs audio ${u.id} ${n.id}${emulator ? " --emulator" : ""}`);
+      }
+    }
+  }
 } else if (verb === "audio") {
   const [clipId, noteId] = positional;
   if (!clipId || !noteId) die("usage: node tools/review.mjs audio <clip> <note> [--out <file>]");
@@ -452,5 +476,5 @@ if (verb === "add") {
     console.log(`${clipId}: removed (its files stay where they were uploaded)`);
   }
 } else {
-  die("usage: node tools/review.mjs add|feedback|audio|files|transcript|fixed|stutter|status|remove|move ...   (docs/review-inbox.md)");
+  die("usage: node tools/review.mjs add|feedback|units|audio|files|transcript|fixed|stutter|status|remove|move ...   (docs/review-inbox.md)");
 }

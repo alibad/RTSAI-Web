@@ -3,9 +3,9 @@
  "generatedBy": "scripts/sync-mod-art.mjs",
  "mod": {
   "repo": "alibad/RTSAI-Mod",
-  "commit": "8c19af63b777e1b60de154ef7c0d103ab87d5dfc",
+  "commit": "9974aa82c1dc0baa393914d77b6d77f70e3e2d3e",
   "provenanceGeneratedBy": "tools/art-provenance.py",
-  "provenanceSha256": "278480fc68aebe11159093306b0abedce60919a753025516f49f42b052df4069",
+  "provenanceSha256": "9b7360b2687af871bed76f86dab2dc6d7cf820696412e7129b137b61a6d206fd",
   "commercialRa2Data": "None found. Every unit sprite and cameo is a render of the project's own 3D model (a GLB generated locally from the project's concept picture, or a Concept Forge model authored in code), installed from a committed RTSAI-Art candidate with the same bytes; original RA2 files were read only locally to measure target statistics, never as input pixels; the flags are drawn from code. See docs/art-provenance.md.",
   "levantBinding": {
    "generatedBy": "scripts/bind-levant-provenance.mjs",
@@ -40178,8 +40178,8 @@
       "shadowStart": -1,
       "offset": [
        1.5,
-       -2.5,
-       24
+       -0.5,
+       29
       ],
       "frames": null,
       "reverses": false,
@@ -40204,8 +40204,8 @@
       "shadowStart": -1,
       "offset": [
        1.5,
-       -2.5,
-       24
+       -0.5,
+       29
       ],
       "frames": null,
       "reverses": false,
@@ -40229,7 +40229,7 @@
       "offset": [
        0,
        -3,
-       26
+       30
       ],
       "frames": null,
       "reverses": false,
@@ -40271,9 +40271,9 @@
      "sequence": "turret",
      "name": "primary",
      "offset": [
-      -104,
+      -45,
       0,
-      420
+      528
      ],
      "initialFacing": 0
     },
@@ -42340,192 +42340,235 @@
    "buildPaletteOrder": 21,
    "cost": 250,
    "cameo": {
-    "sequence": "icon",
-    "file": "icons/r2m1a2s.png",
+    "sequence": "phantom-icon",
+    "file": "icons/r2dirphantom.png",
     "external": null
    },
-   "render": "voxel",
-   "voxel": {
-    "image": "mtnk",
-    "scale": 11.7,
-    "lightPitch": 150,
-    "lightYaw": 800,
-    "ambient": [
-     -0.5,
-     -0.5,
-     -0.5
+   "render": "sprite",
+   "voxel": null,
+   "sprite": {
+    "image": "r2dirphantom",
+    "palette": "forge-directorateplayer",
+    "shp": null,
+    "sequences": [
+     {
+      "name": "mindcontrol",
+      "file": null,
+      "external": {
+       "ref": "yuricntl.shp",
+       "reason": "RA2 game data (mounted from the player's installed RA2 content)"
+      },
+      "start": 0,
+      "length": "*",
+      "stride": 0,
+      "facings": 1,
+      "reverseFacings": false,
+      "useClassicFacings": false,
+      "transpose": false,
+      "tick": 40,
+      "zOffset": 0,
+      "shadowStart": -1,
+      "offset": [
+       0,
+       -24,
+       24
+      ],
+      "frames": null,
+      "reverses": false,
+      "usedBy": [
+       "WithIdleOverlay@mindcontrol"
+      ],
+      "inherited": true
+     },
+     {
+      "name": "muzzle",
+      "file": null,
+      "external": {
+       "ref": "gunfire.shp",
+       "reason": "RA2 game data (mounted from the player's installed RA2 content)"
+      },
+      "start": 0,
+      "length": "*",
+      "stride": 0,
+      "facings": 1,
+      "reverseFacings": false,
+      "useClassicFacings": false,
+      "transpose": false,
+      "tick": 40,
+      "zOffset": 0,
+      "shadowStart": -1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "frames": null,
+      "reverses": false,
+      "usedBy": [],
+      "inherited": true
+     },
+     {
+      "name": "muzzle-2",
+      "file": null,
+      "external": {
+       "ref": "vtmuzzle.shp",
+       "reason": "RA2 game data (mounted from the player's installed RA2 content)"
+      },
+      "start": 0,
+      "length": "*",
+      "stride": 0,
+      "facings": 1,
+      "reverseFacings": false,
+      "useClassicFacings": false,
+      "transpose": false,
+      "tick": 40,
+      "zOffset": 0,
+      "shadowStart": -1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "frames": null,
+      "reverses": false,
+      "usedBy": [],
+      "inherited": true
+     },
+     {
+      "name": "idle",
+      "file": "forge/r2dirphantom/hull.png",
+      "external": null,
+      "start": 0,
+      "length": 1,
+      "stride": 3,
+      "facings": 32,
+      "reverseFacings": false,
+      "useClassicFacings": false,
+      "transpose": false,
+      "tick": 200,
+      "zOffset": 0,
+      "shadowStart": -1,
+      "offset": [
+       1.5,
+       -0.5,
+       25
+      ],
+      "frames": null,
+      "reverses": false,
+      "usedBy": [
+       "WithFacingSpriteBody"
+      ],
+      "inherited": false
+     },
+     {
+      "name": "move",
+      "file": "forge/r2dirphantom/hull.png",
+      "external": null,
+      "start": 0,
+      "length": 3,
+      "stride": 3,
+      "facings": 32,
+      "reverseFacings": false,
+      "useClassicFacings": false,
+      "transpose": false,
+      "tick": 90,
+      "zOffset": 0,
+      "shadowStart": -1,
+      "offset": [
+       1.5,
+       -0.5,
+       25
+      ],
+      "frames": null,
+      "reverses": false,
+      "usedBy": [],
+      "inherited": false
+     },
+     {
+      "name": "turret",
+      "file": "forge/r2dirphantom/turret.png",
+      "external": null,
+      "start": 0,
+      "length": 1,
+      "stride": 4,
+      "facings": 32,
+      "reverseFacings": false,
+      "useClassicFacings": false,
+      "transpose": false,
+      "tick": 200,
+      "zOffset": 0,
+      "shadowStart": -1,
+      "offset": [
+       0,
+       -2.5,
+       26
+      ],
+      "frames": null,
+      "reverses": false,
+      "usedBy": [
+       "WithSpriteTurret"
+      ],
+      "inherited": false
+     },
+     {
+      "name": "icon",
+      "file": "icons/r2dirphantom.png",
+      "external": null,
+      "start": 0,
+      "length": 1,
+      "stride": 1,
+      "facings": 1,
+      "reverseFacings": false,
+      "useClassicFacings": false,
+      "transpose": false,
+      "tick": 40,
+      "zOffset": 0,
+      "shadowStart": -1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "frames": null,
+      "reverses": false,
+      "usedBy": [],
+      "inherited": false
+     }
     ],
-    "diffuse": [
-     1.4,
-     1.4,
-     1.4
-    ],
-    "palette": "player",
-    "normals": {
-     "palette": "normals",
-     "type": "RedAlert2"
-    },
-    "shadowPalette": "shadow",
-    "cameraPitch": 85,
     "quantizedFacings": 32,
-    "useClassicPerspectiveFudge": false,
-    "parts": [
+    "classicFacingBodyOrientation": false,
+    "turret": {
+     "sequence": "turret",
+     "name": "primary",
+     "offset": [
+      -37,
+      0,
+      476
+     ],
+     "initialFacing": 0
+    },
+    "overlays": [
      {
-      "id": "WithVoxelBody",
-      "label": "body",
-      "trait": "WithVoxelBody",
-      "model": {
-       "sequence": "idle",
-       "vxl": null,
-       "hva": null,
-       "external": {
-        "ref": "gtnk.vxl",
-        "reason": "RA2 game data (mounted from the player's installed RA2 content)"
-       },
-       "sections": [],
-       "frames": 0,
-       "problems": []
-      },
+      "sequence": "mindcontrol",
+      "trait": "WithIdleOverlay@mindcontrol",
       "offset": [
        0,
        0,
        0
       ],
-      "showShadow": true,
-      "requiresCondition": "false",
-      "turret": null,
-      "barrel": null,
-      "tickRate": null
-     },
-     {
-      "id": "WithVoxelTurret",
-      "label": "turret",
-      "trait": "WithVoxelTurret",
-      "model": {
-       "sequence": "turret",
-       "vxl": null,
-       "hva": null,
-       "external": {
-        "ref": "gtnktur.vxl",
-        "reason": "RA2 game data (mounted from the player's installed RA2 content)"
-       },
-       "sections": [],
-       "frames": 0,
-       "problems": []
-      },
-      "offset": [
-       0,
-       0,
-       0
-      ],
-      "showShadow": true,
-      "requiresCondition": "false",
-      "turret": {
-       "name": "primary",
-       "offset": [
-        0,
-        0,
-        0
-       ],
-       "initialFacing": 0,
-       "turnSpeed": 20,
-       "realignDelay": 40
-      },
-      "barrel": null,
-      "tickRate": null
-     },
-     {
-      "id": "WithVoxelBarrel",
-      "label": "barrel",
-      "trait": "WithVoxelBarrel",
-      "model": {
-       "sequence": "barrel",
-       "vxl": null,
-       "hva": null,
-       "external": {
-        "ref": "gtnkbarl.vxl",
-        "reason": "RA2 game data (mounted from the player's installed RA2 content)"
-       },
-       "sections": [],
-       "frames": 0,
-       "problems": []
-      },
-      "offset": [
-       0,
-       0,
-       0
-      ],
-      "showShadow": true,
-      "requiresCondition": "false",
-      "turret": {
-       "name": "primary",
-       "offset": [
-        0,
-        0,
-        0
-       ],
-       "initialFacing": 0,
-       "turnSpeed": 20,
-       "realignDelay": 40
-      },
-      "barrel": {
-       "armament": "primary",
-       "localOffset": [
-        0,
-        0,
-        0
-       ],
-       "localOrientation": [
-        0,
-        0,
-        0
-       ],
-       "recoil": 0,
-       "recoilRecovery": 9
-      },
-      "tickRate": null
+      "requiresCondition": "controlled",
+      "mode": "loop"
      }
-    ],
-    "unusedSequences": [],
-    "armaments": [
-     {
-      "name": "primary",
-      "weapon": "105mm",
-      "turret": "primary",
-      "localOffset": [
-       [
-        832,
-        0,
-        512
-       ]
-      ],
-      "recoil": 0,
-      "recoilRecovery": 9,
-      "muzzleSequence": "muzzle"
-     },
-     {
-      "name": "primary",
-      "weapon": "105mmE",
-      "turret": "primary",
-      "localOffset": [
-       [
-        832,
-        0,
-        512
-       ]
-      ],
-      "recoil": 0,
-      "recoilRecovery": 9,
-      "muzzleSequence": "muzzle-2"
-     }
-    ],
-    "cruiseAltitude": null
+    ]
    },
-   "sprite": null,
    "files": [
-    "icons/r2m1a2s.png"
+    "forge/directorate.pal",
+    "forge/r2dirphantom/hull.png",
+    "forge/r2dirphantom/turret.png",
+    "icons/r2dirphantom.png"
    ],
    "definedIn": "mods/rtsai/modern-factions/directorate-roster.yaml",
+   "trueForm": true,
    "catalogUnitId": "dirphantom",
    "generator": []
   },
@@ -47419,6 +47462,54 @@
     "date": "2026-12-14"
    }
   },
+  "forge/r2dirphantom/hull.png": {
+   "url": "/art-lab/forge/r2dirphantom/hull.png",
+   "modPath": "mods/rtsai/modern-factions/forge/r2dirphantom/hull.png",
+   "bytes": 44957,
+   "sha256": "76529fe135c54ea88c1815c40201c2670a4a11ab549d9b45a180e308aa70ad8c",
+   "provenance": {
+    "sha256": "76529fe135c54ea88c1815c40201c2670a4a11ab549d9b45a180e308aa70ad8c",
+    "type": "Concept Forge sprite sheet (indexed PNG with FrameSize/FrameAmount chunks on the faction's forge palette)",
+    "origin": "rendered-from-procedural-model",
+    "generator": "concept-forge",
+    "geometry": {
+     "model": "RTSAI-Art tools/forge concept nf-od-phantom",
+     "forgeCommit": "d84d8519ac770731bdc07f80ed2c0cfec7b30dd0"
+    },
+    "source": {
+     "repo": "RTSAI-Art (local)",
+     "path": "units/r2dirphantom/candidates/forge-v1/hull.png",
+     "commit": "13eeba5c25e34017d777a7cf40880c3e3634c690",
+     "date": "2026-12-24"
+    },
+    "tool": "Concept Forge (RTSAI-Art tools/forge/forge_newfive.py, forge_tanks.py): a procedural parametric model authored in Python, rendered in Blender Cycles (CPU)",
+    "date": "2026-12-24"
+   }
+  },
+  "forge/r2dirphantom/turret.png": {
+   "url": "/art-lab/forge/r2dirphantom/turret.png",
+   "modPath": "mods/rtsai/modern-factions/forge/r2dirphantom/turret.png",
+   "bytes": 23387,
+   "sha256": "0d4569ff47cb4d00c4b8202b758d5e4253b1563b4d9d1bd27161a789bb22e950",
+   "provenance": {
+    "sha256": "0d4569ff47cb4d00c4b8202b758d5e4253b1563b4d9d1bd27161a789bb22e950",
+    "type": "Concept Forge sprite sheet (indexed PNG with FrameSize/FrameAmount chunks on the faction's forge palette)",
+    "origin": "rendered-from-procedural-model",
+    "generator": "concept-forge",
+    "geometry": {
+     "model": "RTSAI-Art tools/forge concept nf-od-phantom",
+     "forgeCommit": "d84d8519ac770731bdc07f80ed2c0cfec7b30dd0"
+    },
+    "source": {
+     "repo": "RTSAI-Art (local)",
+     "path": "units/r2dirphantom/candidates/forge-v1/turret.png",
+     "commit": "13eeba5c25e34017d777a7cf40880c3e3634c690",
+     "date": "2026-12-24"
+    },
+    "tool": "Concept Forge (RTSAI-Art tools/forge/forge_newfive.py, forge_tanks.py): a procedural parametric model authored in Python, rendered in Blender Cycles (CPU)",
+    "date": "2026-12-24"
+   }
+  },
   "forge/r2orfirefly/hull.png": {
    "url": "/art-lab/forge/r2orfirefly/hull.png",
    "modPath": "mods/rtsai/modern-factions/forge/r2orfirefly/hull.png",
@@ -47590,49 +47681,49 @@
   "forge/r2plk2/hull.png": {
    "url": "/art-lab/forge/r2plk2/hull.png",
    "modPath": "mods/rtsai/modern-factions/forge/r2plk2/hull.png",
-   "bytes": 51384,
-   "sha256": "c06b2961f329ec60eda95ba324b5e5360725129076511c7c97463d4974cc4a3e",
+   "bytes": 58666,
+   "sha256": "e09d1213e5845c8b93c00bb933def8fd8279f469e336db2e96a6987301f685eb",
    "provenance": {
-    "sha256": "c06b2961f329ec60eda95ba324b5e5360725129076511c7c97463d4974cc4a3e",
+    "sha256": "e09d1213e5845c8b93c00bb933def8fd8279f469e336db2e96a6987301f685eb",
     "type": "Concept Forge sprite sheet (indexed PNG with FrameSize/FrameAmount chunks on the faction's forge palette)",
     "origin": "rendered-from-procedural-model",
     "generator": "concept-forge",
     "geometry": {
      "model": "RTSAI-Art tools/forge concept nf-pl-k2",
-     "forgeCommit": "3ebe86436427c3c79c017ea18649815efdada3ef"
+     "forgeCommit": "d84d8519ac770731bdc07f80ed2c0cfec7b30dd0"
     },
     "source": {
      "repo": "RTSAI-Art (local)",
      "path": "units/r2plk2/candidates/forge-v1/hull.png",
-     "commit": "03756a0bdd14074bb9130bbb7ed9c4d60b928ef0",
-     "date": "2026-12-23"
+     "commit": "13eeba5c25e34017d777a7cf40880c3e3634c690",
+     "date": "2026-12-24"
     },
-    "tool": "Concept Forge (RTSAI-Art tools/forge/forge_newfive.py): a procedural parametric model authored in Python, rendered in Blender Cycles (CPU)",
-    "date": "2026-12-23"
+    "tool": "Concept Forge (RTSAI-Art tools/forge/forge_newfive.py, forge_tanks.py): a procedural parametric model authored in Python, rendered in Blender Cycles (CPU)",
+    "date": "2026-12-24"
    }
   },
   "forge/r2plk2/turret.png": {
    "url": "/art-lab/forge/r2plk2/turret.png",
    "modPath": "mods/rtsai/modern-factions/forge/r2plk2/turret.png",
-   "bytes": 21328,
-   "sha256": "0a74bbcd619db67a08c8e819ef912e9ffa178ce45af017c3f5b2a7fb7016706c",
+   "bytes": 33363,
+   "sha256": "c1455fb5a464298375135b50a39fc6c9c8f2c76552fd12770415ac2f518317dd",
    "provenance": {
-    "sha256": "0a74bbcd619db67a08c8e819ef912e9ffa178ce45af017c3f5b2a7fb7016706c",
+    "sha256": "c1455fb5a464298375135b50a39fc6c9c8f2c76552fd12770415ac2f518317dd",
     "type": "Concept Forge sprite sheet (indexed PNG with FrameSize/FrameAmount chunks on the faction's forge palette)",
     "origin": "rendered-from-procedural-model",
     "generator": "concept-forge",
     "geometry": {
      "model": "RTSAI-Art tools/forge concept nf-pl-k2",
-     "forgeCommit": "3ebe86436427c3c79c017ea18649815efdada3ef"
+     "forgeCommit": "d84d8519ac770731bdc07f80ed2c0cfec7b30dd0"
     },
     "source": {
      "repo": "RTSAI-Art (local)",
      "path": "units/r2plk2/candidates/forge-v1/turret.png",
-     "commit": "03756a0bdd14074bb9130bbb7ed9c4d60b928ef0",
-     "date": "2026-12-23"
+     "commit": "13eeba5c25e34017d777a7cf40880c3e3634c690",
+     "date": "2026-12-24"
     },
-    "tool": "Concept Forge (RTSAI-Art tools/forge/forge_newfive.py): a procedural parametric model authored in Python, rendered in Blender Cycles (CPU)",
-    "date": "2026-12-23"
+    "tool": "Concept Forge (RTSAI-Art tools/forge/forge_newfive.py, forge_tanks.py): a procedural parametric model authored in Python, rendered in Blender Cycles (CPU)",
+    "date": "2026-12-24"
    }
   },
   "forge/r2plsan/hull.png": {
@@ -48786,6 +48877,30 @@
     },
     "tool": "Concept Forge (RTSAI-Art tools/forge): a procedural parametric model authored in Python, rendered in Blender Cycles (CPU)",
     "date": "2026-12-14"
+   }
+  },
+  "icons/r2dirphantom.png": {
+   "url": "/art-lab/icons/r2dirphantom.png",
+   "modPath": "mods/rtsai/modern-factions/icons/r2dirphantom.png",
+   "bytes": 5502,
+   "sha256": "1b3407a5a08adec72f0fc33bb5ff472d017e49c19376a721c839cf75d853cedd",
+   "provenance": {
+    "sha256": "1b3407a5a08adec72f0fc33bb5ff472d017e49c19376a721c839cf75d853cedd",
+    "type": "build-palette cameo, 60x48 RGB PNG with a name bar (forge_views.py hero render)",
+    "origin": "rendered-from-procedural-model",
+    "generator": "concept-forge",
+    "geometry": {
+     "model": "RTSAI-Art tools/forge concept nf-od-phantom",
+     "forgeCommit": "d84d8519ac770731bdc07f80ed2c0cfec7b30dd0"
+    },
+    "source": {
+     "repo": "RTSAI-Art (local)",
+     "path": "units/r2dirphantom/candidates/forge-v1/cameo.png",
+     "commit": "13eeba5c25e34017d777a7cf40880c3e3634c690",
+     "date": "2026-12-24"
+    },
+    "tool": "Concept Forge (RTSAI-Art tools/forge/forge_newfive.py, forge_tanks.py): a procedural parametric model authored in Python, rendered in Blender Cycles (CPU)",
+    "date": "2026-12-24"
    }
   },
   "icons/r2dronecontrol.png": {
@@ -50696,25 +50811,25 @@
   "icons/r2plk2.png": {
    "url": "/art-lab/icons/r2plk2.png",
    "modPath": "mods/rtsai/modern-factions/icons/r2plk2.png",
-   "bytes": 4778,
-   "sha256": "f813f438167f7c3f5d77cfea752848f7b0d57cb59875aef06e96039781253b70",
+   "bytes": 5127,
+   "sha256": "690d6064408a737988ef904627d660121055207076008124e8287d78858bf7ef",
    "provenance": {
-    "sha256": "f813f438167f7c3f5d77cfea752848f7b0d57cb59875aef06e96039781253b70",
+    "sha256": "690d6064408a737988ef904627d660121055207076008124e8287d78858bf7ef",
     "type": "build-palette cameo, 60x48 RGB PNG with a name bar (forge_views.py hero render)",
     "origin": "rendered-from-procedural-model",
     "generator": "concept-forge",
     "geometry": {
      "model": "RTSAI-Art tools/forge concept nf-pl-k2",
-     "forgeCommit": "3ebe86436427c3c79c017ea18649815efdada3ef"
+     "forgeCommit": "d84d8519ac770731bdc07f80ed2c0cfec7b30dd0"
     },
     "source": {
      "repo": "RTSAI-Art (local)",
      "path": "units/r2plk2/candidates/forge-v1/cameo.png",
-     "commit": "066cdec37176a4a51dd0f5275852ed8654357017",
-     "date": "2026-12-23"
+     "commit": "13eeba5c25e34017d777a7cf40880c3e3634c690",
+     "date": "2026-12-24"
     },
-    "tool": "Concept Forge (RTSAI-Art tools/forge/forge_newfive.py): a procedural parametric model authored in Python, rendered in Blender Cycles (CPU)",
-    "date": "2026-12-23"
+    "tool": "Concept Forge (RTSAI-Art tools/forge/forge_newfive.py, forge_tanks.py): a procedural parametric model authored in Python, rendered in Blender Cycles (CPU)",
+    "date": "2026-12-24"
    }
   },
   "icons/r2plsan.png": {

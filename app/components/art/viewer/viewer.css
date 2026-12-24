@@ -252,3 +252,47 @@ body:has(.viewer) .feedback-launcher { backdrop-filter: none; box-shadow: none; 
 
 .viewer.has-hangar-preview{grid-template-rows:auto auto minmax(0,1fr)}
 body[data-local-viewer] .viewer{height:100dvh}
+
+/* The owner's score (UnitScore.tsx): ten buttons, voice and typed notes, and every tank with its score. */
+.unit-score { display: grid; gap: 12px; margin: 0 0 20px; padding: 14px; border-radius: 10px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.unit-score header { display: flex; align-items: baseline; justify-content: space-between; }
+.unit-score h3 { margin: 0; font-size: 14px; }
+.unit-score output { color: var(--muted); font-size: 13px; }
+.unit-score output b { color: var(--paper); font-size: 20px; }
+.unit-score button { cursor: pointer; }
+.unit-score button:disabled { cursor: default; opacity: 0.6; }
+.unit-score :is(button, a, textarea):focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.unit-score-scale { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+.unit-score-scale button { height: 40px; padding: 0; border: 0; border-radius: 6px; background: var(--raised); color: var(--paper); font: 600 13px/1 var(--font-mono); }
+.unit-score-scale button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--accent); }
+.unit-score-scale button[data-on] { background: color-mix(in srgb, var(--accent) 30%, var(--raised)); }
+.unit-score-scale button[aria-pressed="true"] { background: var(--accent); color: #14160f; }
+.unit-score-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.unit-score-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--raised); color: var(--paper); font-size: 14px; font-weight: 600; }
+.unit-score-actions .is-main { flex: 1; background: var(--paper); color: #14160f; }
+.unit-score-live { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 12px; }
+.unit-score-live .unit-score-actions { grid-column: 1 / -1; }
+.unit-score-live small { color: #ff9a80; font: 600 12px/1 var(--font-mono); }
+.unit-score-live p { margin: 4px 0 0; max-height: 80px; overflow-y: auto; font-size: 14px; line-height: 1.4; }
+.unit-score-meter { --level: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #ff7a5c; color: #1d0b06; box-shadow: 0 0 0 calc(2px + var(--level) * 10px) rgba(255, 122, 92, 0.3); }
+.unit-score-typed { display: grid; gap: 8px; }
+.unit-score-typed textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; resize: vertical; background: var(--ink); color: var(--paper); font: inherit; font-size: 16px; line-height: 1.4; }
+.unit-score-problem { margin: 0; color: #ffb09c; font-size: 13px; line-height: 1.45; }
+.unit-score-notes { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.unit-score-notes li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 6px 6px 8px; border-radius: 8px; background: var(--raised); }
+.unit-score-notes p { margin: 0; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+.unit-score-notes em { color: #ffb09c; font-style: normal; }
+.unit-score-play { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 10px; border: 0; border-radius: 999px; background: var(--accent); color: #14160f; font: 600 12px/1 var(--font-mono); }
+.unit-score-remove { display: grid; place-items: center; min-width: 34px; min-height: 34px; padding: 0 6px; border: 0; border-radius: 6px; background: none; color: var(--muted); font-size: 12px; }
+.unit-score-remove:hover, .unit-score-remove.is-sure { color: #ffb09c; }
+.unit-score-tanks { display: grid; gap: 8px; padding-top: 12px; box-shadow: inset 0 1px 0 var(--line); }
+.unit-score-tanks > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.unit-score-tanks small { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.unit-score-tanks > div a { padding: 6px 0; color: var(--paper); font-size: 13px; font-weight: 600; text-align: right; }
+.unit-score-tanks ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 8px 6px; margin: 0; padding: 0; list-style: none; }
+.unit-score-tanks li a { display: grid; justify-items: center; gap: 4px; padding: 3px 0 5px; border-radius: 6px; color: var(--muted); text-decoration: none; }
+.unit-score-tanks li a:hover { background: var(--raised); }
+.unit-score-tanks li a[aria-current] { background: var(--raised); box-shadow: inset 0 0 0 1px var(--accent); }
+.unit-score-tanks li img { width: 60px; height: 48px; image-rendering: pixelated; }
+.unit-score-tanks li b { font: 600 13px/1 var(--font-mono); }
+.unit-score-tanks li b[data-scored] { color: var(--paper); }

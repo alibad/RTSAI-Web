@@ -3735,23 +3735,23 @@
     "width": 480,
     "height": 384,
     "avif": {
-     "480": "/faction-art/units/r2plk2-480.f6d674b1ddf5.avif",
-     "240": "/faction-art/units/r2plk2-240.c90763d4c1dd.avif"
+     "480": "/faction-art/units/r2plk2-480.7427ddbf7e8e.avif",
+     "240": "/faction-art/units/r2plk2-240.790098c625c8.avif"
     },
     "webp": {
-     "480": "/faction-art/units/r2plk2-480.7a8f417dee09.webp",
-     "240": "/faction-art/units/r2plk2-240.9940a61f0e06.webp"
+     "480": "/faction-art/units/r2plk2-480.c2c34c9fb2b2.webp",
+     "240": "/faction-art/units/r2plk2-240.bced0cfa4f5c.webp"
     }
    },
    "cameo": {
-    "src": "/faction-art/cameos/r2plk2.f813f438167f.png",
+    "src": "/faction-art/cameos/r2plk2.690d6064408a.png",
     "width": 60,
     "height": 48
    },
    "sprite": {
-    "src": "/faction-art/sprites/r2plk2.f5bdc9df8bf4.webp",
-    "frameWidth": 80,
-    "frameHeight": 60,
+    "src": "/faction-art/sprites/r2plk2.0e5772565d1e.webp",
+    "frameWidth": 96,
+    "frameHeight": 70,
     "frames": 32,
     "frameMs": 70,
     "motion": "turntable"
@@ -3958,6 +3958,35 @@
     "frames": 8,
     "frameMs": 90,
     "motion": "run"
+   }
+  },
+  "r2dirphantom": {
+   "faction": "obsidian-directorate",
+   "category": "vehicle",
+   "render": {
+    "width": 480,
+    "height": 384,
+    "avif": {
+     "480": "/faction-art/units/r2dirphantom-480.0def9c72caa0.avif",
+     "240": "/faction-art/units/r2dirphantom-240.d5aef5915d5f.avif"
+    },
+    "webp": {
+     "480": "/faction-art/units/r2dirphantom-480.65165baa6fb3.webp",
+     "240": "/faction-art/units/r2dirphantom-240.a3086d17b20b.webp"
+    }
+   },
+   "cameo": {
+    "src": "/faction-art/cameos/r2dirphantom.1b3407a5a08a.png",
+    "width": 60,
+    "height": 48
+   },
+   "sprite": {
+    "src": "/faction-art/sprites/r2dirphantom.aafd5f1ec47c.webp",
+    "frameWidth": 84,
+    "frameHeight": 54,
+    "frames": 32,
+    "frameMs": 70,
+    "motion": "turntable"
    }
   },
   "r2dirjammer": {
@@ -4509,12 +4538,12 @@
    "width": 1440,
    "height": 560,
    "avif": {
-    "1440": "/faction-art/lineups/poland-1440.0ed7e6cbccf2.avif",
-    "720": "/faction-art/lineups/poland-720.9eb023feb84f.avif"
+    "1440": "/faction-art/lineups/poland-1440.2bc49f0a551c.avif",
+    "720": "/faction-art/lineups/poland-720.ceaffb98812f.avif"
    },
    "webp": {
-    "1440": "/faction-art/lineups/poland-1440.b34fd888f52e.webp",
-    "720": "/faction-art/lineups/poland-720.5520f1f7e9f7.webp"
+    "1440": "/faction-art/lineups/poland-1440.a78cd9ba914f.webp",
+    "720": "/faction-art/lineups/poland-720.4e878b864a0e.webp"
    }
   },
   "orchid-shield": {

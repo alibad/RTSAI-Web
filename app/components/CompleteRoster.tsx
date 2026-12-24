@@ -16,7 +16,7 @@ const roles = (actor: Actor) => actor.roles.slice(0, 2).map(r => r.replaceAll("-
 export function CompleteRoster({ faction, mode, catalogFactionId }: { faction: RosterFaction; mode: GameMode; catalogFactionId?: string }) {
   const actors = rosterActors(faction);
   const own = new Map(actors.map(a => [a.key, artActorFor(a, faction)]));
-  // A unit no other faction builds is this one's own even without a picture (the Phantom Tank, the strategic weapons).
+  // A unit no other faction builds is this one's own even without a picture (the strategic weapons).
   const elsewhere = new Set(rosterFactions(mode).filter(f => f.id !== faction.id).flatMap(f => f.actors));
   const shared = new Set(actors.filter(a => !own.get(a.key) && elsewhere.has(a.key)).map(a => a.key));
   const ownCount = actors.length - shared.size;

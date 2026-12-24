@@ -11,6 +11,8 @@ import { ViewerStage, type Opponent } from "./ViewerStage";
 import { EffectGlyph } from "./attack-icons";
 import { modeLabel } from "../../../../lib/weapon-demo";
 import { ViewerAdmin, type ShownVersion } from "./ViewerAdmin";
+import { UnitScore } from "./UnitScore";
+import type { ScoreStop } from "../../../../lib/unit-score";
 import { SoundDesk, SoundDeskToggle, type Audition } from "./SoundDesk";
 import { soundEngine } from "../review/sound";
 import { SoundControls } from "../review/SoundControls";
@@ -33,7 +35,7 @@ const hrefFor = (faction: string, unit: string | null) => (unit ? `/viewer/${fac
  * provenance. Shared original units, and the nine original countries' whole rosters, are drawn with Westwood's art from
  * the Faction Studio's published snapshot (with EA's notice). The admin build adds a tucked-away History per unit.
  */
-export function FactionViewer({ faction, factions, initial, marks, lineup, artFactionId }: {
+export function FactionViewer({ faction, factions, initial, marks, lineup, artFactionId, tanks }: {
   faction: ViewerFaction;
   factions: ViewerFactionLink[];
   initial: string | null;
@@ -43,6 +45,8 @@ export function FactionViewer({ faction, factions, initial, marks, lineup, artFa
   lineup: ReactNode;
   /** The art workspace's id for the faction (the Studio link in admin builds). */
   artFactionId: string;
+  /** The tanks across factions the owner scores one after another; without it (the local bundle) there is no scoring. */
+  tanks?: ScoreStop[];
 }) {
   const [selected, setSelected] = useState<string | null>(initial);
   const [frames] = useState(() => new FrameStore());
@@ -197,6 +201,7 @@ export function FactionViewer({ faction, factions, initial, marks, lineup, artFa
         </main>
 
         <aside className={`viewer-info${desk ? " is-desk" : ""}`} aria-label={unit ? `${unit.name} details` : `${faction.name} doctrine`}>
+          {tanks && !desk && <UnitScore unit={unit?.art ? { id: unit.id, name: unit.name } : null} tanks={tanks} />}
           {desk ? <SoundDesk faction={artFactionId} factionName={faction.name} unit={unit ? { id: unit.id, name: unit.name, weapons: unit.attack.map(w => w.id), modern: Boolean(unit.art) } : null} onAudition={setAudition} onFire={fireWeapon} />
             : infoUnit ? <UnitInfo unit={infoUnit} sounds={infoUnit === unit ? infoSounds : shownSounds(infoUnit, snapSounds, faction.effects)} /> : faction.original ? <CountryInfo faction={faction} link={link} withSounds={Boolean(snapSounds)} /> : <FactionInfo faction={faction} />}
           {ADMIN_BUILD && !desk && infoUnit?.art && <ViewerAdmin key={infoUnit.id} unit={infoUnit} factionId={artFactionId} factionName={faction.name} frames={frames} onShow={setShown} />}
@@ -298,6 +303,7 @@ function UnitInfo({ unit, sounds }: { unit: ViewerUnit; sounds: ShownGroup[] }) 
     <header className="viewer-info-head"><span className="eyebrow">{unit.role || groups.find(g => g[0] === unit.category)?.[1]}</span><h2>{unit.name}</h2>
       {unit.cost != null && <span className="viewer-cost">${unit.cost.toLocaleString("en")}</span>}</header>
     {unit.description && <p className="viewer-lead">{unit.description}</p>}
+    {unit.trueForm && <p className="viewer-note">Shown as its own side sees it. Enemies see a Battle Tank.</p>}
     {unit.look && <p className="viewer-note">Shown as enemies see it: disguised as an original tank, in Westwood’s original art. {EA_NOTICE}</p>}
     <Stats unit={unit} />
     {unit.attack.length > 0 ? <section className="viewer-block"><h3><Crosshair size={15} aria-hidden="true" />Weapons</h3><ul className="viewer-weapons">

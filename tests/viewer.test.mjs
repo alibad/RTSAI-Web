@@ -127,7 +127,7 @@ test("the faction bar offers all twenty-two factions at once: the modern ones by
   assert.doesNotMatch(css, /\.viewer-factions\{[^}]*overflow-x:auto/);
 });
 
-test("the newer factions: their own units from the forge sheets, borrowed ones marked, and the Phantom Tank's disguise", async () => {
+test("the newer factions: their own units from the forge sheets, borrowed ones marked, and the Phantom Tank as its own side sees it", async () => {
   const data = html => html.replace(/\\"/g, '"').replace(/<!-- -->/g, "");
   const k2 = data(await (await render("/viewer/poland/r2plk2")).text());
   assert.match(k2, /\/art-lab\/forge\/r2plk2\/turret\.png/, "the K2 is drawn from the game's own sheets");
@@ -136,8 +136,8 @@ test("the newer factions: their own units from the forge sheets, borrowed ones m
   assert.match(russia, /Avalanche Howitzer/);
   assert.match(russia, /Shared · Precision armor/, "China's units in Russia's tree are shown as shared");
   const phantom = data(await (await render("/viewer/obsidian-directorate/r2dirphantom")).text());
-  assert.match(phantom, /"look":"mtnk"/, "the Phantom Tank wears an original tank's look");
-  assert.match(phantom, /Shown as enemies see it/);
+  assert.match(phantom, /\/art-lab\/forge\/r2dirphantom\/turret\.png/, "the Phantom Tank is drawn from its own sheets");
+  assert.match(phantom, /Shown as its own side sees it\. Enemies see a Battle Tank\./);
   assert.match(await (await render("/factions/ukraine?mode=ra2")).text(), /href="\/viewer\/ukraine/);
   assert.match(await (await render("/units/dirphantom?mode=ra2")).text(), /href="\/viewer\/obsidian-directorate\/r2dirphantom"/);
 });

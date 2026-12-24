@@ -5,7 +5,7 @@ import { FactionFlag, LineupImage } from "../components/FactionVisuals";
 import { flagSrc } from "../../lib/faction-art";
 import { FactionViewer } from "../components/art/viewer/FactionViewer";
 import { artFactionByCatalogId } from "../../lib/art-lab/manifest";
-import { viewerFaction, viewerFactionLinks } from "../../lib/viewer";
+import { viewerFaction, viewerFactionLinks, viewerTanks } from "../../lib/viewer";
 import "../factions/factions.css";
 
 /** Server half of /viewer/<catalogFactionId>[/<actorId>]: the faction's data and its server-drawn marks. */
@@ -26,7 +26,7 @@ export function ViewerPage({ factionId, actorId }: { factionId: string; actorId:
   return <>
     <SiteHeader />
     <main id="main-content" className="viewer-page">
-      <FactionViewer faction={faction} factions={factions} initial={actorId} marks={marks} artFactionId={artFactionByCatalogId(factionId)?.id ?? factionId}
+      <FactionViewer faction={faction} factions={factions} initial={actorId} marks={marks} tanks={viewerTanks()} artFactionId={artFactionByCatalogId(factionId)?.id ?? factionId}
         lineup={faction.original
           // An original country has no lineup render: its flag leads (a static, pre-sized SVG; next/image adds nothing).
           // eslint-disable-next-line @next/next/no-img-element

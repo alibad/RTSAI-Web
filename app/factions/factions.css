@@ -277,5 +277,5 @@
 .directory-stats li.is-addon { border-style: dashed; background: transparent; }
 .directory-stats li.is-addon b { color: #9da097; }
 
-/* A unit with no picture (the Phantom Tank wears another tank’s look) shows its faction’s mark, centred. */
+/* A unit with no picture shows its faction’s mark, centred. */
 .unit-hero-stage > .faction-emblem { position: absolute; inset: 0; margin: auto; }

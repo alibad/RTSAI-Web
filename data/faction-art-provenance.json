@@ -22,11 +22,11 @@
   },
   "forge factions": {
    "RTSAI-Art": {
-    "commit": "d84d8519ac770731bdc07f80ed2c0cfec7b30dd0",
+    "commit": "13eeba5c25e34017d777a7cf40880c3e3634c690",
     "branch": "main"
    },
    "RTSAI-Mod main": {
-    "commit": "8c19af63b777e1b60de154ef7c0d103ab87d5dfc",
+    "commit": "9974aa82c1dc0baa393914d77b6d77f70e3e2d3e",
     "branch": "main"
    }
   }
@@ -328,6 +328,21 @@
      "role": "installed cameo",
      "path": "RTSAI-Mod/mods/rtsai/modern-factions/icons/r2diroperative.png",
      "sha256": "0777ef186c6f329a67a63ba8d58c6b5bc6c805c8984a7ac88a264e6c6e7d623b"
+    }
+   ],
+   "method": "copied unchanged"
+  },
+  {
+   "path": "public/faction-art/cameos/r2dirphantom.1b3407a5a08a.png",
+   "bytes": 5502,
+   "sha256": "1b3407a5a08adec72f0fc33bb5ff472d017e49c19376a721c839cf75d853cedd",
+   "kind": "cameo",
+   "actor": "r2dirphantom",
+   "derivedFrom": [
+    {
+     "role": "installed cameo",
+     "path": "RTSAI-Mod/mods/rtsai/modern-factions/icons/r2dirphantom.png",
+     "sha256": "1b3407a5a08adec72f0fc33bb5ff472d017e49c19376a721c839cf75d853cedd"
     }
    ],
    "method": "copied unchanged"
@@ -1413,16 +1428,16 @@
    "method": "copied unchanged"
   },
   {
-   "path": "public/faction-art/cameos/r2plk2.f813f438167f.png",
-   "bytes": 4778,
-   "sha256": "f813f438167f7c3f5d77cfea752848f7b0d57cb59875aef06e96039781253b70",
+   "path": "public/faction-art/cameos/r2plk2.690d6064408a.png",
+   "bytes": 5127,
+   "sha256": "690d6064408a737988ef904627d660121055207076008124e8287d78858bf7ef",
    "kind": "cameo",
    "actor": "r2plk2",
    "derivedFrom": [
     {
      "role": "installed cameo",
      "path": "RTSAI-Mod/mods/rtsai/modern-factions/icons/r2plk2.png",
-     "sha256": "f813f438167f7c3f5d77cfea752848f7b0d57cb59875aef06e96039781253b70"
+     "sha256": "690d6064408a737988ef904627d660121055207076008124e8287d78858bf7ef"
     }
    ],
    "method": "copied unchanged"
@@ -3395,9 +3410,9 @@
    "method": "composited from the faction's unit renders, 720px wide, avif"
   },
   {
-   "path": "public/faction-art/lineups/poland-1440.0ed7e6cbccf2.avif",
-   "bytes": 54264,
-   "sha256": "0ed7e6cbccf2293ff9794c1ba596b3f2d8ea29011e58219b38103ac35f3a3b89",
+   "path": "public/faction-art/lineups/poland-1440.2bc49f0a551c.avif",
+   "bytes": 56691,
+   "sha256": "2bc49f0a551cedecfe819959a0e7934fa426b42347a74997c77ad274a1d01565",
    "kind": "faction lineup",
    "faction": "poland",
    "derivedFrom": [
@@ -3421,9 +3436,9 @@
    "method": "composited from the faction's unit renders, 1440px wide, avif"
   },
   {
-   "path": "public/faction-art/lineups/poland-1440.b34fd888f52e.webp",
-   "bytes": 74824,
-   "sha256": "b34fd888f52ebc902104466f55b89097a62c988ce3c86ffca0c8822914528705",
+   "path": "public/faction-art/lineups/poland-1440.a78cd9ba914f.webp",
+   "bytes": 79066,
+   "sha256": "a78cd9ba914f672c08e1d0a0da51e5c4a75644af22a59b0e565241e48ec8ff98",
    "kind": "faction lineup",
    "faction": "poland",
    "derivedFrom": [
@@ -3447,9 +3462,9 @@
    "method": "composited from the faction's unit renders, 1440px wide, webp"
   },
   {
-   "path": "public/faction-art/lineups/poland-720.5520f1f7e9f7.webp",
-   "bytes": 29856,
-   "sha256": "5520f1f7e9f7f3380445be02fabd5f2f855a4576c609c682641ed199e5492e09",
+   "path": "public/faction-art/lineups/poland-720.4e878b864a0e.webp",
+   "bytes": 31160,
+   "sha256": "4e878b864a0eb54306eb7948da1d70e19bd5aac185f6ee13d5b6b7efa40d5a40",
    "kind": "faction lineup",
    "faction": "poland",
    "derivedFrom": [
@@ -3473,9 +3488,9 @@
    "method": "composited from the faction's unit renders, 720px wide, webp"
   },
   {
-   "path": "public/faction-art/lineups/poland-720.9eb023feb84f.avif",
-   "bytes": 24738,
-   "sha256": "9eb023feb84ff14af8c6b4fa4f1f9bc5789fdeb531fb5e5b21cdadf21d5542b3",
+   "path": "public/faction-art/lineups/poland-720.ceaffb98812f.avif",
+   "bytes": 25544,
+   "sha256": "ceaffb98812f4eab6e8fb81569ccfac95e3a268fcda6f40c550c382238cb8853",
    "kind": "faction lineup",
    "faction": "poland",
    "derivedFrom": [
@@ -4720,7 +4735,7 @@
     {
      "role": "installed sprite data",
      "path": "RTSAI-Mod/mods/rtsai/modern-factions/directorate-sequences.yaml",
-     "sha256": "59595648d5789214de4a46260fa6684764776cf79ae1b3f3ce355b2ff39a7ffa"
+     "sha256": "4c77593bf96182342a0f5dfe50db9851d56cd26c65d15100fdfd28c90f4cba94"
     },
     {
      "role": "installed sprite data",
@@ -4750,7 +4765,7 @@
     {
      "role": "installed sprite data",
      "path": "RTSAI-Mod/mods/rtsai/modern-factions/directorate-sequences.yaml",
-     "sha256": "59595648d5789214de4a46260fa6684764776cf79ae1b3f3ce355b2ff39a7ffa"
+     "sha256": "4c77593bf96182342a0f5dfe50db9851d56cd26c65d15100fdfd28c90f4cba94"
     },
     {
      "role": "installed sprite data",
@@ -4775,7 +4790,7 @@
     {
      "role": "installed sprite data",
      "path": "RTSAI-Mod/mods/rtsai/modern-factions/directorate-sequences.yaml",
-     "sha256": "59595648d5789214de4a46260fa6684764776cf79ae1b3f3ce355b2ff39a7ffa"
+     "sha256": "4c77593bf96182342a0f5dfe50db9851d56cd26c65d15100fdfd28c90f4cba94"
     },
     {
      "role": "installed sprite data",
@@ -4805,7 +4820,7 @@
     {
      "role": "installed sprite data",
      "path": "RTSAI-Mod/mods/rtsai/modern-factions/directorate-sequences.yaml",
-     "sha256": "59595648d5789214de4a46260fa6684764776cf79ae1b3f3ce355b2ff39a7ffa"
+     "sha256": "4c77593bf96182342a0f5dfe50db9851d56cd26c65d15100fdfd28c90f4cba94"
     },
     {
      "role": "installed sprite data",
@@ -4819,6 +4834,36 @@
     }
    ],
    "method": "8 frames decoded from the installed forge sheets with player colour F21818, cropped to 24x38, lossless webp"
+  },
+  {
+   "path": "public/faction-art/sprites/r2dirphantom.aafd5f1ec47c.webp",
+   "bytes": 20278,
+   "sha256": "aafd5f1ec47c9264929408e1df7e838cbf64bf0c0a974ed15f6978c9a905e5b1",
+   "kind": "sprite strip (turntable)",
+   "actor": "r2dirphantom",
+   "derivedFrom": [
+    {
+     "role": "installed sprite data",
+     "path": "RTSAI-Mod/mods/rtsai/modern-factions/directorate-sequences.yaml",
+     "sha256": "4c77593bf96182342a0f5dfe50db9851d56cd26c65d15100fdfd28c90f4cba94"
+    },
+    {
+     "role": "installed sprite data",
+     "path": "RTSAI-Mod/mods/rtsai/modern-factions/forge/directorate.pal",
+     "sha256": "fb06c9b6a4f5ecab4176264cc3b6e4db62153240906e4f5222b02389f9c59e37"
+    },
+    {
+     "role": "installed sprite data",
+     "path": "RTSAI-Mod/mods/rtsai/modern-factions/forge/r2dirphantom/hull.png",
+     "sha256": "76529fe135c54ea88c1815c40201c2670a4a11ab549d9b45a180e308aa70ad8c"
+    },
+    {
+     "role": "installed sprite data",
+     "path": "RTSAI-Mod/mods/rtsai/modern-factions/forge/r2dirphantom/turret.png",
+     "sha256": "0d4569ff47cb4d00c4b8202b758d5e4253b1563b4d9d1bd27161a789bb22e950"
+    }
+   ],
+   "method": "32 frames decoded from the installed forge sheets with player colour F21818, cropped to 84x54, lossless webp"
   },
   {
    "path": "public/faction-art/sprites/r2dronecontrol.a2bc105b0d37.webp",
@@ -6885,7 +6930,7 @@
     {
      "role": "installed sprite data",
      "path": "RTSAI-Mod/mods/rtsai/modern-factions/poland-sequences.yaml",
-     "sha256": "320c8f37ab8690c32e9673bdd836deb9bcd74fb346b9b1abde8ce0de0263610e"
+     "sha256": "c5e38b108f6debf834065d7cedc6dc961b9c34c59d90d2552f5abd2002ee6f2c"
     },
     {
      "role": "installed sprite data",
@@ -6901,16 +6946,16 @@
    "method": "32 frames decoded from the installed forge sheets with player colour F21818, cropped to 74x60, lossless webp"
   },
   {
-   "path": "public/faction-art/sprites/r2plk2.f5bdc9df8bf4.webp",
-   "bytes": 20622,
-   "sha256": "f5bdc9df8bf45c625587988484b8ece6a90805cc96b113278574ca66f6a4c4bb",
+   "path": "public/faction-art/sprites/r2plk2.0e5772565d1e.webp",
+   "bytes": 26562,
+   "sha256": "0e5772565d1e09ca9aa2d97e7dd633f6ad1056c25314c24631c2ec1852f6181c",
    "kind": "sprite strip (turntable)",
    "actor": "r2plk2",
    "derivedFrom": [
     {
      "role": "installed sprite data",
      "path": "RTSAI-Mod/mods/rtsai/modern-factions/poland-sequences.yaml",
-     "sha256": "320c8f37ab8690c32e9673bdd836deb9bcd74fb346b9b1abde8ce0de0263610e"
+     "sha256": "c5e38b108f6debf834065d7cedc6dc961b9c34c59d90d2552f5abd2002ee6f2c"
     },
     {
      "role": "installed sprite data",
@@ -6920,15 +6965,15 @@
     {
      "role": "installed sprite data",
      "path": "RTSAI-Mod/mods/rtsai/modern-factions/forge/r2plk2/hull.png",
-     "sha256": "c06b2961f329ec60eda95ba324b5e5360725129076511c7c97463d4974cc4a3e"
+     "sha256": "e09d1213e5845c8b93c00bb933def8fd8279f469e336db2e96a6987301f685eb"
     },
     {
      "role": "installed sprite data",
      "path": "RTSAI-Mod/mods/rtsai/modern-factions/forge/r2plk2/turret.png",
-     "sha256": "0a74bbcd619db67a08c8e819ef912e9ffa178ce45af017c3f5b2a7fb7016706c"
+     "sha256": "c1455fb5a464298375135b50a39fc6c9c8f2c76552fd12770415ac2f518317dd"
     }
    ],
-   "method": "32 frames decoded from the installed forge sheets with player colour F21818, cropped to 80x60, lossless webp"
+   "method": "32 frames decoded from the installed forge sheets with player colour F21818, cropped to 96x70, lossless webp"
   },
   {
    "path": "public/faction-art/sprites/r2plsan.88d83188a885.webp",
@@ -6940,7 +6985,7 @@
     {
      "role": "installed sprite data",
      "path": "RTSAI-Mod/mods/rtsai/modern-factions/poland-sequences.yaml",
-     "sha256": "320c8f37ab8690c32e9673bdd836deb9bcd74fb346b9b1abde8ce0de0263610e"
+     "sha256": "c5e38b108f6debf834065d7cedc6dc961b9c34c59d90d2552f5abd2002ee6f2c"
     },
     {
      "role": "installed sprite data",
@@ -10326,6 +10371,66 @@
      "role": "960x768 Blender Cycles render (tools/forge/forge_site.py)",
      "path": "RTSAI-Art/units/r2diroperative/candidates/site-v1/render.png",
      "sha256": "fbb9a929e8fb70a62a34f34252f0c6f8a7e41f5bdd49dec5122e3c14c57eea73"
+    }
+   ],
+   "method": "shadow faded at the frame edge, resized to 480px wide, encoded webp"
+  },
+  {
+   "path": "public/faction-art/units/r2dirphantom-240.a3086d17b20b.webp",
+   "bytes": 6522,
+   "sha256": "a3086d17b20bf0ce1d73be7645fffb58df41ccabd98cc34c99e51b1b6bb8eafc",
+   "kind": "unit render",
+   "actor": "r2dirphantom",
+   "derivedFrom": [
+    {
+     "role": "960x768 Blender Cycles render (tools/forge/forge_site.py)",
+     "path": "RTSAI-Art/units/r2dirphantom/candidates/site-v1/render.png",
+     "sha256": "dad1fb068147bfeb4d3a5365650c5077ef3f58ab0d988c9196659fe19be437d3"
+    }
+   ],
+   "method": "shadow faded at the frame edge, resized to 240px wide, encoded webp"
+  },
+  {
+   "path": "public/faction-art/units/r2dirphantom-240.d5aef5915d5f.avif",
+   "bytes": 5913,
+   "sha256": "d5aef5915d5f4e104a1c79b0cc711cbdacccf9687ec5d767ab34063bdf4b9af1",
+   "kind": "unit render",
+   "actor": "r2dirphantom",
+   "derivedFrom": [
+    {
+     "role": "960x768 Blender Cycles render (tools/forge/forge_site.py)",
+     "path": "RTSAI-Art/units/r2dirphantom/candidates/site-v1/render.png",
+     "sha256": "dad1fb068147bfeb4d3a5365650c5077ef3f58ab0d988c9196659fe19be437d3"
+    }
+   ],
+   "method": "shadow faded at the frame edge, resized to 240px wide, encoded avif"
+  },
+  {
+   "path": "public/faction-art/units/r2dirphantom-480.0def9c72caa0.avif",
+   "bytes": 14522,
+   "sha256": "0def9c72caa0695002ca813979bb84c721bf9e9e36da80c6203fe4c429b66d3b",
+   "kind": "unit render",
+   "actor": "r2dirphantom",
+   "derivedFrom": [
+    {
+     "role": "960x768 Blender Cycles render (tools/forge/forge_site.py)",
+     "path": "RTSAI-Art/units/r2dirphantom/candidates/site-v1/render.png",
+     "sha256": "dad1fb068147bfeb4d3a5365650c5077ef3f58ab0d988c9196659fe19be437d3"
+    }
+   ],
+   "method": "shadow faded at the frame edge, resized to 480px wide, encoded avif"
+  },
+  {
+   "path": "public/faction-art/units/r2dirphantom-480.65165baa6fb3.webp",
+   "bytes": 18292,
+   "sha256": "65165baa6fb32cdcd5823ebb478b850258e4400f1f143af4c209b646edbbc1c7",
+   "kind": "unit render",
+   "actor": "r2dirphantom",
+   "derivedFrom": [
+    {
+     "role": "960x768 Blender Cycles render (tools/forge/forge_site.py)",
+     "path": "RTSAI-Art/units/r2dirphantom/candidates/site-v1/render.png",
+     "sha256": "dad1fb068147bfeb4d3a5365650c5077ef3f58ab0d988c9196659fe19be437d3"
     }
    ],
    "method": "shadow faded at the frame edge, resized to 480px wide, encoded webp"
@@ -17331,64 +17436,64 @@
    "method": "shadow faded at the frame edge, resized to 480px wide, encoded avif"
   },
   {
-   "path": "public/faction-art/units/r2plk2-240.9940a61f0e06.webp",
-   "bytes": 6706,
-   "sha256": "9940a61f0e0648fdc816dee6a2fbc7f7522e2e8860bcb13008ad2a9bf5e4630a",
+   "path": "public/faction-art/units/r2plk2-240.790098c625c8.avif",
+   "bytes": 6537,
+   "sha256": "790098c625c8ff8c1cbe4997258b3bdfca16b819eadcfcae4e738c9e0797c92c",
    "kind": "unit render",
    "actor": "r2plk2",
    "derivedFrom": [
     {
      "role": "960x768 Blender Cycles render (tools/forge/forge_site.py)",
      "path": "RTSAI-Art/units/r2plk2/candidates/site-v1/render.png",
-     "sha256": "ca0e24ba53a3353ff26d2b758d833cae4cfe2ddacfee7a5a62302df7f196125e"
-    }
-   ],
-   "method": "shadow faded at the frame edge, resized to 240px wide, encoded webp"
-  },
-  {
-   "path": "public/faction-art/units/r2plk2-240.c90763d4c1dd.avif",
-   "bytes": 5843,
-   "sha256": "c90763d4c1dd1d8efb12deb691d911792ce834e2f925ebb7c203c8debd18aede",
-   "kind": "unit render",
-   "actor": "r2plk2",
-   "derivedFrom": [
-    {
-     "role": "960x768 Blender Cycles render (tools/forge/forge_site.py)",
-     "path": "RTSAI-Art/units/r2plk2/candidates/site-v1/render.png",
-     "sha256": "ca0e24ba53a3353ff26d2b758d833cae4cfe2ddacfee7a5a62302df7f196125e"
+     "sha256": "81b6d7a7bcc399e41fcd21053e12fcd70563245b0731eb6e8e04de6df21f5d2a"
     }
    ],
    "method": "shadow faded at the frame edge, resized to 240px wide, encoded avif"
   },
   {
-   "path": "public/faction-art/units/r2plk2-480.7a8f417dee09.webp",
-   "bytes": 17098,
-   "sha256": "7a8f417dee09c7a37da4547f75625e409e54a090b1ee702c8cabad0639a0e7d9",
+   "path": "public/faction-art/units/r2plk2-240.bced0cfa4f5c.webp",
+   "bytes": 7604,
+   "sha256": "bced0cfa4f5c7e42bfbfbc921ae5cd41eecf1566b18d609df9cd97f58a7027f1",
    "kind": "unit render",
    "actor": "r2plk2",
    "derivedFrom": [
     {
      "role": "960x768 Blender Cycles render (tools/forge/forge_site.py)",
      "path": "RTSAI-Art/units/r2plk2/candidates/site-v1/render.png",
-     "sha256": "ca0e24ba53a3353ff26d2b758d833cae4cfe2ddacfee7a5a62302df7f196125e"
+     "sha256": "81b6d7a7bcc399e41fcd21053e12fcd70563245b0731eb6e8e04de6df21f5d2a"
     }
    ],
-   "method": "shadow faded at the frame edge, resized to 480px wide, encoded webp"
+   "method": "shadow faded at the frame edge, resized to 240px wide, encoded webp"
   },
   {
-   "path": "public/faction-art/units/r2plk2-480.f6d674b1ddf5.avif",
-   "bytes": 12565,
-   "sha256": "f6d674b1ddf52f0b9a719a9b4902c1eb76fce91ceeab4b1596b7405ef3b813f8",
+   "path": "public/faction-art/units/r2plk2-480.7427ddbf7e8e.avif",
+   "bytes": 14511,
+   "sha256": "7427ddbf7e8e8fec812047b9c016c7048890c61fc53cc5392abfcc3657ef71b4",
    "kind": "unit render",
    "actor": "r2plk2",
    "derivedFrom": [
     {
      "role": "960x768 Blender Cycles render (tools/forge/forge_site.py)",
      "path": "RTSAI-Art/units/r2plk2/candidates/site-v1/render.png",
-     "sha256": "ca0e24ba53a3353ff26d2b758d833cae4cfe2ddacfee7a5a62302df7f196125e"
+     "sha256": "81b6d7a7bcc399e41fcd21053e12fcd70563245b0731eb6e8e04de6df21f5d2a"
     }
    ],
    "method": "shadow faded at the frame edge, resized to 480px wide, encoded avif"
+  },
+  {
+   "path": "public/faction-art/units/r2plk2-480.c2c34c9fb2b2.webp",
+   "bytes": 20148,
+   "sha256": "c2c34c9fb2b2b7f02b1d5785430985c8a74d6f384a5e2c5e41a3e3d52d0a1dd5",
+   "kind": "unit render",
+   "actor": "r2plk2",
+   "derivedFrom": [
+    {
+     "role": "960x768 Blender Cycles render (tools/forge/forge_site.py)",
+     "path": "RTSAI-Art/units/r2plk2/candidates/site-v1/render.png",
+     "sha256": "81b6d7a7bcc399e41fcd21053e12fcd70563245b0731eb6e8e04de6df21f5d2a"
+    }
+   ],
+   "method": "shadow faded at the frame edge, resized to 480px wide, encoded webp"
   },
   {
    "path": "public/faction-art/units/r2plsan-240.c3fd74035e2f.webp",

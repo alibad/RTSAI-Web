@@ -28,8 +28,8 @@ test("manifest: thirteen factions, 150 buildable units, every one with a cameo a
     assert.equal(actor.factionId, faction.id);
     assert.ok(actor.name && actor.name !== id, `${id} has a display name from the mod's Fluent text`);
     assert.ok(actor.cameo.file, `${id} has a published cameo`);
-    // The Phantom Tank wears an original tank's look, so only its cameo is the project's.
-    if (id === "r2dirphantom") { assert.deepEqual(actor.files, [actor.cameo.file]); continue; }
+    // Enemies see a Battle Tank; what is published is the form its own side sees.
+    assert.equal(Boolean(actor.trueForm), id === "r2dirphantom");
     if (actor.render === "voxel") {
       assert.ok(actor.voxel!.parts.length > 0 && actor.voxel!.parts.every(p => p.model.vxl && p.model.hva), `${id} voxel parts are published`);
       assert.ok(actor.voxel!.parts.every(p => p.model.problems.length === 0), `${id} has consistent VXL/HVA files`);
