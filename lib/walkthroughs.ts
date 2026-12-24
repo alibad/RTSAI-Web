@@ -8,28 +8,29 @@ import { ADMIN_BUILD } from "./admin";
 /** Hangar Tours on the owner's Mac. The live guide always runs from there: it drives a local copy of the game. */
 export const HANGAR_TOURS = "http://127.0.0.1:3370";
 
-/** Where rtsai.net gets the films. Empty until the owner publishes them: the page then offers them from Hangar. */
-export const PUBLISHED_FILMS = "";
-
-/** The folder the films play from here, or null when this page cannot play them. */
-export const filmFolder = (published = PUBLISHED_FILMS, local = ADMIN_BUILD): string | null =>
-  local ? `${HANGAR_TOURS}/media/rts` : published || null;
+/**
+ * Where the films come from. The local app plays them straight from Hangar. rtsai.net asks its own route, which reads
+ * the private store (Hangar's publish.cjs fills it) for the signed-in owner only (app/api/walkthroughs/route.ts).
+ */
+export const filmFolder = (local = ADMIN_BUILD) => (local ? `${HANGAR_TOURS}/media/rts` : "/api/walkthroughs?file=");
 
 export type TourLanguage = "en" | "ar";
 export type Tour = { role: number; who: string; title: string; poster: number; chapters: string[] };
 
 export const TOURS: Tour[] = [
-  { role: 0, who: "Overview", title: "Pick a nation, follow the story, fight", poster: 0,
+  { role: 0, who: "Overview", title: "Pick a nation, follow the story, fight", poster: 5,
     chapters: ["Six new nations", "Your opponent", "Lines of Hope", "Lifeline Road", "Start the mission", "Your adviser"] },
   { role: 1, who: "Strategist", title: "Choose one of the new nations", poster: 0, chapters: ["Six new nations", "Your opponent"] },
-  { role: 2, who: "Campaign player", title: "Open Lifeline Road", poster: 3, chapters: ["Lines of Hope", "Lifeline Road"] },
-  { role: 3, who: "Commander", title: "Fight Lifeline Road with an adviser", poster: 5, chapters: ["Start the mission", "Your adviser"] },
+  { role: 2, who: "Campaign player", title: "Open Lifeline Road", poster: 2, chapters: ["Lines of Hope", "Lifeline Road"] },
+  { role: 3, who: "Commander", title: "Fight Lifeline Road with an adviser", poster: 4, chapters: ["Start the mission", "Your adviser"] },
 ];
 
-export const filmFiles = (folder: string, tour: Tour, language: TourLanguage) => ({
-  video: `${folder}/tour-${tour.role}-${language}.mp4`,
-  captions: `${folder}/tour-${tour.role}-${language}.vtt`,
-  poster: `${folder}/poster-${tour.poster}.jpg`,
+export const filmFiles = (tour: Tour, language: TourLanguage) => ({
+  video: `tour-${tour.role}-${language}.mp4`,
+  captions: `tour-${tour.role}-${language}.vtt`,
+  poster: `poster-${tour.poster}.jpg`,
 });
+/** The only names the route serves: this game's films, captions and posters, never another path in the store. */
+export const isFilmFile = (name: string) => /^(?:tour-\d-(?:en|ar)\.(?:mp4|vtt)|poster-\d{1,2}\.jpg)$/.test(name);
 export const liveGuide = (tour: Tour, language: TourLanguage, play: "live" | "film" = "live") =>
   `${HANGAR_TOURS}/open/rts?tour=${tour.role}&lang=${language}&play=${play}`;

@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { ExternalLink, Film, Hand, MonitorPlay } from "lucide-react";
-import { HANGAR_TOURS, TOURS, filmFiles, filmFolder, liveGuide, type TourLanguage } from "../../../lib/walkthroughs";
+import { HANGAR_TOURS, TOURS, liveGuide, type TourLanguage } from "../../../lib/walkthroughs";
+import { ADMIN_BUILD } from "../../../lib/admin";
+import { useFilm } from "./useFilm";
 import "./walkthroughs.css";
 
 /** The owner's walkthroughs of the game: watch the narrated film here, or open the live guide in the real game. */
@@ -11,8 +13,7 @@ export function Walkthroughs() {
   const [language, setLanguage] = useState<TourLanguage>("en");
   const [failed, setFailed] = useState("");
   const tour = TOURS[role];
-  const folder = filmFolder();
-  const film = folder ? filmFiles(folder, tour, language) : null;
+  const { key, links: film, loading } = useFilm(tour, language);
   return <main id="main-content" className="wt">
     <header>
       <div><span className="eyebrow">ADMIN · WALKTHROUGHS</span><h1>See the game, or take over</h1></div>
@@ -26,12 +27,13 @@ export function Walkthroughs() {
     <div className="wt-main">
       <section className="wt-film" aria-label="Film">
         <h2><Film size={16} aria-hidden="true" />Film</h2>
-        {film && failed !== film.video
-          ? <video key={film.video} controls playsInline preload="metadata" crossOrigin="anonymous" poster={film.poster} src={film.video} onError={() => setFailed(film.video)}>
+        {film && failed !== key
+          ? <video key={key} controls playsInline preload="metadata" crossOrigin="anonymous" poster={film.poster} src={film.video} onError={() => setFailed(key)}>
             <track kind="captions" src={film.captions} srcLang={language} label={language === "en" ? "English" : "العربية"} default />
           </video>
+          : loading ? <div className="wt-missing" role="status"><p>Loading the film…</p></div>
           : <div className="wt-missing" role="status">
-            <p>{film ? "The film did not load. Check that Hangar is running on this Mac." : "The film plays in Hangar, on your Mac."}</p>
+            <p>{ADMIN_BUILD ? "The film did not load. Check that Hangar is running on this Mac." : "The film did not load. Reload the page, or watch it on your Mac."}</p>
             <a href={liveGuide(tour, language, "film")} target="_blank" rel="noreferrer">Watch in Hangar <ExternalLink size={14} aria-hidden="true" /></a>
           </div>}
       </section>
