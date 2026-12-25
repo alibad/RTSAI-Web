@@ -17,6 +17,7 @@ import { Flag } from "./Chrome";
 import { composePoster } from "./poster";
 import { isFieldKey } from "./keys";
 import { stageItem, type ReviewUnit } from "./versions";
+import { useStudioDetails } from "./studio-details";
 
 type Decide = (action: ReviewAction, message: string) => Promise<boolean>;
 const groupOrder = ["infantry", "vehicle", "aircraft", "ship", "defense", "structure"];
@@ -122,6 +123,7 @@ export function ReviewBoard({ factions, factionId, onFaction, unitsFor, allUnits
   decide: Decide;
   onOpen: (unitId: string) => void;
 }) {
+  const details = useStudioDetails();
   const [focus, setFocus] = useState(0);
   const [note, setNote] = useState<string | null>(null);
   const [play, setPlay] = useState(false);
@@ -146,7 +148,7 @@ export function ReviewBoard({ factions, factionId, onFaction, unitsFor, allUnits
   const counts = boardCounts(tiles);
   const totals = useMemo(() => boardCounts(allUnits.map(u => boardTile(u.id, workspace.get(u.id), review?.[u.id], preview))), [allUnits, workspace, review, preview]);
   const perFaction = useMemo(() => new Map(factions.map(f => [f.id, boardCounts(unitsFor(f.id).map(u => boardTile(u.id, workspace.get(u.id), review?.[u.id], preview)))])), [factions, unitsFor, workspace, review, preview]);
-  const missing = missingAnimations(tiles.filter(t => t.candidate).map(t => ({ name: t.unit.name, actions: t.actions })));
+  const missing = missingAnimations(tiles.filter(t => t.candidate).map(t => ({ name: t.unit.name, id: t.unit.id, actions: t.actions })));
   const at = Math.min(focus, Math.max(0, tiles.length - 1));
 
   useEffect(() => { const id = setTimeout(() => { setFocus(Math.max(0, tiles.findIndex(isOpen))); setNote(null); }, 0); return () => clearTimeout(id); }, [factionId]); // eslint-disable-line react-hooks/exhaustive-deps -- reset per faction only
@@ -233,7 +235,7 @@ export function ReviewBoard({ factions, factionId, onFaction, unitsFor, allUnits
     return () => window.removeEventListener("keydown", onKey);
   }, [onOpen, enqueue]);
 
-  const name = factions.find(f => f.id === factionId)?.name ?? factionId;
+  const name = factions.find(f => f.id === factionId)?.name ?? factionId, here = { id: factionId, name };
   return (
     <div className="board">
       <header className="board-head">
@@ -252,10 +254,11 @@ export function ReviewBoard({ factions, factionId, onFaction, unitsFor, allUnits
       </header>
       <div className="board-summary">
         <h2>{name}</h2>
-        <span className="board-count"><b>{counts.decided}</b> of {counts.withModel} decided</span>
-        <span className="board-count"><b>{counts.inPreview}</b> of {counts.withModel} in the preview game</span>
-        {counts.withoutModel > 0 && <span className="board-count is-muted">{counts.withoutModel} without a new model yet</span>}
-        <span className="board-count is-muted">All factions: {totals.decided} of {totals.withModel} decided · {totals.inPreview} in preview</span>
+        <button type="button" className="board-count" onClick={() => details.tally("decided", { faction: here, of: "candidate" })}><b>{counts.decided}</b> of {counts.withModel} decided</button>
+        <button type="button" className="board-count" onClick={() => details.tally("inPreview", { faction: here, of: "candidate" })}><b>{counts.inPreview}</b> of {counts.withModel} in the preview game</button>
+        {counts.withoutModel > 0 && <button type="button" className="board-count is-muted" onClick={() => details.tally("candidate", { faction: here, missing: true })}>{counts.withoutModel} without a new model yet</button>}
+        <button type="button" className="board-count is-muted" onClick={() => details.tally("decided", { of: "candidate" })}>All factions: {totals.decided} of {totals.withModel} decided</button>
+        <button type="button" className="board-count is-muted" onClick={() => details.tally("inPreview", { of: "candidate" })}>{totals.inPreview} in preview</button>
         <span className="board-keys"><kbd>J</kbd><kbd>K</kbd> move · <kbd>U</kbd> use · <kbd>R</kbd> reject · <kbd>C</kbd> note · <kbd>Z</kbd> undo · <kbd>Enter</kbd> open</span>
       </div>
       <ol className="board-grid" ref={gridRef}>
@@ -263,7 +266,7 @@ export function ReviewBoard({ factions, factionId, onFaction, unitsFor, allUnits
           note={note === t.actor} onNote={text => void saveNote(text)} onCancelNote={() => setNote(null)} />)}
       </ol>
       {missing.length > 0 && <details className="board-missing"><summary>Missing animations · {missing.length} units</summary>
-        <ul>{missing.map(m => <li key={m.name}><b>{m.name}</b> no {m.missing.map(x => x.toLowerCase()).join(", ")}</li>)}</ul></details>}
+        <ul>{missing.map(m => <li key={m.id ?? m.name}><button type="button" className="board-count" onClick={() => m.id && onOpen(m.id)}>{m.name}</button> no {m.missing.map(x => x.toLowerCase()).join(", ")}</li>)}</ul></details>}
       {toast && <p className="lab-toast" role="status">{toast}</p>}
     </div>
   );

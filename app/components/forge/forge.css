@@ -93,13 +93,16 @@ body:has(.cf) { font-family: Arial, sans-serif; }   /* the pickers' lists open o
 .cf-idea { font-size: 16px; line-height: 1.4; color: #f3eedd; margin: 4px 0 12px; }
 .cf-desc { color: #c9c4b4; margin: 0 0 12px; }
 .cf-bars { display: grid; gap: 5px; margin: 0 0 8px; }
-.cf-bar { display: grid; grid-template-columns: 76px 1fr; align-items: center; font-size: 12px; color: var(--mute); text-transform: capitalize; }
+.cf-bar { padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; display: grid; grid-template-columns: 76px 1fr; align-items: center; font-size: 12px; color: var(--mute); text-transform: capitalize; }
 .cf-bar i { display: flex; gap: 3px; }
 .cf-bar b { width: 26px; height: 8px; border-radius: 2px; background: #2e322c; }
 .cf-bar b.on { background: var(--gold); }
 .cf-meta { color: var(--mute); font-size: 12px; margin: 0 0 8px; }
 .cf-weapons { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
-.cf-weapons li { display: grid; gap: 1px; font-size: 13px; background: var(--panel); border-radius: 7px; padding: 7px 10px; }
+.cf-weapons button { width: 100%; display: grid; gap: 1px; font: inherit; font-size: 13px; color: inherit; text-align: left; border: 0; background: var(--panel); border-radius: 7px; padding: 7px 10px; cursor: pointer; }
+.cf-weapons button:hover { background: color-mix(in oklab, var(--panel) 88%, white); }
+.cf-meta button { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 4px; }
+:is(.cf-meta button, .cf-bar):hover { color: var(--gold); }
 .cf-weapons span { color: var(--mute); font-size: 12px; }
 .cf-donors { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .cf-donors button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; background: var(--sand); border: 2px solid transparent; border-radius: 8px; padding: 2px 4px 6px;

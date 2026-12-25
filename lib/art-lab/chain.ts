@@ -210,30 +210,35 @@ export function decisionState(decision: SlotDecision | undefined, candidate: Can
 export type RosterCounts = { total: number; designs: number; models3d: number; gameModels: number; inPreview: number; decided: number;
   /** Of those in preview, how many the release (RTSAI-Mod main) already plays byte for byte. */
   released?: number };
+/** What one actor of the new roster has. */
+export type RosterState = { design: boolean; model3d: boolean; gameModel: boolean; candidate: boolean; inPreview: boolean; released: boolean; decided: boolean };
+/** Every actor's state, by the same rules as the review board. */
+export function rosterStates(actors: string[], workspaces: Map<string, UnitWorkspace>, library: ModelLibrary | null, preview: PreviewStatus | null, review: ReviewFile | undefined): Map<string, RosterState> {
+  const byActor = new Map((library?.actors ?? []).map(a => [a.actor, a]));
+  return new Map(actors.map(actor => {
+    const ws = workspaces.get(actor);
+    const fromGlb = nativeCandidates(ws).filter(c => fromModel(c, ws?.candidates));
+    const mesh = meshCandidate(ws, fromGlb[0] ?? null);
+    // The candidate under review is the newest GLB-made native one (else the newest native one); "in preview" means
+    // that candidate's exact bytes are installed (an icon alone is not a model in the preview), and "decided" means it
+    // is used, rejected, or "keep current" came after it.
+    const installed = preview?.actors[actor], candidate = reviewCandidate(ws, installed?.model);
+    const inPreview = Boolean(candidate && installed?.model === candidate.id);
+    const state = decisionState(review?.[actor]?.slots.model, candidate);
+    return [actor, {
+      design: Boolean(designFor(ws, mesh, fromGlb[0] ?? null)), model3d: glbOptions(byActor.get(actor), mesh).length > 0, gameModel: fromGlb.length > 0,
+      candidate: Boolean(candidate), inPreview, released: inPreview && Boolean(installed?.released), decided: state.kind === "use" || state.kind === "rejected" || state.kind === "keep",
+    }];
+  }));
+}
 /**
  * Per-actor counts over the new RA2 roster. An actor counts once per column whatever number of files, jobs or
  * routes it has; queued work and converted existing art never count as new coverage.
  */
 export function rosterCounts(actors: string[], workspaces: Map<string, UnitWorkspace>, library: ModelLibrary | null, preview: PreviewStatus | null, review: ReviewFile | undefined): RosterCounts {
-  const byActor = new Map((library?.actors ?? []).map(a => [a.actor, a]));
-  let designs = 0, models3d = 0, gameModels = 0, inPreview = 0, decided = 0, released = 0;
-  for (const actor of actors) {
-    const ws = workspaces.get(actor);
-    const natives = nativeCandidates(ws);
-    const fromGlb = natives.filter(c => fromModel(c, ws?.candidates));
-    const mesh = meshCandidate(ws, fromGlb[0] ?? null);
-    if (designFor(ws, mesh, fromGlb[0] ?? null)) designs++;
-    if (glbOptions(byActor.get(actor), mesh).length) models3d++;
-    if (fromGlb.length) gameModels++;
-    // The same rules as the review board: the candidate under review is the newest GLB-made native one (else the
-    // newest native one); "in preview" means that candidate's exact bytes are installed (an icon alone is not a
-    // model in the preview), and "decided" means it is used, rejected, or "keep current" came after it.
-    const candidate = reviewCandidate(ws, preview?.actors[actor]?.model);
-    if (candidate && preview?.actors[actor]?.model === candidate.id) { inPreview++; if (preview.actors[actor].released) released++; }
-    const state = decisionState(review?.[actor]?.slots.model, candidate);
-    if (state.kind === "use" || state.kind === "rejected" || state.kind === "keep") decided++;
-  }
-  return { total: actors.length, designs, models3d, gameModels, inPreview, decided, released };
+  const states = rosterStates(actors, workspaces, library, preview, review);
+  const count = (key: keyof RosterState) => actors.filter(a => states.get(a)![key]).length;
+  return { total: actors.length, designs: count("design"), models3d: count("model3d"), gameModels: count("gameModel"), inPreview: count("inPreview"), decided: count("decided"), released: count("released") };
 }
 
 export { hasViewableFiles };

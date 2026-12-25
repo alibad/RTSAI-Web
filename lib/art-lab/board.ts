@@ -51,8 +51,8 @@ export function boardCounts(tiles: BoardTile[]): BoardCounts {
 }
 
 /** Units whose new model lacks actions its kind needs, with the missing ones named. */
-export function missingAnimations(rows: { name: string; actions: ActionCheck[] }[]) {
-  return rows.map(r => ({ name: r.name, missing: r.actions.filter(a => !a.present).map(a => a.label) })).filter(r => r.missing.length);
+export function missingAnimations(rows: { name: string; id?: string; actions: ActionCheck[] }[]) {
+  return rows.map(r => ({ name: r.name, ...(r.id ? { id: r.id } : {}), missing: r.actions.filter(a => !a.present).map(a => a.label) })).filter(r => r.missing.length);
 }
 
 /** All factions' tiles from one state, for totals. */
