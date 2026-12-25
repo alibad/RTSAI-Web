@@ -132,14 +132,17 @@ service cloud.firestore {
     // within 30 minutes of the report. Nobody but an admin can read or list them (the site's /feedback/<id> viewer).
     match /feedbackReports/{reportId} {
       function report() { return get(/databases/$(database)/documents/feedbackReports/$(reportId)).data; }
+      // A signed-out visitor's anonymous account may file a report too (owner, 25 Dec 2026: feedback needs no sign-in);
+      // reading stays with the team.
+      function reporter() { return request.auth != null; }
       function writable() {
-        return member() && report().owner == request.auth.uid && request.time < report().created + duration.value(30, 'm');
+        return reporter() && report().owner == request.auth.uid && request.time < report().created + duration.value(30, 'm');
       }
       function chunkExists(fileId, index) {
         return exists(/databases/$(database)/documents/feedbackReports/$(reportId)/chunks/$(fileId + '_' + string(index)));
       }
       allow read: if admin();
-      allow create: if member()
+      allow create: if reporter()
         && reportId.matches('^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
         && request.resource.data.keys().hasOnly(['owner', 'created', 'source'])
         && request.resource.data.owner == request.auth.uid

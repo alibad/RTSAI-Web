@@ -11,10 +11,26 @@ import { recordDailyEvent } from "../../../lib/event-rollup";
 import { mailGroup, sendFirebaseEmail } from "../../../lib/firebase-mail";
 import { bearerToken, verifyFirebaseIdentity } from "../../../lib/firebase-token";
 import { createGitHubIssue, GitHubRequestError, isGitHubConfigured } from "../../../lib/github";
+import { waitUntil } from "@vercel/functions";
 
 // Files never pass through here: the reporter's browser stores them in Firestore first (feedbackReports/<id>, see
 // app/components/feedback/report-files.ts) and the request only names them; the issue links the team-only viewer.
 const maxBodyBytes = 64_000;
+
+/**
+ * Signed-out visitors send with a Firebase anonymous account (owner, 25 Dec 2026: no sign-in for feedback on the
+ * website). Against spam: Firebase limits new anonymous accounts per address, the rules keep a report's files to 30
+ * minutes and 10 MiB each, and each anonymous account may send a few reports in a short time (per server instance).
+ */
+const GUEST_LIMIT = 3, GUEST_WINDOW_MS = 10 * 60_000;
+const guestSends = new Map<string, number[]>();
+export function guestAllowed(uid: string, now = Date.now()) {
+  const recent = (guestSends.get(uid) ?? []).filter((t) => now - t < GUEST_WINDOW_MS);
+  if (guestSends.size > 5_000) guestSends.clear();
+  if (recent.length >= GUEST_LIMIT) { guestSends.set(uid, recent); return false; }
+  guestSends.set(uid, [...recent, now]);
+  return true;
+}
 
 export function createFeedbackHandler(dependencies: {
   verifyIdentity: typeof verifyFirebaseIdentity;
@@ -25,6 +41,12 @@ export function createFeedbackHandler(dependencies: {
   reportError: typeof console.error;
   /** Every delivered report counts as feedback_sent in its day's rollup (from the site and the game alike). */
   rollup?: typeof recordDailyEvent;
+  /**
+   * Keeps work going after the response (Vercel's waitUntil). With it, the team email of a report that already has its
+   * issue no longer holds up the reporter's receipt: a mail host that stops answering (20 Dec 2026) cost every player
+   * about 20 seconds. Without an issue the email is the only record, so it is still awaited.
+   */
+  background?: (task: Promise<unknown>) => void;
 }) {
 return async function handleFeedback(request: Request) {
   if (!isAllowedFeedbackOrigin(request)) return Response.json({ error: "Invalid request origin" }, { status: 403 });
@@ -33,6 +55,7 @@ return async function handleFeedback(request: Request) {
 
   const identity = await dependencies.verifyIdentity(request);
   if (!identity) return Response.json({ error: "Sign in required" }, { status: 401 });
+  if (identity.anonymous && !guestAllowed(identity.uid)) return Response.json({ error: "Too many reports in a short time. Please try again in a few minutes." }, { status: 429 });
 
   let input: unknown;
   try {
@@ -83,7 +106,7 @@ return async function handleFeedback(request: Request) {
     }
   }
 
-  let notificationQueued = false;
+  let notificationQueued = false, notificationScheduled = false;
   // Team alerts go to the team group (MAIL_GROUP), the archive of every event; the rules accept no other recipient.
   const administrator = dependencies.recipients()[0];
   if (administrator) {
@@ -96,17 +119,24 @@ return async function handleFeedback(request: Request) {
       submission: parsed.value,
       identity,
     });
-    try {
-      await dependencies.sendEmail({
-        to: administrator,
-        subject: `[RTS AI] ${parsed.value.category}: ${parsed.value.title}`,
-        html: email.html,
-        text: email.text,
-        idToken: bearerToken(request),
-      });
-      notificationQueued = true;
-    } catch (cause) {
-      dependencies.reportError("Firebase feedback notification failed", { issueNumber: issue?.number, cause: cause instanceof Error ? cause.message : "unknown" });
+    const notify = dependencies.sendEmail({
+      to: administrator,
+      subject: `[RTS AI] ${parsed.value.category}: ${parsed.value.title}`,
+      html: email.html,
+      text: email.text,
+      idToken: bearerToken(request),
+    });
+    const failed = (cause: unknown) => dependencies.reportError("Firebase feedback notification failed", { issueNumber: issue?.number, cause: cause instanceof Error ? cause.message : "unknown" });
+    if (issue && dependencies.background) {
+      dependencies.background(notify.catch(failed));
+      notificationScheduled = true;
+    } else {
+      try {
+        await notify;
+        notificationQueued = true;
+      } catch (cause) {
+        failed(cause);
+      }
     }
   }
 
@@ -129,6 +159,7 @@ return async function handleFeedback(request: Request) {
       issueUrl: issue?.html_url,
       receipt: issue ? `RTS-#${issue.number}` : receipt,
       notificationQueued,
+      ...(notificationScheduled ? { notificationScheduled } : {}),
     },
     { headers: { "Cache-Control": "no-store" } },
   );
@@ -143,4 +174,5 @@ export const POST = createFeedbackHandler({
   recipients: mailGroup,
   reportError: console.error,
   rollup: recordDailyEvent,
+  background: waitUntil,
 });

@@ -416,7 +416,7 @@ export function createFeedbackIssueBody(input: {
   /** The team-only viewer of this report's files (feedbackViewerUrl). */
   viewerUrl: string;
   submission: FeedbackSubmission;
-  identity: { uid: string; email: string | null; name: string | null };
+  identity: { uid: string; email: string | null; name: string | null; anonymous?: boolean };
 }) {
   const { receipt, receivedAt, pageUrl, viewerUrl, submission, identity } = input;
   let body = `**Page:** ${submission.pagePath ?? "/"}\n**URL:** ${pageUrl}\n\n## Feedback\n\n${submission.description}`;
@@ -436,7 +436,7 @@ export function createFeedbackIssueBody(input: {
   }
 
   const context = submission.context.map((entry) => `\n- ${entry.label}: ${entry.value}`).join("");
-  body += `\n\n## Context\n\n- Source: ${submission.source === "game" ? "Browser game" : "Website"}${context}\n- Category: ${submission.category}\n- Rating: ${submission.rating ? `${submission.rating}/5` : "Not provided"}\n- Submitted: ${receivedAt}\n- User: ${identity.name || "Not provided"}\n- Email: ${identity.email || "Not provided"}\n- Firebase UID: \`${identity.uid}\``;
+  body += `\n\n## Context\n\n- Source: ${submission.source === "game" ? "Browser game" : "Website"}${context}\n- Category: ${submission.category}\n- Rating: ${submission.rating ? `${submission.rating}/5` : "Not provided"}\n- Submitted: ${receivedAt}\n- User: ${identity.anonymous ? "Signed out (no account)" : identity.name || "Not provided"}\n- Email: ${identity.email || "Not provided"}\n- Firebase UID: \`${identity.uid}\``;
   if (submission.diagnostics.metadata) body += `\n\n## Browser metadata${jsonBlock(submission.diagnostics.metadata)}`;
   if (submission.diagnostics.console) body += `\n\n## Console diagnostics${jsonBlock(submission.diagnostics.console)}`;
   if (submission.diagnostics.network) body += `\n\n## Network diagnostics${jsonBlock(submission.diagnostics.network)}`;
@@ -452,12 +452,12 @@ export function createFeedbackEmail(input: {
   /** The team-only viewer of this report's files (feedbackViewerUrl). */
   viewerUrl?: string;
   submission: FeedbackSubmission;
-  identity: { uid: string; email: string | null; name: string | null };
+  identity: { uid: string; email: string | null; name: string | null; anonymous?: boolean };
 }) {
   const { receipt, issueNumber, issueUrl, receivedAt, viewerUrl, submission, identity } = input;
   const safeDescription = escapeHtml(submission.description).replace(/\n/g, "<br />");
   const safeTitle = escapeHtml(submission.title);
-  const sender = escapeHtml(identity.name || identity.email || "Signed-in player");
+  const sender = escapeHtml(identity.anonymous ? "Signed-out visitor" : identity.name || identity.email || "Signed-in player");
   const elements = submission.captures.filter((capture) => capture.elementInfo && capture.position);
   const captures = elements.length
     ? elements.map((capture) => `${capture.elementInfo} @ ${capture.position!.x},${capture.position!.y}`).join("\n")
@@ -468,7 +468,7 @@ export function createFeedbackEmail(input: {
     ? JSON.stringify(submission.diagnostics, null, 2)
     : "Not included";
   const context = submission.context.map((entry) => `\n${entry.label}: ${entry.value}`).join("");
-  const details = `Source: ${submission.source === "game" ? "Browser game" : "Website"}${context}\nCategory: ${submission.category}\nRating: ${submission.rating ?? "Not provided"}\nPage: ${submission.pagePath || "/"}\nUser: ${identity.name || identity.email || "Signed-in player"}\nFirebase UID: ${identity.uid}\nReceipt: ${receipt}\n\nSelected elements:\n${captures}\n\nFiles:\n${files}\n\nDiagnostics:\n${diagnostics}`;
+  const details = `Source: ${submission.source === "game" ? "Browser game" : "Website"}${context}\nCategory: ${submission.category}\nRating: ${submission.rating ?? "Not provided"}\nPage: ${submission.pagePath || "/"}\nUser: ${identity.anonymous ? "Signed-out visitor" : identity.name || identity.email || "Signed-in player"}\nFirebase UID: ${identity.uid}\nReceipt: ${receipt}\n\nSelected elements:\n${captures}\n\nFiles:\n${files}\n\nDiagnostics:\n${diagnostics}`;
   const fileLinks = stored.length && viewerUrl
     ? `<p style="margin:24px 0 0;font-size:14px;line-height:1.8"><a href="${escapeHtml(viewerUrl)}" style="color:#ef5b3f;font-weight:700">Open ${stored.length === 1 ? "the attached file" : `the ${stored.length} attached files`}</a> <span style="color:#b5b5aa">(${stored.map((item) => escapeHtml(item.label)).join(" · ")})</span></p>`
     : "";

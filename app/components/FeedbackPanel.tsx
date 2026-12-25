@@ -1,6 +1,7 @@
 "use client";
 
 import type { User } from "firebase/auth";
+import type { Firestore } from "firebase/firestore";
 import {
   Camera,
   Check,
@@ -27,7 +28,7 @@ import {
   getNetworkLogs,
   initDiagnostics,
 } from "../../lib/feedback/diagnostics";
-import { getFirebaseFirestore } from "../../lib/firebase-client";
+import { getFeedbackGuest, getFirebaseFirestore } from "../../lib/firebase-client";
 import { useFeedbackStore } from "../../lib/stores/feedback-store";
 import { DropZone, FileChips, RecordingBar, ShotStrip, usePastedFiles, VoicePlayer } from "./feedback/FeedbackMedia";
 import {
@@ -124,7 +125,7 @@ function FeedbackSettings({ onClose }: { onClose: () => void }) {
   );
 }
 
-export function FeedbackPanel({ user, openAuth }: { user: User | null; openAuth: (reason?: string) => void }) {
+export function FeedbackPanel({ user }: { user: User | null; openAuth?: (reason?: string) => void }) {
   const store = useFeedbackStore();
 
   // Speaking instead of typing, per field. Fills the box; attaches nothing.
@@ -155,7 +156,6 @@ export function FeedbackPanel({ user, openAuth }: { user: User | null; openAuth:
   const [capturing, setCapturing] = useState(false);
   // Media capability is a browser fact, read after mount so server and first client render agree.
   const [media, setMedia] = useState({ tab: false, voice: false, touch: false });
-  const awaitingAuth = useRef(false);
   const titleRef = useRef<HTMLInputElement>(null);
   const photoInput = useRef<HTMLInputElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -174,11 +174,6 @@ export function FeedbackPanel({ user, openAuth }: { user: User | null; openAuth:
   }, [store.isOpen, busy, settingsOpen, store, annotating]);
   // Focus the title when the dialog opens (not when the settings popover closes: focus returns to its button).
   useEffect(() => { if (store.isOpen) titleRef.current?.focus(); }, [store.isOpen]);
-  useEffect(() => {
-    if (!user || !awaitingAuth.current) return;
-    awaitingAuth.current = false;
-    store.open();
-  }, [user, store]);
   // Closing the dialog ends a recording in progress (the take is kept).
   useEffect(() => { if (!store.isOpen && voice.recording) voice.stop(); }, [store.isOpen, voice]);
   usePastedFiles(store.isOpen && !annotating && !success, (files) => addFiles(files));
@@ -192,12 +187,8 @@ export function FeedbackPanel({ user, openAuth }: { user: User | null; openAuth:
     launch();
   });
 
+  // No sign-in needed (owner, 25 Dec 2026): a signed-out visitor sends with a guest identity (getFeedbackGuest).
   function launch() {
-    if (!user) {
-      awaitingAuth.current = true;
-      openAuth("Sign in to send private feedback");
-      return;
-    }
     setError("");
     setSuccess(null);
     store.open();
@@ -267,14 +258,14 @@ export function FeedbackPanel({ user, openAuth }: { user: User | null; openAuth:
    * Stores whatever this draft hasn't stored yet in Firestore (feedbackReports/<id>, readable only by the team) and
    * returns the report id plus the payload parts that name the files. A draft without files writes nothing there.
    */
-  async function storeDraft(uid: string) {
+  async function storeDraft(uid: string, guestDb?: Firestore) {
     let state = useFeedbackStore.getState();
     const hasFiles = state.captures.some((capture) => capture.shot) || Boolean(state.voiceNote) || state.files.length > 0;
     // The rules take a report's files for 30 minutes; an older draft starts over with a new report.
     const stale = state.reportCreatedAt !== null && Date.now() - state.reportCreatedAt > FEEDBACK_REPORT_REUSE_MS;
     const reportId = !state.submissionId || stale ? state.startReport() : state.submissionId;
     if (hasFiles) {
-      const db = await getFirebaseFirestore();
+      const db = guestDb ?? await getFirebaseFirestore();
       if (!db) throw new Error("Files can't be sent right now. Remove them to send your note.");
       if (useFeedbackStore.getState().reportCreatedAt === null) {
         setProgress("Preparing…");
@@ -316,7 +307,7 @@ export function FeedbackPanel({ user, openAuth }: { user: User | null; openAuth:
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (!user || busy || voice.recording || store.description.trim().length < 10) return;
+    if (busy || voice.recording || store.description.trim().length < 10) return;
     setBusy(true);
     setError("");
     try {
@@ -324,8 +315,11 @@ export function FeedbackPanel({ user, openAuth }: { user: User | null; openAuth:
       const filteredConsole = store.consoleLevel === "all"
         ? consoleLogs
         : consoleLogs.filter((entry) => store.consoleLevel === "error" ? entry.level === "error" : entry.level === "warn" || entry.level === "error");
-      const token = await user.getIdToken();
-      const { reportId, ...files } = await storeDraft(user.uid);
+      const guest = user ? null : await getFeedbackGuest().catch(() => null);
+      const sender = user ?? guest?.user;
+      if (!sender) throw new Error("Feedback can't be sent right now. Check your connection and try again; your note is kept.");
+      const token = await sender.getIdToken();
+      const { reportId, ...files } = await storeDraft(sender.uid, guest?.db);
       setProgress("Saving…");
       const response = await fetch("/api/feedback", {
         method: "POST",
@@ -439,7 +433,7 @@ export function FeedbackPanel({ user, openAuth }: { user: User | null; openAuth:
                 <fieldset className="feedback-rating"><legend>How useful is RTS AI so far? <small>Optional</small></legend><div>{[1, 2, 3, 4, 5].map((value) => <button key={value} type="button" className={store.rating === value ? "is-active" : ""} aria-pressed={store.rating === value} onClick={() => store.setRating(store.rating === value ? null : value)}><Star size={13} fill={store.rating === value ? "currentColor" : "none"} /><b>{value}</b></button>)}</div></fieldset>
                 <label className="feedback-honeypot" aria-hidden="true">Company<input tabIndex={-1} autoComplete="off" value={company} onChange={(event) => setCompany(event.target.value)} /></label>
                 {error && <p className="feedback-error" role="alert">{error}</p>}
-                <div className="feedback-footer"><p><ShieldCheck size={14} /> Signed in as {user?.email || user?.displayName || "a verified user"}. Written feedback and diagnostics are never sent to Google Analytics.</p><button type="submit" disabled={busy || voice.recording || store.description.trim().length < 10}>{busy ? (progress || "Saving…") : <><Send size={15} /> Save privately</>}</button></div>
+                <div className="feedback-footer"><p><ShieldCheck size={14} /> {user ? <>Signed in as {user.email || user.displayName || "a verified user"}.</> : "No account needed."} Written feedback and diagnostics are never sent to Google Analytics.</p><button type="submit" disabled={busy || voice.recording || store.description.trim().length < 10}>{busy ? (progress || "Saving…") : <><Send size={15} /> Save privately</>}</button></div>
               </form>
             )}
           </section>

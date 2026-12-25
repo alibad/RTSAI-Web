@@ -14,9 +14,11 @@ test("feedback prefill: sets the title, keeps the panel closed, and asks the pan
   assert.equal(useFeedbackStore.getState().title.length, 120, "titles stay within the panel's limit");
 });
 
-test("the Feedback panel routes prefill requests through the same sign-in gate as its launcher", () => {
+test("the Feedback panel routes prefill requests through its launcher, which needs no sign-in", () => {
   const panel = readFileSync(new URL("../app/components/FeedbackPanel.tsx", import.meta.url), "utf8");
   const effect = panel.slice(panel.indexOf("const launchRequest"), panel.indexOf("function launch()"));
   assert.match(effect, /launch\(\);/);
-  assert.match(panel.slice(panel.indexOf("function launch()")), /if \(!user\) \{\s+awaitingAuth\.current = true;\s+openAuth\(/);
+  // Owner, 25 Dec 2026: feedback on the website needs no sign-in; a signed-out visitor sends as a guest.
+  assert.doesNotMatch(panel.slice(panel.indexOf("function launch()"), panel.indexOf("function launch()") + 300), /openAuth\(/);
+  assert.match(panel, /getFeedbackGuest\(\)/);
 });

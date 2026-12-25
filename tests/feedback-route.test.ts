@@ -19,6 +19,27 @@ function fixture(options: { issue?: boolean; mail?: boolean; auth?: boolean; lab
   return { calls, bodies, handle };
 }
 
+test("with an issue, the team email runs after the receipt and never holds it up", async () => {
+  const pending: Promise<unknown>[] = [];
+  let release = () => {};
+  const handle = createFeedbackHandler({
+    verifyIdentity: async () => ({ uid: "mock-user", email: "mock@example.test", name: "Mock" }),
+    issueConfigured: () => true,
+    createIssue: async () => ({ number: 42, htmlUrl: "https://example.test/private/42" }),
+    recipients: () => ["admin@example.test"],
+    // A mail host that never answers until released.
+    sendEmail: () => new Promise<string>((_, reject) => { release = () => reject(new Error("Connection timeout")); }),
+    reportError: () => undefined,
+    background: task => { pending.push(task); },
+  });
+  const response = await handle(request()), payload = await response.json();
+  assert.equal(response.status, 200); assert.equal(payload.receipt, "RTS-#42");
+  assert.equal(payload.notificationScheduled, true); assert.equal(payload.notificationQueued, false);
+  assert.equal(pending.length, 1);
+  release();
+  await pending[0]; // the failure is reported, never thrown
+});
+
 test("feedback issue success survives mail failure without claiming delivery or retry", async () => {
   const { handle, calls } = fixture({ mail: false });
   const response = await handle(request()), payload = await response.json();
@@ -74,4 +95,18 @@ test("delivered feedback, from the site or the game, counts in its day's rollup;
   assert.equal(rolled.length, 1, "a report that wasn't delivered isn't counted");
   const failing = await handle({}, async () => { throw new Error("function down"); })(request());
   assert.equal(failing.status, 200, "a failed rollup never fails the report");
+});
+
+test("a signed-out visitor's anonymous account may send a few reports, then waits", async () => {
+  const handle = createFeedbackHandler({
+    verifyIdentity: async () => ({ uid: "guest-uid", email: null, name: null, anonymous: true }),
+    issueConfigured: () => true,
+    createIssue: async (value) => { assert.match(value.body, /Signed out \(no account\)/); return { number: 9, htmlUrl: "https://example.test/private/9" }; },
+    recipients: () => [],
+    sendEmail: async () => "unused",
+    reportError: () => undefined,
+  });
+  for (let i = 0; i < 3; i++) assert.equal((await handle(request())).status, 200);
+  const limited = await handle(request());
+  assert.equal(limited.status, 429);
 });

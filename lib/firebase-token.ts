@@ -11,6 +11,8 @@ export type FirebaseIdentity = {
   name: string | null;
   /** Firebase has verified that the caller owns this email. Owner checks need it; absent means not verified. */
   emailVerified?: boolean;
+  /** A Firebase anonymous account: a signed-out visitor's feedback (lib/firebase-client getFeedbackGuest). */
+  anonymous?: boolean;
 };
 
 export async function verifyFirebaseIdentity(request: Request): Promise<FirebaseIdentity | null> {
@@ -32,6 +34,7 @@ export async function verifyFirebaseIdentity(request: Request): Promise<Firebase
       email: typeof payload.email === "string" && payload.email ? payload.email : null,
       name: typeof payload.name === "string" && payload.name ? payload.name : null,
       emailVerified: payload.email_verified === true,
+      anonymous: (payload.firebase as { sign_in_provider?: unknown } | undefined)?.sign_in_provider === "anonymous",
     };
   } catch {
     return null;
@@ -42,7 +45,7 @@ function emulatorIdentity(token: string): FirebaseIdentity | null {
   try {
     const payload = JSON.parse(Buffer.from(token.split(".")[1] ?? "", "base64url").toString("utf8")) as Record<string, unknown>;
     if (payload.aud !== firebaseProjectId || typeof payload.sub !== "string" || !payload.sub) return null;
-    return { uid: payload.sub, email: typeof payload.email === "string" ? payload.email : null, name: typeof payload.name === "string" ? payload.name : null, emailVerified: payload.email_verified === true };
+    return { uid: payload.sub, email: typeof payload.email === "string" ? payload.email : null, name: typeof payload.name === "string" ? payload.name : null, emailVerified: payload.email_verified === true, anonymous: (payload.firebase as { sign_in_provider?: unknown } | undefined)?.sign_in_provider === "anonymous" };
   } catch { return null; }
 }
 

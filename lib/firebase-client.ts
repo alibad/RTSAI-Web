@@ -1,5 +1,5 @@
 import { getApp, getApps, initializeApp, type FirebaseApp } from "firebase/app";
-import { connectAuthEmulator, getAuth, type Auth } from "firebase/auth";
+import { connectAuthEmulator, getAuth, signInAnonymously, type Auth, type User } from "firebase/auth";
 import type { Firestore } from "firebase/firestore";
 import {
   getAnalytics,
@@ -60,6 +60,30 @@ export function getFirebaseFirestore() {
     if (useEmulators) connectFirestoreEmulator(db, "127.0.0.1", 8085);
     return db;
   })();
+}
+
+let guestPromise: Promise<{ user: User; db: Firestore } | null> | null = null;
+
+/**
+ * A signed-out visitor's feedback identity: a Firebase anonymous account in its own app instance, so the site's sign-in
+ * state never changes (the header still says "Sign in"). Its token proves the report to /api/feedback, and its
+ * Firestore lets the report's files in (firestore.rules accept anonymous owners for feedbackReports only).
+ */
+export function getFeedbackGuest() {
+  return guestPromise ??= (async () => {
+    if (!firebaseIsConfigured) return null;
+    const { connectFirestoreEmulator, getFirestore } = await import("firebase/firestore");
+    const app = getApps().find((a) => a.name === "feedback-guest") ?? initializeApp(firebaseConfig, "feedback-guest");
+    const guestAuth = getAuth(app);
+    const db = getFirestore(app);
+    if (useEmulators) {
+      connectAuthEmulator(guestAuth, "http://127.0.0.1:9099", { disableWarnings: true });
+      connectFirestoreEmulator(db, "127.0.0.1", 8085);
+    }
+    await guestAuth.authStateReady();
+    const user = guestAuth.currentUser ?? (await signInAnonymously(guestAuth)).user;
+    return { user, db };
+  })().catch((cause) => { guestPromise = null; throw cause; });
 }
 
 /** Whether this deployment has Google Analytics at all. */
