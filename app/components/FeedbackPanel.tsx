@@ -197,6 +197,8 @@ export function FeedbackPanel({ user }: { user: User | null; openAuth?: (reason?
     if (opening) return;
     setError("");
     setSuccess(null);
+    // The dialog opens at once; the screenshot (drawn without the dialog) joins it when ready.
+    store.open();
     setOpening(true);
     try {
       const state = useFeedbackStore.getState();
@@ -209,7 +211,6 @@ export function FeedbackPanel({ user }: { user: User | null; openAuth?: (reason?
       }
     } catch { /* nothing to draw: the visitor can still take one */ }
     finally { setOpening(false); }
-    store.open();
   }
 
   function beginSelection() {

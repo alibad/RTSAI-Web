@@ -80,15 +80,53 @@ export function formatClock(seconds: number) {
  */
 export async function capturePage(): Promise<Blob> {
   const { domToBlob } = await import("modern-screenshot");
-  const width = innerWidth, height = innerHeight;
-  return domToBlob(document.body, {
-    width, height,
-    scale: Math.min(devicePixelRatio || 1, 1920 / width),
-    type: "image/jpeg", quality: 0.85, timeout: 4000,
-    backgroundColor: getComputedStyle(document.body).backgroundColor || "#0b1116",
-    style: { transform: `translate(${-scrollX}px, ${-scrollY}px)` },
-    filter: (node) => !(node instanceof Element) || node.id !== FEEDBACK_ROOT_ID,
-  });
+  const width = innerWidth, height = innerHeight, x = scrollX, y = scrollY;
+  // A picture element's chosen file (avif/webp from srcset) is what the copy must show: its <source>s and srcset
+  // would not load inside the drawing, and only the <img src> fallback would.
+  const marked: Element[] = [];
+  for (const img of Array.from(document.images)) {
+    if (img.currentSrc && img.closest("picture")) { img.dataset.fbSrc = img.currentSrc; marked.push(img); }
+  }
+  // Sticky bars (the site's header) stay where the visitor sees them, not where they sit in the page.
+  // Fixed ones already land in place: the drawing's own viewport is the visitor's.
+  for (const el of Array.from(document.body.querySelectorAll<HTMLElement>("*"))) {
+    if (getComputedStyle(el).position !== "sticky") continue;
+    const r = el.getBoundingClientRect();
+    if (r.bottom <= 0 || r.top >= height) continue;
+    // Kept in the flow (it takes room), moved by how far sticking carried it from its place in the page.
+    const was = el.style.position;
+    el.style.position = "static";
+    const natural = el.getBoundingClientRect().top;
+    el.style.position = was;
+    el.dataset.fbShift = String(r.top - natural);
+    marked.push(el);
+  }
+  try {
+    return await domToBlob(document.body, {
+      width, height,
+      scale: Math.min(devicePixelRatio || 1, 1920 / width),
+      type: "image/jpeg", quality: 0.85, timeout: 6000,
+      backgroundColor: getComputedStyle(document.body).backgroundColor || "#0b1116",
+      // The body moved up by the scroll: the part in view lands in the picture, and the body holds the pinned bars.
+      style: { transform: `translate(${-x}px, ${-y}px)` },
+      filter: (node) => !(node instanceof Element) || node.id !== FEEDBACK_ROOT_ID,
+      // After the copy has its styles (which would put back position: sticky and the srcset).
+      onCloneNode: (root) => {
+        if (!(root instanceof Element)) return;
+        for (const source of Array.from(root.querySelectorAll("source"))) { source.removeAttribute("srcset"); source.removeAttribute("sizes"); }
+        for (const node of Array.from(root.querySelectorAll<HTMLElement>("[data-fb-src], [data-fb-shift]"))) {
+          if (node instanceof HTMLImageElement && node.dataset.fbSrc) {
+            node.src = node.dataset.fbSrc;
+            node.removeAttribute("srcset"); node.removeAttribute("sizes"); node.loading = "eager";
+          }
+          // A transform, because the copied inset-block would win over top.
+          if (node.dataset.fbShift) Object.assign(node.style, { position: "relative", transform: `translateY(${node.dataset.fbShift}px)`, zIndex: "1000" });
+        }
+      },
+    });
+  } finally {
+    for (const el of marked) { delete (el as HTMLElement).dataset.fbSrc; delete (el as HTMLElement).dataset.fbShift; }
+  }
 }
 
 export async function withWidgetHidden<T>(fn: () => Promise<T>): Promise<T> {
