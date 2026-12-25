@@ -193,6 +193,8 @@ export function FeedbackPanel({ user }: { user: User | null; openAuth?: (reason?
   // earlier opening unless that one was marked up.
   const autoShot = useRef<string | null>(null);
   const [opening, setOpening] = useState(false);
+  // Send waits for a screenshot still being drawn, so a fast sender doesn't lose it.
+  const pendingShot = useRef<Promise<void> | null>(null);
   async function launch() {
     if (opening) return;
     setError("");
@@ -200,6 +202,8 @@ export function FeedbackPanel({ user }: { user: User | null; openAuth?: (reason?
     // The dialog opens at once; the screenshot (drawn without the dialog) joins it when ready.
     store.open();
     setOpening(true);
+    let done!: () => void;
+    pendingShot.current = new Promise<void>((resolve) => { done = resolve; });
     try {
       const state = useFeedbackStore.getState();
       const previous = autoShot.current && state.captures.find((c) => c.id === autoShot.current);
@@ -210,7 +214,7 @@ export function FeedbackPanel({ user }: { user: User | null; openAuth?: (reason?
         autoShot.current = useFeedbackStore.getState().captures.at(-1)?.id ?? null;
       }
     } catch { /* nothing to draw: the visitor can still take one */ }
-    finally { setOpening(false); }
+    finally { setOpening(false); done(); pendingShot.current = null; }
   }
 
   function beginSelection() {
@@ -331,6 +335,10 @@ export function FeedbackPanel({ user }: { user: User | null; openAuth?: (reason?
     setBusy(true);
     setError("");
     try {
+      if (pendingShot.current) {
+        setProgress("Adding the screenshot…");
+        await Promise.race([pendingShot.current, new Promise((resolve) => setTimeout(resolve, 20000))]);
+      }
       const consoleLogs = getConsoleLogs();
       const filteredConsole = store.consoleLevel === "all"
         ? consoleLogs
@@ -439,8 +447,9 @@ export function FeedbackPanel({ user }: { user: User | null; openAuth?: (reason?
                   <span><MonitorCog size={14} /> Page path + {store.includeMetadata ? "browser metadata" : "no browser metadata"}</span>
                 </div>
                 {voice.recording && <RecordingBar remaining={voice.remaining} onStop={voice.stop} />}
-                {(shots.length > 0 || store.voiceNote || files.length > 0) && (
+                {(shots.length > 0 || opening || store.voiceNote || files.length > 0) && (
                   <div className="feedback-media">
+                    {opening && <p className="feedback-shot-pending" role="status"><Camera size={14} /> Taking a screenshot of the page…</p>}
                     <ShotStrip shots={shots} onMarkUp={markUp} onRemove={store.removeCapture} />
                     {store.voiceNote && <VoicePlayer url={store.voiceNote.previewUrl} seconds={store.voiceNote.seconds} onRemove={() => store.setVoiceNote(null)} />}
                     <FileChips files={files} onRemove={store.removeFile} />

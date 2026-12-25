@@ -361,6 +361,7 @@ footer p { text-align: center; } footer > div { display: flex; justify-content: 
 .feedback-context-bar .feedback-context-actions button:hover:not(:disabled) svg { color: #fff; }
 .feedback-context-bar .feedback-context-actions button:disabled { opacity: .45; cursor: default; }
 .feedback-media { display: grid; gap: 10px; }
+.feedback-shot-pending { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; opacity: .8; }
 .feedback-dialog .fbk-shot-hint { font: 650 9px var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
 .feedback-dialog .fbk-drop { font: 500 10px var(--font-mono); }
 

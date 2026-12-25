@@ -108,7 +108,7 @@ export async function capturePage(): Promise<Blob> {
       type: "image/jpeg", quality: 0.85, timeout: 6000,
       backgroundColor: getComputedStyle(document.body).backgroundColor || "#0b1116",
       // The body moved up by the scroll: the part in view lands in the picture, and the body holds the pinned bars.
-      style: { transform: `translate(${-x}px, ${-y}px)` },
+      style: { margin: "0", transform: `translate(${-x}px, ${-y}px)` },
       filter: (node) => !(node instanceof Element) || node.id !== FEEDBACK_ROOT_ID,
       // After the copy has its styles (which would put back position: sticky and the srcset).
       onCloneNode: (root) => {
