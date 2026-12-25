@@ -73,6 +73,24 @@ export function formatClock(seconds: number) {
 // ---------------------------------------------------------------- screenshots
 
 /** Hides the feedback UI while the browser captures the tab, so the widget is never in its own screenshot. */
+/**
+ * The page as the visitor sees it now (the part in view), drawn from the page itself, so no browser permission prompt:
+ * the screenshot the dialog attaches by itself when it opens, as the game's feedback does. WebGL canvases may come out
+ * blank; the visitor can still take a pixel-exact one with Screenshot.
+ */
+export async function capturePage(): Promise<Blob> {
+  const { domToBlob } = await import("modern-screenshot");
+  const width = innerWidth, height = innerHeight;
+  return domToBlob(document.body, {
+    width, height,
+    scale: Math.min(devicePixelRatio || 1, 1920 / width),
+    type: "image/jpeg", quality: 0.85, timeout: 4000,
+    backgroundColor: getComputedStyle(document.body).backgroundColor || "#0b1116",
+    style: { transform: `translate(${-scrollX}px, ${-scrollY}px)` },
+    filter: (node) => !(node instanceof Element) || node.id !== FEEDBACK_ROOT_ID,
+  });
+}
+
 export async function withWidgetHidden<T>(fn: () => Promise<T>): Promise<T> {
   const root = document.getElementById(FEEDBACK_ROOT_ID);
   if (root) root.style.visibility = "hidden";

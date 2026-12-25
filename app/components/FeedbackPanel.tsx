@@ -36,6 +36,7 @@ import {
   canCaptureTab,
   canRecordVoice,
   captureTab,
+  capturePage,
   checkAttachment,
   FEEDBACK_ROOT_ID,
   isCoarsePointer,
@@ -184,13 +185,30 @@ export function FeedbackPanel({ user }: { user: User | null; openAuth?: (reason?
   useEffect(() => {
     if (launchRequest === handledLaunch.current) return;
     handledLaunch.current = launchRequest;
-    launch();
+    void launch();
   });
 
   // No sign-in needed (owner, 25 Dec 2026): a signed-out visitor sends with a guest identity (getFeedbackGuest).
-  function launch() {
+  // Like the game's feedback, it opens with a screenshot of what the visitor is looking at; it replaces the one from an
+  // earlier opening unless that one was marked up.
+  const autoShot = useRef<string | null>(null);
+  const [opening, setOpening] = useState(false);
+  async function launch() {
+    if (opening) return;
     setError("");
     setSuccess(null);
+    setOpening(true);
+    try {
+      const state = useFeedbackStore.getState();
+      const previous = autoShot.current && state.captures.find((c) => c.id === autoShot.current);
+      if (previous) state.removeCapture(previous.id);
+      if (useFeedbackStore.getState().captures.filter((c) => c.shot).length < MAX_SCREENSHOTS) {
+        const shot = await capturePage();
+        useFeedbackStore.getState().addScreenshot(shot);
+        autoShot.current = useFeedbackStore.getState().captures.at(-1)?.id ?? null;
+      }
+    } catch { /* nothing to draw: the visitor can still take one */ }
+    finally { setOpening(false); }
     store.open();
   }
 
@@ -227,6 +245,7 @@ export function FeedbackPanel({ user }: { user: User | null; openAuth?: (reason?
   function finishMarkup(blob: Blob | null) {
     if (!annotating) return;
     if (blob) {
+      if (annotating.captureId === autoShot.current) autoShot.current = null; // marked up: kept on the next opening
       if (annotating.captureId) store.replaceScreenshot(annotating.captureId, blob);
       else store.addScreenshot(blob);
     }
@@ -376,7 +395,7 @@ export function FeedbackPanel({ user }: { user: User | null; openAuth?: (reason?
   return (
     <div id={FEEDBACK_ROOT_ID}>
       <Toaster position="bottom-right" richColors closeButton />
-      {!store.hideTrigger && <button type="button" className="feedback-launcher" onClick={launch} aria-haspopup="dialog"><MessageSquareText size={17} /> <span>Feedback</span></button>}
+      {!store.hideTrigger && <button type="button" className="feedback-launcher" onClick={() => void launch()} aria-haspopup="dialog" aria-busy={opening || undefined}><MessageSquareText size={17} /> <span>Feedback</span></button>}
       {store.isElementSelecting && <ElementSelector onSelect={selected} onCancel={() => store.setElementSelecting(false)} />}
       {store.isOpen && !annotating && (
         <div className="feedback-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
