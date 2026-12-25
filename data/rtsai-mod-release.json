@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "repository": "alibad/RTSAI-Mod",
   "published": true,
-  "version": "0.4.0-alpha.6",
-  "tag": "v0.4.0-alpha.6",
-  "publishedAt": "2026-11-24T13:28:50Z",
-  "releaseUrl": "https://github.com/alibad/RTSAI-Mod/releases/tag/v0.4.0-alpha.6",
+  "version": "0.4.0-alpha.7",
+  "tag": "v0.4.0-alpha.7",
+  "publishedAt": "2026-12-25T04:53:29Z",
+  "releaseUrl": "https://github.com/alibad/RTSAI-Mod/releases/tag/v0.4.0-alpha.7",
   "signed": false,
   "ra2FactionIds": [
     "china",
@@ -14,33 +14,39 @@
     "saudi-arabia",
     "yemen",
     "israel",
-    "lebanon"
+    "lebanon",
+    "russian-federation",
+    "united-states",
+    "orchid-shield",
+    "poland",
+    "obsidian-directorate",
+    "ukraine"
   ],
   "aiModes": [],
   "assets": [
     {
-      "name": "RTSAI-0.4.0-alpha.6-win-x64-setup.exe",
+      "name": "RTSAI-0.4.0-alpha.7-win-x64-setup.exe",
       "kind": "installer",
       "platform": "windows-x64",
-      "url": "https://github.com/alibad/RTSAI-Mod/releases/download/v0.4.0-alpha.6/RTSAI-0.4.0-alpha.6-win-x64-setup.exe",
-      "sizeBytes": 322265214,
-      "sha256": "48bf3cc155b124777f21ee2c1297288670ccab783a8babe78e660d5d1f25c88b"
+      "url": "https://github.com/alibad/RTSAI-Mod/releases/download/v0.4.0-alpha.7/RTSAI-0.4.0-alpha.7-win-x64-setup.exe",
+      "sizeBytes": 474453297,
+      "sha256": "da288bf2ca93a84240f35fd98599319e18cb897fe5ac63e7acdb25840d6d14b0"
     },
     {
-      "name": "RTSAI-0.4.0-alpha.6-win-x64-portable.zip",
+      "name": "RTSAI-0.4.0-alpha.7-win-x64-portable.zip",
       "kind": "portable",
       "platform": "windows-x64",
-      "url": "https://github.com/alibad/RTSAI-Mod/releases/download/v0.4.0-alpha.6/RTSAI-0.4.0-alpha.6-win-x64-portable.zip",
-      "sizeBytes": 410765888,
-      "sha256": "ad81e2a404c80597971b9cc2fb9f2f3b6f5015262bba0c785afd04967fcae54e"
+      "url": "https://github.com/alibad/RTSAI-Mod/releases/download/v0.4.0-alpha.7/RTSAI-0.4.0-alpha.7-win-x64-portable.zip",
+      "sizeBytes": 581192012,
+      "sha256": "092618e4bbc06a97b6c5e2f2dd4f817586a4bdb2a6d136a695354453e4656ce2"
     },
     {
       "name": "BUILD-INPUTS.json",
       "kind": "other",
       "platform": "any",
-      "url": "https://github.com/alibad/RTSAI-Mod/releases/download/v0.4.0-alpha.6/BUILD-INPUTS.json",
+      "url": "https://github.com/alibad/RTSAI-Mod/releases/download/v0.4.0-alpha.7/BUILD-INPUTS.json",
       "sizeBytes": 1255,
-      "sha256": "3607f0043c0d0b9d3db6b55f5634a517b1fe39cbdce0e46bf29a5f6a748a0320"
+      "sha256": "714150e177209c4b093970b1d492d9175e3dcae3fdd3a3f9b0aafbe81c016caf"
     }
   ]
 }
