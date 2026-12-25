@@ -2,6 +2,7 @@
 //   sendMail       the mail sender. The website (RTSAI-Web lib/firebase-mail.ts) writes each email as a Firestore mail/{id}
 //                  document (shaped by firestore.rules "Outgoing mail") and then calls this function with its id; the
 //                  function sends it over SMTP and writes the Trigger Email extension's delivery record back (send.js).
+//   retryMail      every 10 minutes, sends the mail whose server could not be reached (delivery state RETRY), for up to 3 days.
 //   recordEvent    daily rollups. The website's /api/event and /api/feedback routes pass on each signed-in player's event;
 //                  it is added to the player's Doha day in dailyStats (record.js, whitelisted by rollup.js).
 //   weeklyDigest   every Monday 08:00 Doha time, one email to the team group: last week's players, matches by mode and
@@ -32,7 +33,7 @@ import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 import nodemailer from "nodemailer";
 import { transportFor } from "./mail.js";
-import { deliver } from "./send.js";
+import { deliver, retryQueued } from "./send.js";
 import { recordEvent as record } from "./record.js";
 import { EVENT_NAMES } from "./rollup.js";
 import { digestWindow, renderDigest } from "./digest.js";
@@ -48,18 +49,19 @@ const TURN_KEY_ID = process.env.TURN_KEY_ID || "a71c061da6e2d02e39ef1357f3e82a58
 // The web game calls the relay function from its own page: rtsai.net/play, or a local test build.
 const GAME_ORIGINS = [/^https:\/\/(www\.)?rtsai\.net$/, /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/];
 // Not secrets; the local emulator test points them at its own SMTP server (functions/.env.local).
-const SMTP_URI = process.env.SMTP_URI || "smtps://humanque@mail.humanquest.net:465";
+// Several addresses are tried in order: the mail server answers on both ports, and one may get through when the other times out.
+const SMTP_URIS = (process.env.SMTP_URI || "smtps://humanque@mail.humanquest.net:465,smtp://humanque@mail.humanquest.net:587").split(",");
 const defaults = { from: process.env.MAIL_FROM || "RTS AI <info@humanquest.net>", replyTo: process.env.MAIL_REPLY_TO || "ali@humanquest.net" };
 const region = "europe-west1";
 
 initializeApp();
 let cached = null;
-const transport = () => (cached ??= nodemailer.createTransport(transportFor(SMTP_URI, SMTP_PASSWORD.value())));
+const transports = () => (cached ??= SMTP_URIS.map((uri) => nodemailer.createTransport(transportFor(uri.trim(), SMTP_PASSWORD.value()))));
 const bearer = (req) => String(req.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
 const short = (error) => String(error?.message ?? error).slice(0, 300);
 
 export const sendMail = onRequest(
-  { region, secrets: [SMTP_PASSWORD], maxInstances: 3, timeoutSeconds: 60, memory: "256MiB", cors: false },
+  { region, secrets: [SMTP_PASSWORD], maxInstances: 10, concurrency: 1, timeoutSeconds: 60, memory: "256MiB", cors: false },
   async (req, res) => {
     if (req.method !== "POST") { res.status(405).json({ error: "POST only" }); return; }
     // Any signed-in or anonymous user of the project: the rules already decide what a mail document may say and to whom.
@@ -68,12 +70,27 @@ export const sendMail = onRequest(
     if (!/^[A-Za-z0-9]{20}$/.test(id)) { res.status(400).json({ error: "Invalid mail id" }); return; }
     const db = getFirestore();
     try {
-      const state = await deliver(db, db.collection("mail").doc(id), { transport, defaults, logger });
-      res.status(200).json({ id, state: state ?? "ALREADY_CLAIMED" });
+      const state = await deliver(db, db.collection("mail").doc(id), { transports, defaults, logger });
+      // RETRY is accepted, not failed: the mail is kept and retryMail sends it. This instance can't reach the server and
+      // won't later (see retryMail), so it ends once it has answered; concurrency 1 means no other request is on it.
+      if (state === "RETRY" && !process.env.FUNCTIONS_EMULATOR) res.on("finish", () => process.exit(0));
+      res.status(state === "RETRY" ? 202 : 200).json({ id, state: state ?? "ALREADY_CLAIMED" });
     } catch (error) {
       cached = null;
       res.status(502).json({ id, state: "ERROR", error: short(error) });
     }
+  },
+);
+
+// Which instance sends matters: in the logs of 19 to 25 December 2026 every Google instance either always reached the mail
+// host or never did (probably by its outgoing address), so trying again from the same one is no use. A run that can't get
+// through ends its instance, which fails the run, and Cloud Scheduler repeats it on a new one, up to five times.
+export const retryMail = onSchedule(
+  { region, schedule: "every 10 minutes", timeZone: "Asia/Qatar", secrets: [SMTP_PASSWORD], retryCount: 5, minBackoffSeconds: 20, maxBackoffSeconds: 60, concurrency: 1, timeoutSeconds: 300, memory: "256MiB", maxInstances: 1 },
+  async () => {
+    const result = await retryQueued(getFirestore(), { transports, defaults, logger });
+    if (result.waiting) logger.info(JSON.stringify({ message: "mail retried", ...result }));
+    if (result.unreachable && !process.env.FUNCTIONS_EMULATOR) process.exit(1);
   },
 );
 
@@ -117,7 +134,7 @@ export const account = onRequest(
       try {
         const ref = db.collection("mail").doc();
         await ref.create({ to: [TEAM_GROUP], message: deletionNotice(user.uid, removed) });
-        notified = (await deliver(db, ref, { transport, defaults, logger })) === "SUCCESS";
+        notified = ["SUCCESS", "RETRY"].includes(await deliver(db, ref, { transports, defaults, logger }));
       } catch (error) {
         cached = null;
         logger.error(JSON.stringify({ severity: "ERROR", message: "deletion notice failed", uid: user.uid, error: short(error) }));
@@ -158,7 +175,7 @@ export const weeklyDigest = onSchedule(
     // The scheduled time, not the clock: a retry covers the same week and finds the same mail document.
     const now = event?.scheduleTime ? new Date(event.scheduleTime) : new Date();
     try {
-      const result = await sendDigest(getFirestore(), getAuth(), { now, id: `weekly-${digestWindow(now).days[0]}`, transport, defaults, logger });
+      const result = await sendDigest(getFirestore(), getAuth(), { now, id: `weekly-${digestWindow(now).days[0]}`, transports, defaults, logger });
       logger.info(JSON.stringify({ message: "weekly digest", ...result }));
     } catch (error) {
       cached = null;
@@ -178,8 +195,8 @@ export const sendDigestNow = onRequest(
         return;
       }
       if (req.method !== "POST") { res.status(405).json({ error: "POST to send, or GET ?preview=1" }); return; }
-      const result = await sendDigest(getFirestore(), getAuth(), { throughToday, transport, defaults, logger });
-      res.status(result.state === "SUCCESS" ? 200 : 502).json(result);
+      const result = await sendDigest(getFirestore(), getAuth(), { throughToday, transports, defaults, logger });
+      res.status(result.state === "SUCCESS" ? 200 : result.state === "RETRY" ? 202 : 502).json(result);
     } catch (error) {
       cached = null;
       res.status(502).json({ state: "ERROR", error: short(error) });

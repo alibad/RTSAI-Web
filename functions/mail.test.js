@@ -18,7 +18,8 @@ test("documents that can't be sent are refused", () => {
 });
 
 test("SMTP URIs map to implicit TLS or STARTTLS, with the password outside the URI", () => {
-  assert.deepEqual(transportFor("smtps://humanque@mail.example.net:465", "pw"), { host: "mail.example.net", port: 465, secure: true, auth: { user: "humanque", pass: "pw" }, connectionTimeout: 20000, greetingTimeout: 15000, socketTimeout: 30000 });
+  assert.deepEqual(transportFor("smtps://humanque@mail.example.net:465", "pw"), { host: "mail.example.net", port: 465, secure: true, auth: { user: "humanque", pass: "pw" }, connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 30000 });
   const starttls = transportFor("smtp://user%40example.net@smtp.example.net", "pw");
   assert.equal(starttls.port, 587); assert.equal(starttls.secure, false); assert.equal(starttls.auth.user, "user@example.net");
+  assert.equal(starttls.requireTLS, true); assert.equal(transportFor("smtp://tester@127.0.0.1:2526", "pw").requireTLS, undefined);
 });

@@ -88,6 +88,8 @@ environment:
   `sendMail`, which replaced the Trigger Email extension: Firebase Extensions
   shut down in March 2027). The SMTP password lives only in its Secret Manager
   secret. `firestore.rules` accepts mail to the team group only.
+  When the mail server can't be reached, the document waits as `RETRY` and the
+  `retryMail` function sends it later, for up to three days.
 - `MAIL_GROUP` is that group (`rtsai@googlegroups.com`): feedback, event notices
   and spend alerts all go there, its searchable archive of every event.
 - `GITHUB_APP_ID`, `GITHUB_APP_INSTALLATION_ID`, and

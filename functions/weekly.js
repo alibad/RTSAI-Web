@@ -77,7 +77,7 @@ export async function gatherDigest(db, auth, { now = new Date(), throughToday = 
  * so a retried run never sends twice, but does retry a failed delivery). Returns the mail id, its delivery state and
  * the subject.
  */
-export async function sendDigest(db, auth, { now = new Date(), throughToday = false, id, to = TEAM_GROUP, transport, defaults, logger = console }) {
+export async function sendDigest(db, auth, { now = new Date(), throughToday = false, id, to = TEAM_GROUP, transports, defaults, logger = console }) {
   const input = await gatherDigest(db, auth, { now, throughToday, logger });
   const { subject, html, text } = renderDigest(input);
   const ref = id ? db.collection("mail").doc(id) : db.collection("mail").doc();
@@ -87,9 +87,9 @@ export async function sendDigest(db, auth, { now = new Date(), throughToday = fa
   } catch (error) {
     if (error?.code !== 6) throw error; // ALREADY_EXISTS: this week's digest was written before
     const state = (await ref.get()).get("delivery.state");
-    if (state === "SUCCESS" || state === "PROCESSING") return { id: ref.id, state: `ALREADY_${state}`, subject };
+    if (state === "SUCCESS" || state === "PROCESSING" || state === "RETRY") return { id: ref.id, state: `ALREADY_${state}`, subject };
     if (state === "ERROR") await ref.update({ delivery: FieldValue.delete() });
   }
-  const state = await deliver(db, ref, { transport, defaults, logger });
+  const state = await deliver(db, ref, { transports, defaults, logger });
   return { id: ref.id, state: state ?? "ALREADY_CLAIMED", subject };
 }

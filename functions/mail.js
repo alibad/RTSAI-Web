@@ -27,9 +27,20 @@ export function transportFor(uri, password) {
     host: u.hostname,
     port: Number(u.port) || (secure ? 465 : 587),
     secure,
+    // STARTTLS or nothing on a real server: the password never travels in the clear (local test servers have no TLS).
+    ...(secure || /^(127\.0\.0\.1|localhost)$/.test(u.hostname) ? {} : { requireTLS: true }),
     auth: u.username ? { user: decodeURIComponent(u.username), pass: password } : undefined,
-    connectionTimeout: 20_000,
-    greetingTimeout: 15_000,
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
     socketTimeout: 30_000,
   };
+}
+
+/**
+ * True when the server was never reached, so nothing can have been sent and trying again can't send twice. A connection
+ * lost later (SOCKET_TIMEOUT, a drop after the message) is not: the server may have taken the message.
+ */
+export function neverConnected(error) {
+  return ["CONNECT_TIMEOUT", "GREETING_TIMEOUT", "UPGRADE_TIMEOUT"].includes(error?.timeoutType)
+    || error?.syscall === "connect" || error?.code === "EDNS";
 }
