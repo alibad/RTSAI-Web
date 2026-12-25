@@ -172,3 +172,8 @@
 .nb-bar{display:flex;gap:2px;height:9px;border-radius:3px;overflow:hidden;background:#121a15;width:100%;max-width:110px}
 .nb-bar i{display:block}.nb-bar .w{background:var(--win)}.nb-bar .d{background:#7a837a}.nb-bar .l{background:var(--loss)}
 @media(max-width:1100px){.nb-body{grid-template-columns:1fr}}
+
+/* A number that opens what it counts. */
+.arena .arena-count { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.arena .arena-count:hover { background: none; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.arena .arena-count:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { LayoutDashboard, LogOut, UserRound } from "lucide-react";
 import type { User } from "firebase/auth";
 import { useAuth } from "./AuthProvider";
-import { useAdmin } from "./AdminGate";
+import { useAdmin } from "./useAdmin";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "./ui/dropdown-menu";
 
 export function firebaseProfilePhoto(user: User) {

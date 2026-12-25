@@ -13,6 +13,7 @@ import {
   CLASS_LABEL, DOMAINS, FIDELITIES, FIDELITY_HINT, FIDELITY_LABEL, STATE_LABEL, STATUS_LABEL, coverage, imageCredit, indexArsenal, metres, shownImage,
   type ArsenalData, type ArsenalLink, type ArsenalSystem, type ArsenalUnit, type BehaviourState, type Domain, type Fidelity, type Indexed, type Stage, type SystemState,
 } from "../../../lib/arsenal/model";
+import { Rows, useDetails } from "../admin-kit/admin-kit";
 import { SearchSelect, type Option } from "../ui/fields";
 import "./arsenal.css";
 
@@ -75,14 +76,27 @@ export default function ArsenalWall({ view, onView }: { view: ArsenalView; onVie
   }, []);
 
   const c = useMemo(() => coverage(ix), [ix]);
+  const { open, leave } = useDetails();
+  const showSystems = (title: string, test: (s: ArsenalSystem, state: SystemState) => boolean) => {
+    const list = data.systems.filter(s => test(s, ix.stateOf(s))).sort((a, b) => a.name.localeCompare(b.name));
+    open({ kicker: "Real systems", title, value: list.length, body: <Rows empty="None." rows={list.map(s => ({
+      key: s.id, label: s.name, sub: `${ix.countryById.get(s.country)?.name ?? s.country} · ${CLASS_LABEL[s.class] ?? s.class}`, note: STATE_LABEL[ix.stateOf(s)], onOpen: () => leave(() => onView({ lens: "systems", id: s.id })),
+    }))} /> });
+  };
+  const showTied = () => {
+    const list = data.units.map(u => ({ u, refs: data.links[u.id]?.refs ?? [] })).sort((a, b) => b.refs.length - a.refs.length || a.u.name.localeCompare(b.u.name));
+    open({ kicker: "Our units", title: "Tied to a real system", value: `${c.tied}/${c.units}`, body: <Rows rows={list.map(({ u, refs }) => ({
+      key: u.id, label: u.name, sub: refs.map(r => ix.systemById.get(r)?.name ?? r).join(", ") || "Not tied yet", note: ix.factionById.get(u.factionId)?.name, onOpen: () => leave(() => onView({ lens: "units", id: u.id })),
+    }))} /> });
+  };
   return <section className="ar">
     <div className="ar-top">
       <div className="ar-tiles">
-        <div><b>{c.systems}</b><span>real systems on file</span></div>
-        <div><b>{c.inGame}</b><span>have a unit in the game</span></div>
-        <div className={c.freshOpen ? "hot" : ""}><b>{c.freshOpen}</b><span>new since 2024, not in the game</span></div>
-        <div><b>{c.tied}<small>/{c.units}</small></b><span>units tied to a real system</span></div>
-        {c.coming > 0 && <div><b>{c.coming}</b><span>on the way in</span></div>}
+        <button type="button" onClick={() => showSystems("On file", () => true)}><b>{c.systems}</b><span>real systems on file</span></button>
+        <button type="button" onClick={() => showSystems("In the game", (_, state) => state === "in-game")}><b>{c.inGame}</b><span>have a unit in the game</span></button>
+        <button type="button" className={c.freshOpen ? "hot" : ""} onClick={() => showSystems("New since 2024, not in the game", (s, state) => s.newSince2024 && (state === "open" || state === "near"))}><b>{c.freshOpen}</b><span>new since 2024, not in the game</span></button>
+        <button type="button" onClick={showTied}><b>{c.tied}<small>/{c.units}</small></b><span>units tied to a real system</span></button>
+        {c.coming > 0 && <button type="button" onClick={() => showSystems("On the way in", (_, state) => state === "coming")}><b>{c.coming}</b><span>on the way in</span></button>}
       </div>
       <aside className={`st-source ${live ? "live" : ""}`}>
         <b>{live ? "Live from RTSAI-Mod" : "Snapshot in this build"}</b>
