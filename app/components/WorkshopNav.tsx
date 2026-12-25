@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import type { GameMode } from '../../lib/game-content';
 import { ADMIN_BUILD } from '../../lib/admin';
-import { useAdmin } from './AdminGate';
+import { useAdmin } from './useAdmin';
 
 // Campaign studio, AI testing and the AI Arena are admin tools: listed for the owner only (lib/admin.ts).
 // "Map editor" is the game's own editor, not the old /workshop page (owner, 14 Oct and 16 Nov 2026), like the maker bar.

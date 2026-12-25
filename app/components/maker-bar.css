@@ -4,6 +4,9 @@
   position: sticky; top: 0; z-index: 60; box-sizing: border-box; display: flex; align-items: stretch; gap: 0 20px; min-height: 56px; padding: 0 16px;
   background: var(--mk-bg); border-bottom: 1px solid var(--mk-line); color: var(--mk-text); font: 14px/1.2 Arial, Helvetica, sans-serif; }
 .maker-bar a { text-decoration: none; }
+/* The kit's search, menu and details panel (admin-kit/) in the same colours. */
+:root { --adm-page: #111711; --adm-panel: #151c17; --adm-ink: #f0eee6; --adm-muted: #a9ad9f; --adm-line: #333a2f; --adm-accent: #f1d28b; --adm-alert: #c84631; }
+.maker-bar .adm-bar-menu { margin-left: auto; }
 .maker-brand { flex: none; display: flex; align-items: center; gap: 10px; color: var(--mk-gold); white-space: nowrap; }
 .maker-brand b { font-weight: 700; }
 .maker-brand span { font-size: 10px; letter-spacing: .12em; color: var(--mk-muted); border: 1px solid var(--mk-line); border-radius: 4px; padding: 3px 5px; }
@@ -22,11 +25,18 @@
 .maker-group a[aria-current=page] { color: var(--mk-gold); background: rgba(241, 210, 139, .16); box-shadow: inset 0 0 0 1px rgba(241, 210, 139, .35); }
 
 /* Narrower windows: the name goes first, then the bar scrolls sideways inside itself rather than the page. */
-@media (max-width: 1280px) { .maker-brand b { display: none; } .maker-group { padding: 6px 9px; } .maker-group a { padding: 5px 6px; } }
-@media (max-width: 1040px) {
+@media (max-width: 1600px) { .maker-bar .adm-bar-menu kbd { display: none; } }
+@media (max-width: 1480px) { .maker-brand b { display: none; } .maker-group { padding: 6px 9px; } .maker-group a { padding: 5px 6px; } }
+@media (max-width: 1280px) {
   .maker-bar { gap: 0 10px; padding: 0 10px; }
   .maker-brand span { display: none; }
   .maker-nav { overflow-x: auto; scrollbar-width: none; }
+}
+
+/* A phone: the Menu button lists every page, so the row itself goes. */
+@media (max-width: 860px) {
+  .maker-nav { display: none; }
+  .maker-brand b { display: inline; }
 }
 
 /* The website's maker pages in the local app: the bar sits at the very top, as on the Studio's own pages. */

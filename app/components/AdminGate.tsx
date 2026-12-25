@@ -3,25 +3,18 @@
 import type { ReactNode } from "react";
 import { ExternalLink, LockKeyhole, MonitorSmartphone } from "lucide-react";
 import { useAuth } from "./AuthProvider";
-import { ADMIN_BUILD, LOCAL_APP, adminSurface, isOwnerEmail, type AdminSurface, type AdminSurfaceId } from "../../lib/admin";
+import { ADMIN_BUILD, LOCAL_APP, adminSurface, type AdminSurface, type AdminSurfaceId } from "../../lib/admin";
+import { useAdmin } from "./useAdmin";
+import { DetailProvider } from "./admin-kit/admin-kit";
 import "./admin.css";
-
-/**
- * Is the owner looking? An admin build (the local app, or dev) is only ever served on the owner's machine, so the build
- * itself is the gate; on rtsai.net it is a sign-in with an owner email (lib/admin.ts).
- */
-export function useAdmin() {
-  const { user, loading } = useAuth();
-  const owner = !!user && isOwnerEmail(user.email, user.emailVerified);
-  return { admin: ADMIN_BUILD || owner, loading: !ADMIN_BUILD && loading, signedIn: !!user };
-}
 
 /** Its children for the owner; for anyone else, nothing about what is behind it. */
 export function AdminOnly({ children }: { children: ReactNode }) {
   const { admin, loading, signedIn } = useAdmin();
   const { openAuth } = useAuth();
   if (loading) return <section className="admin-gate" aria-busy="true" />;
-  if (admin) return <>{children}</>;
+  // Any number on an admin page can open its details (admin-kit/).
+  if (admin) return <DetailProvider>{children}</DetailProvider>;
   return <section className="admin-gate"><div className="admin-gate-card">
     <span className="admin-gate-icon"><LockKeyhole size={20} aria-hidden="true" /></span>
     {signedIn ? <><h1>This page isn&apos;t available</h1><p>It isn&apos;t part of RTS AI for players.</p></>

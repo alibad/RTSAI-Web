@@ -9,3 +9,6 @@
 .campaign-studio :is([data-slot=select-trigger],[data-slot=combobox-trigger]):hover{background:#142017;border-color:#5b6650}
 .campaign-studio :is([data-slot=select-trigger],[data-slot=combobox-trigger])[aria-expanded=true]{border-color:#d1b887}
 .campaign-studio label>:is([data-slot=select-trigger],[data-slot=combobox-trigger]){margin-top:5px}
+/* A number in running text that opens its details. */
+.campaign-studio button.dig{display:inline;padding:0;border:0;min-height:0;background:none;color:inherit;font:inherit;text-align:left;text-decoration:underline dotted;text-underline-offset:4px;text-decoration-color:#7f8a6c;cursor:pointer}.campaign-studio button.dig:hover{background:none;color:#e6ca91;text-decoration-style:solid}
+.campaign-studio .campaign-meters>button{display:block;flex:1;min-height:0;padding:0;border:0;background:none;text-align:left;font-size:10px;color:#a6b99a}.campaign-studio .campaign-meters>button:hover{background:none;color:#e6ca91}

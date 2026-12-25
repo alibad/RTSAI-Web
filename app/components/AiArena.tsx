@@ -4,6 +4,7 @@ import { Bot, BrainCircuit, Clapperboard, Compass, Crown, Gamepad2, KeyRound, Pl
 import { factions } from "../../lib/game-content";
 import { FactionFlag } from "./FactionVisuals";
 import { OptionSelect, type Option } from "./ui/fields";
+import { Facts, Rows, Section, useDetails } from "./admin-kit/admin-kit";
 
 // The AI Arena runner (RTSAI-WebGame tools/arena/server.mjs) on this machine; the page shows nothing useful without it.
 const endpoint = "http://127.0.0.1:3463";
@@ -100,11 +101,30 @@ export function AiArena() {
     const ids = Object.keys(summary?.matrix ?? {});
     return ids.sort((a, b) => (summary!.ladder.find(l => l.id === b)?.rating ?? 0) - (summary!.ladder.find(l => l.id === a)?.rating ?? 0));
   }, [summary]);
+  const { open } = useDetails();
   const label = (id: string) => summary?.ladder.find(l => l.id === id)?.label ?? summary?.perf[id]?.label ?? id;
   const shown = (summary?.games ?? []).filter(g => (!filter.c || competitor(g) === filter.c) && (!filter.o || g.opponent === filter.o)).slice(0, 40);
   // Playing runs first, then the queue in the order it will play.
   const activeRuns = (status?.runs ?? []).filter(r => ["queued", "running"].includes(r.status)).reverse().sort((a, b) => Number(b.status === "running") - Number(a.status === "running"));
   const ladder = summary?.ladder ?? [];
+  // What opens behind the numbers: the games they are counted from.
+  const against = (o: string) => status?.opponents[o]?.label ?? o;
+  const openGame = (g: Game) => open({ kicker: "Game", title: `${label(competitor(g))} vs ${against(g.opponent)}`, value: g.result, sub: `${faction(g.ours).name} against ${faction(g.theirs).name} on ${g.map.replace(/^ra2-/, "").replace(/-/g, " ")}, ${new Date(g.finishedAt).toLocaleString()}`,
+    body: <Facts facts={[{ label: "Length", value: clock(g.gameSeconds) }, { label: "Turns", value: g.decisionCount }, { label: "Answer time", value: g.ms?.p50 ? `${g.ms.p50} ms` : "None", sub: g.ms?.p95 ? `95% within ${g.ms.p95} ms` : undefined }, { label: "Cost", value: money(g.usd) }, { label: "Failed calls", value: g.fallbacks },
+      ...(g.us ? [{ label: "Destroyed", value: g.us.killsCost.toLocaleString("en"), sub: `lost ${g.us.deathsCost.toLocaleString("en")}` }] : [])]} /> });
+  const gameRows = (list: Game[]) => <Rows empty="No finished games yet." rows={list.map(g => ({ key: g.id, label: `${label(competitor(g))} vs ${against(g.opponent)}`, sub: `${new Date(g.finishedAt).toLocaleString()} · ${clock(g.gameSeconds)}`, value: g.result, note: g.usd ? money(g.usd) : undefined, onOpen: () => openGame(g) }))} />;
+  const openCompetitor = (id: string) => {
+    const entry = ladder.find(l => l.id === id), perf = summary?.perf[id];
+    // A built-in AI is the opponent of its games; everyone else is the competitor.
+    const list = (summary?.games ?? []).filter(g => competitor(g) === id || (entry?.kind === "opponent" && against(g.opponent) === entry.label));
+    open({ kicker: "Arena", title: label(id), value: entry?.rating, sub: entry && `rating, from ${entry.games} game${entry.games === 1 ? "" : "s"}`,
+      body: <>
+        {perf && id !== "you" && <Facts facts={[{ label: "A turn", value: id.startsWith("decision:") ? `${perf.msMedian} ms` : "None" }, { label: "Cost a game", value: money(perf.usdPerGame) }, { label: "Turns a game", value: Math.round(perf.decisions / Math.max(1, perf.games)) }, { label: "Failed calls", value: perf.fallbacks }]} />}
+        <Section title={entry?.kind === "opponent" ? "Games against it" : "Its games"}>{gameRows(list)}</Section>
+      </> });
+  };
+  const openSpending = () => status && open({ kicker: "Budget", title: "Spent today", value: money(status.budget.spentToday), sub: `of ${money(status.budget.dailyCapUsd)} a day`,
+    body: <Section title="Runs"><Rows empty="No runs yet." rows={status.runs.map(r => ({ key: r.id, label: r.brain === "decision" ? status.providers[r.provider ?? ""]?.label ?? r.provider : r.brain, sub: `${r.status} · ${r.jobs.filter(j => j.state === "done").length} of ${r.jobs.length} games`, value: money(r.spentUsd), note: `cap ${money(r.capUsd)}` }))} /></Section> });
   const [lo, hi] = ladder.length ? [Math.min(...ladder.map(l => l.rating)) - 60, Math.max(...ladder.map(l => l.rating)) + 20] : [0, 1];
 
   if (offline && !status) return <section className="arena-offline">
@@ -118,7 +138,7 @@ export function AiArena() {
     <div className="arena-strip" aria-live="polite">
       <span className={status?.ready ? "ok" : "warn"}><i />{status?.ready ? "Runner online" : offline ? "Runner offline" : "No live game to test"}</span>
       {status?.page && <span title={`Release ${status.page.release}`}><Gamepad2 size={14} aria-hidden="true" />Live game {status.page.page} · {new Date(status.page.since).toLocaleDateString(undefined, { day: "numeric", month: "short" })}</span>}
-      {status && <span><Coins size={14} aria-hidden="true" />Today {money(status.budget.spentToday)} of {money(status.budget.dailyCapUsd)}</span>}
+      {status && <button type="button" className="arena-count" onClick={openSpending}><Coins size={14} aria-hidden="true" />Today {money(status.budget.spentToday)} of {money(status.budget.dailyCapUsd)}</button>}
     </div>
 
     <div className="arena-layout">
@@ -176,9 +196,9 @@ export function AiArena() {
         <div className="arena-card">
           <div className="arena-heading"><h2>Ladder</h2><span>Rating from every finished game · Normal AI = 1000</span></div>
           {ladder.length ? <ol className="arena-ladder">{ladder.map(l => <li key={l.id} className={l.kind}>
-            <button className="name" disabled={l.kind === "opponent"} title={l.kind === "opponent" ? undefined : `Show ${l.label}'s games`} onClick={() => setFilter({ c: l.id })}>{l.kind === "you" ? <Crown size={14} aria-hidden="true" /> : l.kind === "opponent" ? <Bot size={14} aria-hidden="true" /> : <BrainCircuit size={14} aria-hidden="true" />}{l.label}</button>
+            <button className="name" title={`Show ${l.label}'s games`} onClick={() => openCompetitor(l.id)}>{l.kind === "you" ? <Crown size={14} aria-hidden="true" /> : l.kind === "opponent" ? <Bot size={14} aria-hidden="true" /> : <BrainCircuit size={14} aria-hidden="true" />}{l.label}</button>
             <span className="bar"><i style={{ width: `${Math.max(3, (l.rating - lo) / (hi - lo) * 100)}%` }} /></span>
-            <b>{l.rating}</b><small>{l.games} games</small>
+            <b><button type="button" className="arena-count" onClick={() => openCompetitor(l.id)}>{l.rating}</button></b><small><button type="button" className="arena-count" onClick={() => openCompetitor(l.id)}>{l.games} games</button></small>
           </li>)}</ol> : <p className="arena-empty">No finished games yet. Start a run, or play one yourself.</p>}
         </div>
 
@@ -187,7 +207,7 @@ export function AiArena() {
           <div className="arena-matrix" style={{ "--cols": OPPONENT_ORDER.length } as CSSProperties}>
             <span />{OPPONENT_ORDER.map(o => <span key={o} className="col"><span className="pips" aria-hidden="true">{[1, 2, 3, 4, 5].map(i => <i key={i} className={i <= SKILL[o] ? "on" : ""} />)}</span>{status?.opponents[o]?.label ?? o}</span>)}
             {rows.map(c => <div key={c} className="row">
-              <span className="who">{label(c)}</span>
+              <span className="who"><button type="button" className="arena-count" onClick={() => openCompetitor(c)}>{label(c)}</button></span>
               {OPPONENT_ORDER.map(o => {
                 const cell = summary!.matrix[c]?.[o];
                 if (!cell) return <span key={o} className="cell none">·</span>;
@@ -202,7 +222,7 @@ export function AiArena() {
         {summary && Object.keys(summary.perf).length > 0 && <div className="arena-card">
           <div className="arena-heading"><h2>Speed and cost</h2><span>per brain</span></div>
           <div className="arena-perf">{Object.entries(summary.perf).filter(([id]) => id !== "bot").map(([id, v]) => <div key={id}>
-            <b>{v.label}</b>
+            <b><button type="button" className="arena-count" onClick={() => openCompetitor(id)}>{v.label}</button></b>
             {id === "you" ? <span><Gamepad2 size={13} aria-hidden="true" />{v.games} game{v.games === 1 ? "" : "s"} played · no AI cost</span> : <>
               <span><Timer size={13} aria-hidden="true" />{id.startsWith("decision:") ? `${v.msMedian} ms a turn` : "—"}</span>
               <span><Coins size={13} aria-hidden="true" />{money(v.usdPerGame)} a game</span>
@@ -300,6 +320,11 @@ function VoiceOrders({ bench, path, setPath, providers, run, stop }: { bench: Be
   // The newest full run (all cases, not a test slice) per brain for the chosen path.
   const latest = BENCH_ORDER.map(o => bench.records.find(r => r.orders === o && !r.only && (o === "offline" || r.path === path))).filter((r): r is BenchRecord => !!r);
   const busy = !!bench.running || bench.queued.length > 0;
+  const { open } = useDetails();
+  const openRecord = (r: BenchRecord) => open({ kicker: "Voice orders", title: BENCH_SHORT[r.orders], value: `${Math.round(r.overall)}%`, sub: `right, over ${r.cases} orders, ${new Date(r.finishedAt).toLocaleString()}`,
+    body: <Facts facts={[{ label: "Orders", value: `${Math.round(r.executable)}%` }, { label: "Refusals", value: `${Math.round(r.guarded)}%` }, { label: "Questions", value: `${Math.round(r.questions)}%` }, { label: "Accepted but unsafe", value: r.unsafeAccepts }, { label: "Per order", value: r.orderCalls.count ? `${r.orderCalls.p50} ms` : "None", sub: r.orderCalls.count ? `95% within ${r.orderCalls.p95} ms` : undefined }, { label: "This run cost", value: money(r.usd), sub: `${money(r.usdPer1000Turns)} per 1,000 turns` }, { label: "Failed calls", value: r.failedCalls }]} /> });
+  const openBrain = (r: BenchRecord) => { const all = bench.records.filter(x => x.orders === r.orders); open({ kicker: "Voice orders", title: BENCH_SHORT[r.orders], value: `${Math.round(r.overall)}%`, sub: "right, in the newest full run",
+    body: <Section title="Every run"><Rows rows={all.map(x => ({ key: x.id, label: new Date(x.finishedAt).toLocaleString(), sub: `${x.path === "model" ? "Every order" : "Full pipeline"} · ${x.cases} orders${x.only ? ` · only ${x.only}` : ""}`, value: `${Math.round(x.overall)}%`, part: x.overall / 100, onOpen: () => openRecord(x) }))} /></Section> }); };
   const fastest = Math.min(...latest.filter(r => r.orderCalls.count).map(r => r.orderCalls.p50));
   return <div className="arena-card arena-voice">
     <div className="arena-heading"><h2>Voice orders</h2><span>281 spoken orders from the companion&apos;s test set</span></div>
@@ -318,7 +343,7 @@ function VoiceOrders({ bench, path, setPath, providers, run, stop }: { bench: Be
     {latest.length ? <div className="arena-voice-table">
       <span className="h">Brain</span><span className="h">Right</span><span className="h opt">Orders</span><span className="h opt">Refusals</span><span className="h opt">Questions</span><span className="h">Per order</span><span className="h opt">Per 1,000 turns</span>
       {latest.map(r => <div key={r.id} className="row">
-        <span className="who">{BENCH_SHORT[r.orders]}</span>
+        <span className="who"><button type="button" className="arena-count" onClick={() => openBrain(r)}>{BENCH_SHORT[r.orders]}</button></span>
         <span className="score"><i style={{ width: `${r.overall}%` }} /><b>{Math.round(r.overall)}%</b></span>
         <span className="opt">{Math.round(r.executable)}%</span><span className="opt">{Math.round(r.guarded)}%</span><span className="opt">{Math.round(r.questions)}%</span>
         <span className={r.orderCalls.count && r.orderCalls.p50 === fastest ? "best" : ""}>{r.orderCalls.count ? `${r.orderCalls.p50} ms` : "—"}{r.orderCalls.count ? <small> · p95 {r.orderCalls.p95}</small> : null}</span>

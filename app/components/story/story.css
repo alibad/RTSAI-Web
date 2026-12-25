@@ -15,7 +15,7 @@
 .st-tabs small, .st-chips small { color: #8f978a; font-size: 11px; }
 
 .st-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
-.st-stats div { padding: 12px 14px; border: 1px solid #2c3326; border-radius: 10px; background: #151c17; display: grid; gap: 2px; }
+.st-stats button { padding: 12px 14px; border: 1px solid #2c3326; border-radius: 10px; background: #151c17; display: grid; gap: 2px; }
 .st-stats b { font-size: 24px; color: var(--gold); font-variant-numeric: tabular-nums; }
 .st-stats span { font-size: 12px; color: #8f978a; }
 
@@ -147,10 +147,10 @@
 .st-matrix th, .st-matrix td { padding: 4px; text-align: center; }
 .st-matrix thead th { vertical-align: bottom; color: #a6ad9c; font-weight: 500; }
 .st-mx-head { height: 140px; width: 30px; }
-.st-mx-head span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
-.st-mx-head.bar span { color: #f0d79a; }
+.st-mx-head button { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.st-mx-head.bar button { color: #f0d79a; }
 .st-mx-gap { width: 14px; }
-.st-matrix tbody tr { cursor: pointer; border-top: 1px solid #1f261d; }
+.st-matrix tbody tr { border-top: 1px solid #1f261d; }
 .st-matrix tbody tr:hover { background: #1a2319; }
 .st-matrix tbody th { text-align: left; white-space: nowrap; padding: 6px 12px; display: flex; gap: 8px; align-items: center; }
 .st-matrix tbody th button { border: 0; border-left: 3px solid var(--accent); padding: 2px 8px; background: none; color: var(--paper); font: inherit; font-size: 13px; cursor: pointer; }
@@ -161,13 +161,13 @@
 .st-matrix td.num { padding: 0 12px; color: var(--paper); font-variant-numeric: tabular-nums; }
 
 .st-glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 16px; }
-.st-glance div { padding: 12px 14px; border: 1px solid #2c3326; border-radius: 10px; background: #151c17; display: grid; gap: 2px; }
+.st-glance button { padding: 12px 14px; border: 1px solid #2c3326; border-radius: 10px; background: #151c17; display: grid; gap: 2px; }
 .st-glance b { font-size: 26px; color: var(--accent, var(--gold)); font-variant-numeric: tabular-nums; }
 .st-glance span { font-size: 12px; color: #8f978a; }
 .st-band { margin-bottom: 16px; }
 .st-band > h3 { margin: 0 0 10px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); }
 .st-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
-.st-tiles li { display: grid; gap: 6px; align-content: start; padding: 14px; border: 1px solid #2c3326; border-top: 3px solid var(--accent, #6f7d58); border-radius: 10px; background: #151c17; font-size: 13px; line-height: 1.45; }
+.st-tiles li { padding: 0; border: 1px solid #2c3326; border-top: 3px solid var(--accent, #6f7d58); border-radius: 10px; background: #151c17; font-size: 13px; line-height: 1.45; }
 .st-tiles b { color: var(--paper); font-size: 14px; }
 .st-tiles span { color: #b8bfae; }
 .st-tiles.hooks li { border-top-color: #f0d79a; background: #1b1a12; }
@@ -182,7 +182,7 @@
 
 .st-timeline { list-style: none; margin: 0 0 16px; padding: 0; display: flex; gap: 6px; }
 .st-timeline li { flex-basis: 0; min-width: 120px; padding: 12px 14px; border-radius: 10px; background: linear-gradient(90deg, #262c1d, #1a2118); border: 1px solid #3a4430; display: grid; gap: 8px; }
-.st-timeline b { font-size: 13px; }
+.st-timeline button { font-size: 13px; font-weight: 700; color: var(--paper); text-align: left; }
 .st-tl-dots { display: flex; gap: 6px; flex-wrap: wrap; }
 .st-tl-dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--gold); }
 .st-table-wrap { overflow-x: auto; margin: 0 0 10px; }
@@ -197,3 +197,24 @@
 .fam-swarm { color: #f0b36b; }
 .fam-directorate { color: #c59be6; }
 .st-chips button.fam-sky[aria-pressed="true"], .st-chips button.fam-steel[aria-pressed="true"], .st-chips button.fam-swarm[aria-pressed="true"], .st-chips button.fam-directorate[aria-pressed="true"] { border-color: currentColor; }
+
+/* Every number opens what it counts (story-details.tsx). */
+.st-stats button, .st-glance button, .ar-tiles button { color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color .12s, background .12s; }
+:is(.st-stats, .st-glance, .ar-tiles) button:hover { border-color: var(--gold); background: #1a2319; }
+.st-page button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.st-card-open { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+/* The name's button covers the card, and the card's own numbers sit above it. */
+.st-card-open::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+.st-card-open:focus-visible { outline: none; }
+.st-card-open:focus-visible::after { outline: 2px solid var(--gold); outline-offset: 2px; }
+.st-card button.st-row, .st-card-foot button { position: relative; z-index: 1; padding: 0; border: 0; background: none; font: inherit; font-size: inherit; color: inherit; text-align: left; cursor: pointer; }
+.st-card button.st-row { width: 100%; font-size: 12px; color: #a6ad9c; }
+.st-card button.st-row:hover, .st-card-foot button:hover { color: var(--paper); }
+.st-card-foot button:hover, .st-card button.st-row:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.st-mx-head button, .st-matrix td button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.st-mx-head button:hover { color: var(--paper); text-decoration: underline; }
+.st-matrix td button { display: block; margin: auto; padding: 4px; border-radius: 7px; }
+.st-matrix td button:hover { background: #3a4430; }
+.st-tiles li > button { width: 100%; height: 100%; display: grid; gap: 6px; align-content: start; padding: 14px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.st-tiles li > button:hover { background: #20291d; }
+.st-bar .st-inline, .st-missing .st-inline { color: var(--paper); font-weight: 600; text-decoration-color: #6f7d58; text-underline-offset: 3px; }

@@ -32,6 +32,8 @@ import { Flag } from "../art/review/Chrome";
 import { initials, portraitSrc, storyOf, type Chapter, type Person, type Stories, type UnitStory } from "./stories";
 import { PlayCard, type Play } from "./PlayCard";
 import { RadioLines, VoicePanel, voiceModel } from "./VoicePanel";
+import { useForgeDetails } from "./forge-details";
+import { DetailProvider } from "../admin-kit/admin-kit";
 import "../art/viewer/viewer.css";
 import "./forge.css";
 
@@ -141,9 +143,9 @@ function MixThumb({ at, cat, version, palette }: { at: number; cat: Catalogue; v
   return <canvas ref={ref} width={CROP.w} height={CROP.h} className="cf-thumb" />;
 }
 
-function Bars({ stats }: { stats: Record<string, number> }) {
+function Bars({ stats, onOpen }: { stats: Record<string, number>; onOpen: (stat: string, value: number) => void }) {
   return <div className="cf-bars">{Object.entries(stats).filter(([, v]) => v > 0).map(([k, v]) => (
-    <div key={k} className="cf-bar"><span>{k}</span><i>{[1, 2, 3, 4, 5].map(n => <b key={n} className={n <= v ? "on" : ""} />)}</i></div>
+    <button key={k} className="cf-bar" aria-label={`${k}: ${v} of 5`} onClick={() => onOpen(k, v)}><span>{k}</span><i>{[1, 2, 3, 4, 5].map(n => <b key={n} className={n <= v ? "on" : ""} />)}</i></button>
   ))}</div>;
 }
 
@@ -191,7 +193,12 @@ function shuffled<T>(list: T[], seed: number) {
   return out;
 }
 
+/** The Forge; its details panel comes with it, because the local Studio server mounts this page on its own. */
 export function ConceptForge() {
+  return <DetailProvider><Forge /></DetailProvider>;
+}
+
+function Forge() {
   const [index, setIndex] = useState<Index | null>(null);
   const [cat, setCat] = useState<{ data: Catalogue; version: number } | null>(null);
   const [palettes, setPalettes] = useState<Record<string, Palette>>({});
@@ -403,6 +410,7 @@ export function ConceptForge() {
     if (!sel) return;
     const key = (ev: KeyboardEvent) => {
       const t = ev.target;
+      if (document.querySelector(".adm-layer")) return;   // a details panel or the search is open over the stage
       if (t instanceof HTMLElement && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.getAttribute("role") === "slider")) return;
       if (ev.key === "Escape") show("");
       else if (ev.key === "ArrowRight") step(1);
@@ -411,6 +419,7 @@ export function ConceptForge() {
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, [sel, show, step]);
+  const details = useForgeDetails(self ? { id: sel, name: gameUnit?.unit.name ?? concept?.name ?? mix?.n ?? "", ...self, weapons } : null, opponents, originals, show);
   /** True while the list stands beside the stage: not on a narrow window, and not when the owner has hidden it. */
   const listBeside = () => !!sel && (wallRef.current?.offsetWidth ?? 0) > 0;
   const browse = (d: { h?: string; t?: string }) => { setDonor(d); setSource("mixes"); setSentTo(""); setKind("all"); setWeapon(""); setQuery(""); if (!listBeside()) show(""); };
@@ -564,9 +573,9 @@ export function ConceptForge() {
               <p className="cf-desc">{gameUnit.unit.description}</p>
               {onStage ? <StoryCard story={onStage.story} chapter={onStage.chapter} onChapter={() => openChapter(onStage.faction)}
                 people={onStage.people} paint={pal.factions[onStage.faction]?.paint} onPerson={id => openPerson(onStage.faction, id)} /> : null}
-              {gameUnit.unit.health ? <p className="cf-meta">{gameUnit.unit.health} HP · {gameUnit.unit.armor} armor</p> : null}
+              {gameUnit.unit.health ? <p className="cf-meta"><button onClick={details.health}>{gameUnit.unit.health} HP</button> · <button onClick={details.armor}>{gameUnit.unit.armor} armor</button></p> : null}
               <ul className="cf-weapons">{weapons.map(w => (
-                <li key={w.id}><b>{w.label}</b><span>{w.damage} damage{w.burst > 1 ? ` ×${w.burst}` : ""} · {w.range} cells · {seconds(w.reloadTicks)}{w.targets.includes("Air") ? " · hits aircraft" : ""}</span></li>
+                <li key={w.id}><button onClick={() => details.weapon(w)}><b>{w.label}</b><span>{w.damage} damage{w.burst > 1 ? ` ×${w.burst}` : ""} · {w.range} cells · {seconds(w.reloadTicks)}{w.targets.includes("Air") ? " · hits aircraft" : ""}</span></button></li>
               ))}</ul>
             </aside>
           ) : info ? (
@@ -576,13 +585,13 @@ export function ConceptForge() {
               {onStage ? <StoryCard story={onStage.story} chapter={onStage.chapter} onChapter={() => openChapter(onStage.faction)}
                 people={onStage.people} paint={pal.factions[onStage.faction]?.paint} onPerson={id => openPerson(onStage.faction, id)}
                 voice={art ? voiceModel(index?.voices, paintAs, art.kind) : null} voiceFaction={paintAs} /> : null}
-              <Bars stats={info.stats} />
-              {art ? <p className="cf-meta">{art.health} HP · {art.armor} armor</p> : null}
+              <Bars stats={info.stats} onOpen={(stat, value) => details.rating(info.name, stat, value)} />
+              {art ? <p className="cf-meta"><button onClick={details.health}>{art.health} HP</button> · <button onClick={details.armor}>{art.armor} armor</button></p> : null}
               {concept?.play ? <PlayCard play={concept.play} faction={concept.play.faction ?? concept.faction} known={originals}
                 thumb={k => <Thumb id={k.id} kind={k.kind} faction={k.faction} />} onOpen={id => show(id, true)} /> : null}
               {art ? <VoicePanel art={art} voices={index?.voices} faction={paintAs} /> : null}
               <ul className="cf-weapons">{weapons.map(w => (
-                <li key={w.id}><b>{w.label}</b><span>{w.damage} damage{w.burst > 1 ? ` ×${w.burst}` : ""} · {w.range} cells · {seconds(w.reloadTicks)}{w.targets.includes("Air") ? " · hits aircraft" : ""}</span></li>
+                <li key={w.id}><button onClick={() => details.weapon(w)}><b>{w.label}</b><span>{w.damage} damage{w.burst > 1 ? ` ×${w.burst}` : ""} · {w.range} cells · {seconds(w.reloadTicks)}{w.targets.includes("Air") ? " · hits aircraft" : ""}</span></button></li>
               ))}</ul>
               {mix ? <>
                 <h3>Made from</h3>

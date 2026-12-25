@@ -13,6 +13,7 @@ import { ModelThumb } from "./Filmstrip";
 import { glbSnapshot, useGlbSnapshots } from "./GlbStage";
 import { soundSummary } from "./SoundsPanel";
 import { useActorSounds } from "./sound-data";
+import { useStudioDetails, type TallyKey } from "./studio-details";
 
 export type ChainData = {
   current: { item: StageItem | null; tag: string };
@@ -116,23 +117,24 @@ export const AssetChain = memo(function AssetChain({ data, step, onStep, frames,
 
 /** Roster progress, one actor per count, always over the same denominator. */
 export function RosterTally({ counts }: { counts: RosterCounts | null }) {
+  const details = useStudioDetails();
   if (!counts?.total) return null;
-  const items: [string, number, string][] = [
-    ["3D models", counts.models3d, "Actors with a generated 3D model (GLB)"],
-    ["Game models", counts.gameModels, "Actors with a native VXL/SHP candidate made from that 3D model"],
+  const items: [string, number, string, TallyKey][] = [
+    ["3D models", counts.models3d, "Actors with a generated 3D model (GLB)", "model3d"],
+    ["Game models", counts.gameModels, "Actors with a native VXL/SHP candidate made from that 3D model", "gameModel"],
     // After a promotion the release plays the preview's art: the column then counts what is in the game.
     counts.inPreview > 0 && counts.released === counts.inPreview
-      ? ["In game", counts.released, "Actors whose new model the release plays (promoted from the local preview)"]
-      : ["In preview", counts.inPreview, "Actors whose candidate is installed in the local preview mod"],
-    ["Decided", counts.decided, "Actors whose battlefield model you have decided"],
+      ? ["In game", counts.released, "Actors whose new model the release plays (promoted from the local preview)", "released"]
+      : ["In preview", counts.inPreview, "Actors whose candidate is installed in the local preview mod", "inPreview"],
+    ["Decided", counts.decided, "Actors whose battlefield model you have decided", "decided"],
   ];
   return (
     <div className="chain-tally" aria-label="New roster progress">
-      {items.map(([label, n, title]) => (
-        <span key={label} title={`${title}: ${n} of ${counts.total}`}>
+      {items.map(([label, n, title, key]) => (
+        <button type="button" key={label} title={`${title}: ${n} of ${counts.total}`} onClick={() => details.tally(key)}>
           <i style={{ ["--done" as string]: n / counts.total }} aria-hidden="true" />
           <b>{n}</b><small>/{counts.total}</small> {label}
-        </span>
+        </button>
       ))}
     </div>
   );

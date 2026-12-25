@@ -33,6 +33,8 @@ import { encounterHref } from "../../../lib/art-lab/sandbox";
 import { UnitHistory } from "./review/History";
 import { GlbStage } from "./review/GlbStage";
 import { ReviewBoard } from "./review/ReviewBoard";
+import { StudioDetailsProvider } from "./review/studio-details";
+import { DetailProvider } from "../admin-kit/admin-kit";
 import { UnitGameplayPanel } from "./review/UnitGameplayPanel";
 import { RealWorldPanel } from "./review/RealWorld";
 import type { MapTint } from "./viewSettings";
@@ -67,7 +69,12 @@ async function post(action: ReviewAction, mode: StudioMode): Promise<ReviewEntry
  * RTSAI-Art/review.json through the dev-only API; nothing reaches the mod until a separate export.
  */
 /** `shared`: the public, read-only Studio (rtsai.net/faction-studio): browse art; decisions stay in the owner's local app. */
-export function ReviewApp({ units, tints, shared = false }: { units: ReviewUnit[]; tints: MapTint[]; shared?: boolean }) {
+type ReviewAppProps = { units: ReviewUnit[]; tints: MapTint[]; shared?: boolean };
+/** The Studio; its details panel comes with it, because the local app mounts this without the admin pages' frame. */
+export function ReviewApp(props: ReviewAppProps) {
+  return <DetailProvider><Review {...props} /></DetailProvider>;
+}
+function Review({ units, tints, shared = false }: ReviewAppProps) {
   const [mode, setMode] = useState<StudioMode>("ra2");
   // The mod library: other projects' mods the Studio can read from this machine.
   const [mods, setMods] = useState<ModListing[]>([]);
@@ -468,6 +475,12 @@ export function ReviewApp({ units, tints, shared = false }: { units: ReviewUnit[
   }, [toast]);
 
   const selectUnit = useCallback((id: string) => { selectSound.current = id; setSelected(id); setFocusKey(AUTO); setStep(AUTO); setLab({ zoom: null, spin: false, animation: "stand", turret: 0 }); }, []);
+  /** Open a unit in the asset chain, from wherever it was listed. */
+  const goUnit = useCallback((id: string) => {
+    const has = (f: string) => rostersById.get(f)?.some(r => r.unit.id === id);
+    if (!has(factionId)) { const home = factionIds.find(has); if (home) setFaction(home); }
+    selectUnit(id); setSurface("art");
+  }, [selectUnit, rostersById, factionId, factionIds]);
   // A faction switch repaints everything: let that paint present before the new unit's frames render.
   const changeFaction = useCallback((id: string) => { frames.hold(SWITCH_HOLD_MS); frames.clearQueue(); setFaction(id); setSelected(null); setFocusKey(AUTO); setStep(AUTO); setLab({ zoom: null, spin: false, animation: "stand", turret: 0 }); }, [frames]);
   const changeSlot = useCallback((s: SlotId) => { setIconMode(s === "icon"); if (s === "concept") setStep("design"); else if (s === "model" && step === "design") setStep(AUTO); setFocusKey(AUTO); setLab({ zoom: null }); }, [step]);
@@ -583,6 +596,7 @@ export function ReviewApp({ units, tints, shared = false }: { units: ReviewUnit[
   const board = surface === "board" && mode === "ra2" && !shared;
 
   return (
+    <StudioDetailsProvider units={units} workspace={workspace} library={library} preview={preview} review={state?.review} roster={roster} goUnit={goUnit}>
     <div className={`lab${surface === "arena" ? " is-encounter" : ""}${board ? " is-board" : ""}${authored ? " is-authored" : ""}`}>
       {sourcesOpen && <SourceLibrary shared={shared} mode={mode} roster={roster} onClose={() => setSourcesOpen(false)} onSounds={mode === "ra2" && !shared ? () => { setSourcesOpen(false); setSoundsOpen(true); } : undefined} />}
       {unit && <UnitSounds soundsKey={unitSoundKey} frames={frames} item={focused?.item ?? null} takeSelect={takeSelect} />}
@@ -599,7 +613,7 @@ export function ReviewApp({ units, tints, shared = false }: { units: ReviewUnit[
             : !state ? <p className="lab-empty">Loading the workspace…</p>
             : !unit ? <p className="lab-empty">{roster ? "No units." : isModMode(mode) ? "Reading the mod’s rules and art… a large mod takes up to a minute the first time." : "Reading the game roster…"}</p>
             : board ? <ReviewBoard factions={boardFactions} factionId={boardFaction} onFaction={changeFaction} unitsFor={boardUnitsFor} allUnits={boardUnits} workspace={workspace} review={state.review} preview={preview}
-                frames={frames} tints={tints} decide={send} onOpen={id => { selectUnit(id); setSurface("art"); }} />
+                frames={frames} tints={tints} decide={send} onOpen={goUnit} />
             : surface === "arena" ? (encounterLink
               ? <p className="lab-empty">The Encounter is the browser game’s battle sandbox now: the game’s own simulation, with results, a replay and a native check. <a href={encounterLink} target="_blank" rel="noreferrer">Open it with {unit.name} →</a></p>
               : isModMode(mode) ? <p className="lab-empty">The Encounter runs RTS AI’s own game; other projects’ mods are for browsing their art.</p>
@@ -629,5 +643,6 @@ export function ReviewApp({ units, tints, shared = false }: { units: ReviewUnit[
         </aside>}
       </div>
     </div>
+    </StudioDetailsProvider>
   );
 }

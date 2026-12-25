@@ -12,6 +12,7 @@ import type { BehaviorFacts } from "../../../../lib/art-lab/behavior";
 import { spriteAnimations } from "../../../../lib/art-lab/sprite-anim";
 import { setLab, useLab } from "./lab-store";
 import type { ReviewUnit,Version } from "./versions";
+import { useStudioDetails } from "./studio-details";
 import { AnimationReadiness } from "./AnimationReadiness";
 import { voxelAnimationParts, voxelCycleLabel } from "../../../../lib/art-lab/voxel-animation";
 import { FIRE_ACTION, fireActions } from "../../../../lib/art-lab/fire";
@@ -72,28 +73,30 @@ export function ActionRow({ unit, version, onEncounter }: { unit: ReviewUnit; ve
 /** The Checks step: what the art tools measured for this candidate, failing checks first. Never the owner's decision. */
 export function ChecksPanel({ checks, actions, candidate, label }: { checks: MeasuredGroup[]; actions: ActionCheck[]; candidate: Candidate | null; label: string | null }) {
   const mark = (pass: boolean | null) => pass === true ? <Check size={14} strokeWidth={3} className="is-good" /> : pass === false ? <X size={14} strokeWidth={3} className="is-bad" /> : <Minus size={14} />;
+  const details = useStudioDetails();
   const { failing, failedGroups, passing } = failingFirst(checks);
   const families = [...new Set(checks.flatMap(g => g.family))];
-  const row = (r: MeasuredRow, key: string) => <li key={key} title={r.why}>{mark(r.pass)}<span>{r.label}<small>{[r.value !== null ? `${Math.abs(r.value) >= 100 ? Math.round(r.value) : +r.value.toFixed(3)}` : null, r.stock, r.range ? `needs ${r.range}` : null].filter(Boolean).join(" · ")}</small></span><b>{r.pass ? "pass" : "fail"}</b></li>;
+  const row = (g: MeasuredGroup, r: MeasuredRow) => <li key={`${g.file}:${r.metric}`} title={r.why}><button type="button" onClick={() => details.check(g, r, label)}>{mark(r.pass)}<span>{r.label}<small>{[r.value !== null ? `${Math.abs(r.value) >= 100 ? Math.round(r.value) : +r.value.toFixed(3)}` : null, r.stock, r.range ? `needs ${r.range}` : null].filter(Boolean).join(" · ")}</small></span><b>{r.pass ? "pass" : "fail"}</b></button></li>;
   return <aside className="lab-panel studio-facts studio-checks"><div className="studio-panel-head"><span className="lab-label">CHECKS</span><h2>{label ?? "No candidate"}</h2>
     <p>{!candidate ? "Nothing to check until a game model exists." : !checks.length ? "Not measured yet. The art route has saved no results for this candidate." : `Measured by the art tools${families.length ? ` against stock ${families.join(", ")}` : ""}. A pass is not your approval.`}</p></div>
     {(failing.length > 0 || failedGroups.length > 0) && <section><h3 className="is-bad">Failing</h3><ul className="studio-check-list">
-      {failing.map(({ group, row: r }) => row(r, `${group.file}:${r.metric}`))}
+      {failing.map(({ group, row: r }) => row(group, r))}
       {failedGroups.map(g => <li key={`${g.file}:${g.title}`}>{mark(false)}<span>{g.title}<small>{g.problems.join("; ") || g.tool}</small></span><b>fail</b></li>)}
     </ul></section>}
     {checks.map(g => { const ok = passing.find(p => p.group === g)?.rows ?? []; if (!ok.length && !g.notes.length && !(g.pass === true && !g.rows.length)) return null; return <section key={`${g.file}:${g.title}`}><h3>{g.title}<small>{g.tool}</small></h3>
-      <ul className="studio-check-list">{g.pass === true && !g.rows.length && <li>{mark(true)}<span>{g.title}<small>{g.file}</small></span><b>pass</b></li>}{ok.map(r => row(r, `${g.file}:${r.metric}`))}{g.notes.map(n => <li key={n}>{mark(null)}<span>{n}</span><b /></li>)}</ul></section>; })}
+      <ul className="studio-check-list">{g.pass === true && !g.rows.length && <li>{mark(true)}<span>{g.title}<small>{g.file}</small></span><b>pass</b></li>}{ok.map(r => row(g, r))}{g.notes.map(n => <li key={n}>{mark(null)}<span>{n}</span><b /></li>)}</ul></section>; })}
     {actions.length > 0 && <section><h3>Actions in its own art</h3><ul className="studio-check-list">{actions.map(a => <li key={a.id}>{mark(a.present ? true : false)}<span>{a.label}</span><b>{a.present ? "yes" : "missing"}</b></li>)}</ul>{actions.find(a => a.note) && <p className="lab-hint">{actions.find(a => a.note)!.note}</p>}</section>}
   </aside>;
 }
 
 export function BehaviorPanel({ unit, facts }: { unit: ReviewUnit; facts: BehaviorFacts | null }) {
+  const details = useStudioDetails();
   const common = (a: { detail: string }) => /rank-|crate-|invulnerability/.test(a.detail);
   const card = (a: { id: string; label: string; detail: string }) => <div className="studio-behavior" key={a.id}><b>{a.label}</b><p>{a.detail}</p></div>;
   if (!facts) return <aside className="lab-panel studio-facts"><div className="studio-panel-head"><span className="lab-label">ACTOR & BEHAVIOR</span><h2>{unit.name}</h2><p>Loading the actor’s game rules…</p></div></aside>;
   return <aside className="lab-panel studio-facts"><div className="studio-panel-head"><span className="lab-label">ACTOR & BEHAVIOR</span><h2>{unit.name}</h2><p>{unit.category === "defense" ? "Defense structure" : unit.role}</p></div>
-    <ActorSourceDetails unit={unit}/><div className="studio-fact-grid"><div><small>Health</small><b>{facts?.health ?? "—"}</b></div><div><small>Armor</small><b>{facts?.armor ?? "—"}</b></div><div><small>Speed</small><b>{facts?.speed ?? "Stationary"}</b></div><div><small>Footprint</small><b>{facts?.footprint ?? "Mobile"}</b></div></div>
-    <section><h3>Weapons</h3>{facts?.weapons.length ? facts.weapons.map((w, i) => <div className="studio-weapon" key={`${w.id}-${i}`}><b>{w.id}</b><span>{w.projectile}</span><div><strong>{w.range}</strong> cell range <i>·</i> <strong>{w.reload / 25}s</strong> reload</div><small>{w.burst > 1 ? `${w.burst}-shot burst · ` : ""}{w.damage ?? "Special"} damage {w.minRange >= .01 ? `· ${w.minRange} cell minimum` : ""}</small><small>{w.targets.length ? w.targets.join(" · ") : "Engine default targets"}</small>{w.condition && <small title={w.condition}>When {w.condition.replaceAll("rank-elite", "elite")}</small>}</div>) : <p className="lab-hint">No direct weapon. Explore production, support or transport.</p>}</section>
+    <ActorSourceDetails unit={unit}/><div className="studio-fact-grid"><button type="button" onClick={() => details.stat(unit, facts, "health")}><small>Health</small><b>{facts?.health ?? "—"}</b></button><button type="button" onClick={() => details.stat(unit, facts, "armor")}><small>Armor</small><b>{facts?.armor ?? "—"}</b></button><button type="button" onClick={() => details.stat(unit, facts, "speed")}><small>Speed</small><b>{facts?.speed ?? "Stationary"}</b></button><button type="button" onClick={() => details.stat(unit, facts, "footprint")}><small>Footprint</small><b>{facts?.footprint ?? "Mobile"}</b></button></div>
+    <section><h3>Weapons</h3>{facts?.weapons.length ? facts.weapons.map((w, i) => <div className="studio-weapon" key={`${w.id}-${i}`}><button type="button" className="studio-open" onClick={() => details.weapon(unit, w)}>{w.id}</button><span>{w.projectile}</span><div><strong>{w.range}</strong> cell range <i>·</i> <strong>{w.reload / 25}s</strong> reload</div><small>{w.burst > 1 ? `${w.burst}-shot burst · ` : ""}{w.damage ?? "Special"} damage {w.minRange >= .01 ? `· ${w.minRange} cell minimum` : ""}</small><small>{w.targets.length ? w.targets.join(" · ") : "Engine default targets"}</small>{w.condition && <small title={w.condition}>When {w.condition.replaceAll("rank-elite", "elite")}</small>}</div>) : <p className="lab-hint">No direct weapon. Explore production, support or transport.</p>}</section>
     <section><h3>What makes it different</h3>{facts?.description && <p className="lab-hint">{facts.description}</p>}{facts?.actions.filter(a => !common(a)).map(card)}{facts?.actions.some(common) && <details><summary>Veterancy, crates & protection</summary>{facts.actions.filter(common).map(card)}</details>}</section>
     <p className="studio-evidence">Configured · read from game rules.<br />Balance is measured in the Arena.</p>
   </aside>;

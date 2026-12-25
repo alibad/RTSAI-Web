@@ -15,6 +15,7 @@ import {
 } from "../../../lib/story/parse";
 import { Markdown, inline } from "./Markdown";
 import type { ArsenalView } from "./ArsenalWall";
+import { barState, useStoryDetails, type StoryDetails } from "./story-details";
 import "./story.css";
 
 // The arsenal carries a few hundred records: its code and data load when the wall or a dossier's strip is shown.
@@ -94,6 +95,7 @@ export function StoryWorkspace() {
     window.dispatchEvent(new Event(NAV_EVENT));
     window.scrollTo({ top: 0 });
   }, [setDraft]);
+  const details = useStoryDetails(data, useCallback((id: string) => go({ v: "faction", id }), [go]));
   // Inside the wall a click picks a card or a filter: the address follows, the page stays where it is.
   const onArsenal = useCallback((next: ArsenalView) => {
     window.history.pushState(null, "", viewQuery({ v: "arsenal", ...next }));
@@ -128,13 +130,13 @@ export function StoryWorkspace() {
     {data.problems.length > 0 && <Problems items={data.problems.map(p => `${p.file}: ${p.problem}`)} />}
     {draft ? <Editor draft={draft} live={live} onChange={setDraft} onSave={save} onCancel={() => setDraft(null)} />
       : view.v === "arsenal" ? <Suspense fallback={<p className="st-empty">Opening the arsenal…</p>}><ArsenalWall view={view} onView={onArsenal} /></Suspense>
-      : view.v === "board" ? <Board data={data} go={go} onNew={name => {
+      : view.v === "board" ? <Board data={data} go={go} details={details} onNew={name => {
           const id = slug(name);
           if (!ID_PATTERN.test(id)) return;
           if (data.dossiers.some(d => d.id === id)) { go({ v: "faction", id }); return; }
           setDraft({ kind: "factions", id, isNew: true, text: dossierTemplate({ id, name: name.trim(), status: "proposed" }) });
         }} />
-      : view.v === "faction" ? <FactionView data={data} id={view.id} go={go} onEdit={d => setDraft({ kind: "factions", id: d.id, text: d.raw, isNew: false })} />
+      : view.v === "faction" ? <FactionView data={data} id={view.id} go={go} details={details} onEdit={d => setDraft({ kind: "factions", id: d.id, text: d.raw, isNew: false })} />
       : view.v === "bible" ? <BibleView data={data} doc={view.doc} go={go} onEdit={doc => {
           const note = data.notes.find(n => n.id === doc);
           setDraft(note ? { kind: "notes", id: note.id, text: note.raw, isNew: false } : { kind: "bible", id: "bible", text: data.bible?.raw ?? "## The direction\n\n", isNew: !data.bible });
@@ -145,7 +147,7 @@ export function StoryWorkspace() {
           if (data.arcs.some(a => a.id === id)) { go({ v: "arc", id }); return; }
           setDraft({ kind: "arcs", id, isNew: true, text: arcTemplate(id, title.trim()) });
         }} />
-      : <ArcView data={data} id={view.id} go={go} onEdit={a => setDraft({ kind: "arcs", id: a.id, text: a.raw, isNew: false })} />}
+      : <ArcView data={data} id={view.id} go={go} details={details} onEdit={a => setDraft({ kind: "arcs", id: a.id, text: a.raw, isNew: false })} />}
   </main>;
 }
 
@@ -181,7 +183,7 @@ function Meter({ value, label }: { value: number; label: string }) {
   return <span className="st-meter" role="img" aria-label={label} title={label}><i style={{ width: `${Math.round(value * 100)}%` }} /></span>;
 }
 
-function Board({ data, go, onNew }: { data: StoryData; go: (v: View) => void; onNew: (name: string) => void }) {
+function Board({ data, go, details, onNew }: { data: StoryData; go: (v: View) => void; details: StoryDetails; onNew: (name: string) => void }) {
   const [filter, setFilter] = useState<StoryStatus | "all">("all");
   const [family, setFamily] = useState<string>("all");
   const families = useMemo(() => [...new Set(data.dossiers.map(d => d.family).filter((f): f is string => !!f))].sort(), [data.dossiers]);
@@ -196,10 +198,10 @@ function Board({ data, go, onNew }: { data: StoryData; go: (v: View) => void; on
   };
   return <section className="st-board">
     <div className="st-stats">
-      <div><b>{data.dossiers.length}</b><span>dossiers</span></div>
-      <div><b>{totals.complete}</b><span>fully researched</span></div>
-      <div><b>{totals.sources}</b><span>sources</span></div>
-      <div><b>{totals.questions}</b><span>open questions</span></div>
+      <button type="button" onClick={() => details.dossiers("Dossiers", () => true, d => d.sources.length, "sources")}><b>{data.dossiers.length}</b><span>dossiers</span></button>
+      <button type="button" onClick={() => details.dossiers("Fully researched", d => d.missing.length === 0, d => d.sources.length, "sources", `every one of the ${CORE_SECTIONS.length} sections is written`)}><b>{totals.complete}</b><span>fully researched</span></button>
+      <button type="button" onClick={details.allSources}><b>{totals.sources}</b><span>sources</span></button>
+      <button type="button" onClick={details.allQuestions}><b>{totals.questions}</b><span>open questions</span></button>
     </div>
     <div className="st-toolbar">
       <div className="st-chips" role="group" aria-label="Show">
@@ -223,42 +225,41 @@ function Board({ data, go, onNew }: { data: StoryData; go: (v: View) => void; on
         <button type="submit" disabled={!ID_PATTERN.test(slug(name))}><Plus size={14} aria-hidden="true" />Start dossier</button>
       </form>
     </div>
-    {layout === "matrix" ? <Matrix dossiers={shown} go={go} /> : <div className="st-grid">{shown.map(d => {
+    {layout === "matrix" ? <Matrix dossiers={shown} go={go} details={details} /> : <div className="st-grid">{shown.map(d => {
       const catalogName = factionById(d.catalog ?? d.id)?.name;
-      return <button type="button" key={d.id} className="st-card" style={{ ["--accent" as string]: d.accent ?? "#6f7d58" }} onClick={() => go({ v: "faction", id: d.id })}>
+      return <article key={d.id} className="st-card" style={{ ["--accent" as string]: d.accent ?? "#6f7d58" }}>
         <span className="st-card-top"><span className={`st-status s-${d.status}`}>{STATUS_LABEL[d.status]}</span><Family d={d} /></span>
-        <h2>{d.name}</h2>
+        <h2><button type="button" className="st-card-open" onClick={() => go({ v: "faction", id: d.id })}>{d.name}</button></h2>
         {catalogName && catalogName !== d.name && <small className="st-aka">In game: {catalogName}</small>}
-        <span className="st-row"><span>Research</span><Meter value={researchScore(d)} label={`${d.have.length} of ${CORE_SECTIONS.length} research sections written`} /><b>{d.have.length}/{CORE_SECTIONS.length}</b></span>
-        {d.bar.length > 0 && <span className="st-row"><span>The bar</span><Meter value={barDone(d) / d.bar.length} label={`${barDone(d)} of ${d.bar.length} on the bar`} /><b>{barDone(d)}/{d.bar.length}</b></span>}
+        <button type="button" className="st-row" onClick={() => details.research(d)}><span>Research</span><Meter value={researchScore(d)} label={`${d.have.length} of ${CORE_SECTIONS.length} research sections written`} /><b>{d.have.length}/{CORE_SECTIONS.length}</b></button>
+        {d.bar.length > 0 && <button type="button" className="st-row" onClick={() => details.bar(d)}><span>The bar</span><Meter value={barDone(d) / d.bar.length} label={`${barDone(d)} of ${d.bar.length} on the bar`} /><b>{barDone(d)}/{d.bar.length}</b></button>}
         <span className="st-card-foot">
-          <span>{d.sources.length} source{d.sources.length === 1 ? "" : "s"}</span>
-          <span>{d.questions.length} question{d.questions.length === 1 ? "" : "s"}</span>
+          <button type="button" onClick={() => details.sources(d)}>{d.sources.length} source{d.sources.length === 1 ? "" : "s"}</button>
+          <button type="button" onClick={() => details.questions(d)}>{d.questions.length} question{d.questions.length === 1 ? "" : "s"}</button>
           <span>{d.researched ? `Checked ${d.researched}` : "Not researched yet"}</span>
         </span>
         {d.problems.length > 0 && <span className="st-card-warn"><TriangleAlert size={12} aria-hidden="true" />{d.problems.length} file problem{d.problems.length === 1 ? "" : "s"}</span>}
-      </button>;
+      </article>;
     })}</div>}
   </section>;
 }
 
 /** Every faction against the six research sections and the nine bar items: where the gaps are, at a glance. */
-function Matrix({ dossiers, go }: { dossiers: Dossier[]; go: (v: View) => void }) {
+function Matrix({ dossiers, go, details }: { dossiers: Dossier[]; go: (v: View) => void; details: StoryDetails }) {
   return <div className="st-matrix-wrap"><table className="st-matrix">
     <thead><tr><th scope="col">Faction</th>
-      {CORE_SECTIONS.map(c => <th scope="col" key={c.key} className="st-mx-head"><span>{c.title}</span></th>)}
+      {CORE_SECTIONS.map(c => <th scope="col" key={c.key} className="st-mx-head"><button type="button" onClick={() => details.dossiers(c.title, d => d.have.includes(c.key), d => d.sources.length, "sources", `of ${dossiers.length} dossiers have this section`)}>{c.title}</button></th>)}
       <th scope="col" className="st-mx-gap" aria-hidden="true" />
-      {BAR.map(b => <th scope="col" key={b} className="st-mx-head bar"><span>{b}</span></th>)}
-      <th scope="col" className="st-mx-head num"><span>Sources</span></th>
+      {BAR.map(b => <th scope="col" key={b} className="st-mx-head bar"><button type="button" onClick={() => details.barItem(b)}>{b}</button></th>)}
+      <th scope="col" className="st-mx-head num"><button type="button" onClick={details.allSources}>Sources</button></th>
     </tr></thead>
     <tbody>{dossiers.map(d => {
-      const bar = new Map(d.bar.map(b => [b.label.toLowerCase(), b.done]));
-      return <tr key={d.id} onClick={() => go({ v: "faction", id: d.id })}>
-        <th scope="row"><button type="button" style={{ ["--accent" as string]: d.accent ?? "#6f7d58" }} onClick={e => { e.stopPropagation(); go({ v: "faction", id: d.id }); }}>{d.name}</button><small className={`st-status s-${d.status}`}>{STATUS_LABEL[d.status]}</small></th>
-        {CORE_SECTIONS.map(c => { const on = d.have.includes(c.key); return <td key={c.key} className={on ? "on" : "off"} title={`${c.title}: ${on ? "written" : "missing"}`}><span aria-label={on ? "written" : "missing"} /></td>; })}
+      return <tr key={d.id}>
+        <th scope="row"><button type="button" style={{ ["--accent" as string]: d.accent ?? "#6f7d58" }} onClick={() => go({ v: "faction", id: d.id })}>{d.name}</button><small className={`st-status s-${d.status}`}>{STATUS_LABEL[d.status]}</small></th>
+        {CORE_SECTIONS.map(c => { const on = d.have.includes(c.key); return <td key={c.key} className={on ? "on" : "off"} title={`${c.title}: ${on ? "written" : "missing"}`}><button type="button" aria-label={`${d.name}, ${c.title}: ${on ? "written" : "missing"}`} onClick={() => details.section(d, c.key)}><span /></button></td>; })}
         <td className="st-mx-gap" aria-hidden="true" />
-        {BAR.map(b => { const v = bar.get(b.toLowerCase()); return <td key={b} className={v === undefined ? "na" : v ? "on bar" : "off"} title={`${b}: ${v === undefined ? "not tracked" : v ? "done" : "not yet"}`}><span aria-label={v === undefined ? "not tracked" : v ? "done" : "not yet"} /></td>; })}
-        <td className="num"><b>{d.sources.length}</b></td>
+        {BAR.map(b => { const v = barState(d, b); return <td key={b} className={v === "not tracked" ? "na" : v === "done" ? "on bar" : "off"} title={`${b}: ${v}`}><button type="button" aria-label={`${d.name}, ${b}: ${v}`} onClick={() => details.barItem(b, d)}><span /></button></td>; })}
+        <td className="num"><button type="button" aria-label={`${d.name}: ${d.sources.length} sources`} onClick={() => details.sources(d)}><b>{d.sources.length}</b></button></td>
       </tr>;
     })}</tbody>
   </table></div>;
@@ -268,7 +269,7 @@ function BackBar({ onBack, label, children }: { onBack: () => void; label: strin
   return <div className="st-backbar"><button type="button" className="st-back" onClick={onBack}><ArrowLeft size={14} aria-hidden="true" />{label}</button><div className="st-actions">{children}</div></div>;
 }
 
-function FactionView({ data, id, go, onEdit }: { data: StoryData; id: string; go: (v: View) => void; onEdit: (d: Dossier) => void }) {
+function FactionView({ data, id, go, details, onEdit }: { data: StoryData; id: string; go: (v: View) => void; details: StoryDetails; onEdit: (d: Dossier) => void }) {
   const d = data.dossiers.find(x => x.id === id);
   if (!d) return <><BackBar onBack={() => go({ v: "board" })} label="All factions" /><p className="st-empty">No dossier named “{id}”.</p></>;
   const studio = studioHref(d); const pub = publicHref(d);
@@ -287,19 +288,19 @@ function FactionView({ data, id, go, onEdit }: { data: StoryData; id: string; go
       <h2>{d.name}</h2>
       {catalogName && catalogName !== d.name && <small className="st-aka">In game: {catalogName}</small>}
       <Lead text={d.lead} />
-      {d.missing.length > 0 && <p className="st-missing">Still to write: {d.missing.map(k => CORE_SECTIONS.find(c => c.key === k)!.title).join(", ")}.</p>}
+      {d.missing.length > 0 && <p className="st-missing">Still to write: {d.missing.map((k, i) => <span key={k}>{i > 0 && ", "}<button type="button" className="st-inline" onClick={() => details.section(d, k)}>{CORE_SECTIONS.find(c => c.key === k)!.title}</button></span>)}.</p>}
     </header>
     {d.problems.length > 0 && <Problems items={d.problems} />}
     <div className="st-glance">
-      {[["Signature weapons", d.weapons.length], ["Story hooks", d.hooks.length], ["Sources", d.sources.length], ["Open questions", d.questions.length]].map(([label, n]) =>
-        <div key={label}><b>{n}</b><span>{label}</span></div>)}
-      {d.bar.length > 0 && <div><b>{barDone(d)}/{d.bar.length}</b><span>On the bar</span></div>}
+      {([["Signature weapons", d.weapons.length, details.weapons], ["Story hooks", d.hooks.length, details.hooks], ["Sources", d.sources.length, details.sources], ["Open questions", d.questions.length, details.questions]] as const).map(([label, n, show]) =>
+        <button type="button" key={label} onClick={() => show(d)}><b>{n}</b><span>{label}</span></button>)}
+      {d.bar.length > 0 && <button type="button" onClick={() => details.bar(d)}><b>{barDone(d)}/{d.bar.length}</b><span>On the bar</span></button>}
     </div>
     {d.weapons.length > 0 && <section className="st-band"><h3>Signature weapons</h3>
-      <ul className="st-tiles">{d.weapons.map((w, i) => <li key={i}><b>{inline(w.name)}</b>{w.text && <span>{inline(firstSentence(w.text))}</span>}</li>)}</ul></section>}
+      <ul className="st-tiles">{d.weapons.map((w, i) => <li key={i}><button type="button" onClick={() => details.one(d, "Signature weapon", w)}><b>{inline(w.name)}</b>{w.text && <span>{inline(firstSentence(w.text))}</span>}</button></li>)}</ul></section>}
     <Suspense fallback={null}><ArsenalBand faction={d.catalog ?? d.id} dossier={d.id} onOpen={v => go({ v: "arsenal", ...v })} /></Suspense>
     {d.hooks.length > 0 && <section className="st-band"><h3>Story hooks</h3>
-      <ul className="st-tiles hooks">{d.hooks.map((h, i) => { const n = namedItem(h); return <li key={i}><b>{inline(n.name)}</b>{n.text && <span>{inline(firstSentence(n.text))}</span>}</li>; })}</ul></section>}
+      <ul className="st-tiles hooks">{d.hooks.map((h, i) => { const n = namedItem(h); return <li key={i}><button type="button" onClick={() => details.one(d, "Story hook", n)}><b>{inline(n.name)}</b>{n.text && <span>{inline(firstSentence(n.text))}</span>}</button></li>; })}</ul></section>}
     <div className="st-dossier-body">
       <div className="st-col">
         {sections.map((s, i) => s.body.trim() && s.key !== "hooks" ? <details key={i} className="st-section st-fold" open={s.key === "snapshot"}>
@@ -309,7 +310,7 @@ function FactionView({ data, id, go, onEdit }: { data: StoryData; id: string; go
       </div>
       <aside className="st-col st-side">
         {d.bar.length > 0 && <section className="st-section"><h3>The bar <small>{barDone(d)}/{d.bar.length}</small></h3>
-          <ul className="st-bar">{d.bar.map((b, i) => <li key={i} className={b.done ? "done" : ""}><span className="st-box">{b.done ? <Check size={11} aria-label="Done" /> : null}</span><span><b>{b.label}</b>{b.note && <> {inline(b.note)}</>}</span></li>)}</ul>
+          <ul className="st-bar">{d.bar.map((b, i) => <li key={i} className={b.done ? "done" : ""}><span className="st-box">{b.done ? <Check size={11} aria-label="Done" /> : null}</span><span><button type="button" className="st-inline" onClick={() => details.barItem(b.label, d)}>{b.label}</button>{b.note && <> {inline(b.note)}</>}</span></li>)}</ul>
           {d.bar.length < BAR.length && <small className="st-hint">The full bar has {BAR.length} items (story/README.md).</small>}</section>}
         {d.questions.length > 0 && <section className="st-section"><h3>Open questions</h3><ul className="st-questions">{d.questions.map((q, i) => <li key={i}>{inline(q)}</li>)}</ul></section>}
         <section className="st-section"><h3>Sources <small>{d.sources.length}</small></h3>
@@ -390,7 +391,7 @@ function ArcList({ data, go, onNew }: { data: StoryData; go: (v: View) => void; 
   </section>;
 }
 
-function ArcView({ data, id, go, onEdit }: { data: StoryData; id: string; go: (v: View) => void; onEdit: (a: Arc) => void }) {
+function ArcView({ data, id, go, details, onEdit }: { data: StoryData; id: string; go: (v: View) => void; details: StoryDetails; onEdit: (a: Arc) => void }) {
   const a = data.arcs.find(x => x.id === id);
   if (!a) return <><BackBar onBack={() => go({ v: "arcs" })} label="All arcs" /><p className="st-empty">No arc named “{id}”.</p></>;
   let n = 0;
@@ -404,7 +405,7 @@ function ArcView({ data, id, go, onEdit }: { data: StoryData; id: string; go: (v
     </header>
     {a.problems.length > 0 && <Problems items={a.problems} />}
     {a.acts.length > 0 && <ol className="st-timeline" aria-label="Timeline">{a.acts.map((act, i) => <li key={i} style={{ flexGrow: Math.max(1, act.chapters.length) }}>
-      <b>{act.title}</b>
+      <button type="button" className="st-inline" onClick={() => details.act(a.title, act)}>{act.title}</button>
       <span className="st-tl-dots">{act.chapters.map((c, j) => <i key={j} title={c.name} />)}</span>
     </li>)}</ol>}
     <ol className="st-acts">{a.acts.map((act, i) => <li key={i} className="st-act">

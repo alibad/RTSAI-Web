@@ -8,6 +8,7 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from "react"
 import { candidateCost, declaredTurretOffset, formatCost, parseCandidateRules, type Candidate, type ReviewComment, type SlotDecision, type SlotId } from "../../../../lib/art-lab/review";
 import { appendChip, provenanceChain, quickChips, relativeTime } from "../../../../lib/art-lab/review-ui";
 import type { ReviewUnit, Version } from "./versions";
+import { useStudioDetails } from "./studio-details";
 
 export type Decide = {
   choose: (candidate: string) => void;
@@ -151,7 +152,7 @@ function Details({ unit, version, all, onClose, reference }: { unit: ReviewUnit;
   const closeRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !document.querySelector(".adm-layer")) onClose(); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
@@ -187,6 +188,7 @@ function Details({ unit, version, all, onClose, reference }: { unit: ReviewUnit;
 }
 
 function CandidateDetails({ c, all }: { c: Candidate; all: Candidate[] }) {
+  const details = useStudioDetails();
   const s = c.scores ?? {};
   const total = typeof s.total === "number" ? s.total : null;
   const parts = Object.entries(s).filter(([k, v]) => typeof v === "number" && k !== "total" && k !== "bar");
@@ -212,14 +214,14 @@ function CandidateDetails({ c, all }: { c: Candidate; all: Candidate[] }) {
       </section>
       <section>
         <h3 className="lab-label">Forge score</h3>
-        {total !== null ? <p className="lab-score"><b>{total}</b> / bar {String(s.bar ?? "—")}{s.passes === false ? " · below the bar" : ""}</p> : <p className="lab-hint">Not scored.</p>}
-        {parts.length > 0 && <div className="lab-scoreparts">{parts.map(([k, v]) => <span key={k}><small>{k}</small><b>{String(v)}</b></span>)}</div>}
+        {total !== null ? <p className="lab-score"><button type="button" className="studio-open" onClick={() => details.score(c, all)}>{total}</button> / bar {String(s.bar ?? "—")}{s.passes === false ? " · below the bar" : ""}</p> : <p className="lab-hint">Not scored.</p>}
+        {parts.length > 0 && <div className="lab-scoreparts">{parts.map(([k, v]) => <button type="button" key={k} onClick={() => details.score(c, all, k)}><small>{k}</small><b>{String(v)}</b></button>)}</div>}
         {c.critique && <p className="lab-prose">{c.critique}</p>}
         {Array.isArray(s.technicalNotes) && <ul className="lab-list">{(s.technicalNotes as string[]).map(n => <li key={n}>{n}</li>)}</ul>}
       </section>
       <section>
         <h3 className="lab-label">Cost</h3>
-        <p><b>{formatCost(cost)}</b>{cost.parts.length ? <span className="lab-hint"> · {cost.parts.join(" + ")}</span> : null}</p>
+        <p><button type="button" className="studio-open" onClick={() => details.cost(c, all)}>{formatCost(cost)}</button>{cost.parts.length ? <span className="lab-hint"> · {cost.parts.join(" + ")}</span> : null}</p>
         <p className="lab-hint">Created {c.createdAt ? new Date(c.createdAt).toLocaleString() : "—"}{c.fixture ? " · fixture" : ""}</p>
       </section>
       {(c.kind === "voxel" || c.kind === "sprite") && (
