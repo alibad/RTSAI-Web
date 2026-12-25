@@ -393,8 +393,8 @@ export function FeedbackPanel({ user }: { user: User | null; openAuth?: (reason?
                 <span><CheckCircle2 size={28} /></span>
                 <p className="eyebrow">Saved privately</p>
                 <h2 id="feedback-title">Your feedback was saved privately.</h2>
-                <p>Receipt <strong>{success.receipt}</strong>. {success.notificationQueued ? "A Firebase mail alert was queued." : "The private issue is saved; no mail alert was confirmed."}</p>
-                <div>{success.issueUrl && <a href={success.issueUrl} target="_blank" rel="noreferrer">Open private issue</a>}<button type="button" onClick={close}>Done</button></div>
+                <p>Your report reached the team. Receipt <strong>{success.receipt}</strong>.</p>
+                <div><button type="button" onClick={close}>Done</button></div>
               </div>
             ) : (
               <form onSubmit={submit}>
