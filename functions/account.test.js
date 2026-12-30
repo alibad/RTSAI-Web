@@ -25,5 +25,6 @@ test("the team's deletion notice names only the account ID and the steps left by
   assert.match(notice.text, /humanquest-feedback\/issues\?q=label%3Aapp%3Artsai%20%22UID123abc%22/);
   assert.match(notice.text, /Google Group archive/);
   assert.match(notice.text, /Google Analytics/);
-  assert.match(notice.html, /<ol><li>GitHub feedback issues/);
+  assert.match(notice.text, /1\. GitHub feedback issues[\s\S]+2\. Google Group archive[\s\S]+3\. Google Analytics/);
+  assert.match(notice.html, /<a class="a" href="https:\/\/github\.com\/[^"]+"[^>]*>GitHub feedback issues/);
 });

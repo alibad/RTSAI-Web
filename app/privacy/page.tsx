@@ -55,7 +55,7 @@ export default function PrivacyPage() {
       </section>
       <section>
         <h2>Activity notices to the team</h2>
-        <p>A sign-up, your first match, each multiplayer match start, game errors and product milestones send a private email to the RTS AI team. It includes your display name and account ID, an approximate location derived from your network address (region and country), your browser and operating system, and the page you came from. It does not include your email address or your city. These notices are never sent to Google Analytics; copies are kept in our database and in the team&apos;s private email archive (a Google Group).</p>
+        <p>A sign-up, your first match, each multiplayer match start, game errors and product milestones send a private email to the RTS AI team. It includes your display name and account ID, an approximate location derived from your network address (region and country), your browser and operating system, and the page you came from. A game error&apos;s notice also says what failed, where in our code, and what you were playing (mode, map, faction, minutes), with links, email addresses, file paths and IDs masked. It does not include your email address or your city. These notices are never sent to Google Analytics; copies are kept in our database and in the team&apos;s private email archive (a Google Group).</p>
       </section>
       <section>
         <h2>Multiplayer</h2>

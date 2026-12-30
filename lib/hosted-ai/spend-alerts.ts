@@ -1,4 +1,5 @@
-import { escapeHtml } from "../feedback";
+import { BRAND } from "../email/brand";
+import { renderEmail } from "../email/email-kit";
 import { mailConfigured as firebaseMailConfigured, mailGroup, sendFirebaseEmail } from "../firebase-mail";
 import { usdFromMicros } from "./config";
 import type { UsageStore } from "./store";
@@ -60,16 +61,23 @@ const usd = (micros: number) => `$${usdFromMicros(micros).toFixed(2)}`;
 
 export function createSpendAlertEmail(input: { day: string; thresholdPercent: number; spentMicros: number; capMicros: number }) {
   const { day, thresholdPercent, spentMicros, capMicros } = input;
-  const subject = `RTS AI hosted AI spend passed ${thresholdPercent}% of today's cap (${usd(spentMicros)} of ${usd(capMicros)})`;
-  const lines = [
-    `Hosted AI spend on ${day} (UTC) has reached ${usd(spentMicros)}, at least ${thresholdPercent}% of the ${usd(capMicros)} daily cap.`,
-    "At 100% the proxy refuses new model calls with 503 global_budget_exhausted until 00:00 UTC, and the game falls back to local AI or alert lines.",
-    "To raise the cap: set RTSAI_AI_GLOBAL_DAILY_CAP_USD in Vercel (takes effect on the next deployment).",
-    "To stop spend now: disable the API key in the Anthropic Console. RTSAI_AI_KILL_SWITCH=1 pauses calls after the next deployment.",
-  ];
-  const text = `${subject}\n\n${lines.join("\n\n")}\n`;
-  const html = `<!doctype html><html><body style="margin:0;background:#111411;color:#f0eee6;font-family:Arial,sans-serif"><div style="max-width:680px;margin:0 auto;padding:40px 24px"><p style="margin:0 0 8px;color:#ef5b3f;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">RTS AI hosted AI · spend alert</p><h1 style="margin:0 0 18px;font-size:28px;line-height:1.15">${escapeHtml(`${thresholdPercent}% of today's cap used`)}</h1>${lines.map((line) => `<p style="margin:0 0 14px;color:#d5d7cf;font-size:15px;line-height:1.55">${escapeHtml(line)}</p>`).join("")}</div></body></html>`;
-  return { subject, text, html };
+  return renderEmail(BRAND, {
+    subject: `RTS AI hosted AI spend passed ${thresholdPercent}% of today's cap (${usd(spentMicros)} of ${usd(capMicros)})`,
+    preview: "At 100% the game falls back to local AI until 00:00 UTC.",
+    kind: "Spend alert",
+    tone: thresholdPercent >= 80 ? "bad" : "warn",
+    title: `${thresholdPercent}% of today's AI budget is used`,
+    lead: `${usd(spentMicros)} of ${usd(capMicros)} on ${day} (UTC).`,
+    blocks: [
+      { type: "bars", rows: [{ label: "Spent", value: spentMicros / 1e6, shown: usd(spentMicros) }, { label: "Daily cap", value: capMicros / 1e6, shown: usd(capMicros) }] },
+      { type: "text", title: "What happens at 100%", text: "The proxy refuses new model calls with 503 global_budget_exhausted until 00:00 UTC, and the game falls back to local AI or alert lines." },
+      { type: "list", title: "What you can do", items: [
+        { title: "Raise the cap", text: "Set RTSAI_AI_GLOBAL_DAILY_CAP_USD in Vercel. It takes effect on the next deployment." },
+        { title: "Stop spending now", text: "Disable the API key in the Anthropic Console. RTSAI_AI_KILL_SWITCH=1 pauses calls after the next deployment." },
+      ] },
+    ],
+    why: "Sent to the RTS AI team at 50% and 80% of the daily cap.",
+  });
 }
 
 /**

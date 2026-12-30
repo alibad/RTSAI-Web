@@ -11,6 +11,8 @@
 //   mail/{id} naming the uid                 team emails about the player (event notices, feedback alerts)
 // Outside Firebase, and so finished by hand from the team notice: feedback issues on GitHub, the Google Group's copies
 // of team emails, and Google Analytics' records for the user ID.
+import { BRAND } from "./brand.js";
+import { renderEmail } from "./email-kit.js";
 import { FieldPath, FieldValue } from "firebase-admin/firestore";
 
 /** Deleting needs a sign-in from the last ten minutes, so an old session on a shared computer can't do it. */
@@ -128,17 +130,22 @@ export async function eraseAccount(db, auth, uid) {
 /** The team's to-do after a deletion: what went automatically, and the three places only a person can clear. */
 // Feedback issues live in the private Human Quest inbox, labelled app:rtsai (lib/github.ts, lib/feedback.ts).
 export function deletionNotice(uid, removed, { at = new Date(), issues = "https://github.com/alibad/humanquest-feedback/issues" } = {}) {
-  const done = Object.entries(removed).map(([what, n]) => `${what}: ${n}`).join(", ");
-  const steps = [
-    `GitHub feedback issues: search ${issues}?q=${encodeURIComponent(`label:app:rtsai "${uid}"`)} and delete what you find.`,
-    `Google Group archive (rtsai@googlegroups.com): search for ${uid} and delete those posts.`,
-    `Google Analytics: Explore → User explorer, find user ID ${uid}, and delete the user.`,
-  ];
-  const subject = "🗑️ Account deleted: 3 steps by hand";
-  const text = `A player deleted their RTS AI account on ${at.toISOString().slice(0, 16).replace("T", " ")} UTC.\n\nAccount ID: ${uid}\nRemoved automatically: ${done}\n\nStill to do by hand:\n${steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n`;
-  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const html = `<!doctype html><html><body style="font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#151a12;"><h2 style="font-size:18px;">${esc(subject)}</h2>`
-    + `<p>A player deleted their RTS AI account on ${esc(at.toISOString().slice(0, 16).replace("T", " "))} UTC.</p><p><b>Account ID:</b> ${esc(uid)}<br><b>Removed automatically:</b> ${esc(done)}</p>`
-    + `<p><b>Still to do by hand:</b></p><ol>${steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></body></html>`;
-  return { subject, text, html };
+  return renderEmail(BRAND, {
+    subject: "🗑️ Account deleted: 3 steps by hand",
+    preview: "The rest was removed automatically.",
+    kind: "To do", tone: "warn",
+    title: "A player deleted their account",
+    lead: "Their data here is gone. Three places only a person can clear are left.",
+    blocks: [{ type: "steps", items: [
+      { title: "GitHub feedback issues", url: `${issues}?q=${encodeURIComponent(`label:app:rtsai "${uid}"`)}`, text: "Open the search and delete what you find." },
+      { title: "Google Group archive", url: "https://groups.google.com/g/rtsai", text: `Search rtsai@googlegroups.com for ${uid} and delete those posts.` },
+      { title: "Google Analytics", url: "https://analytics.google.com/", text: `Explore → User explorer: find user ID ${uid} and delete the user.` },
+    ] }],
+    details: [
+      { label: "Account ID", value: uid },
+      { label: "Deleted (UTC)", value: at.toISOString().slice(0, 16).replace("T", " ") },
+      { label: "Removed automatically", value: Object.entries(removed).map(([what, n]) => `${what}: ${n}`).join(", ") },
+    ],
+    why: "Sent to the RTS AI team when a player deletes their account.",
+  });
 }

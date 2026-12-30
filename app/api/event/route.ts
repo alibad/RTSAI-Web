@@ -1,4 +1,5 @@
 import { COUNTER_LABELS, EVENTS, cleanProps, isEventName, isMilestone, ordinal, type EventName } from "../../../lib/event-registry";
+import { errorSummary, fromGame } from "../../../lib/error-email";
 import { eventEmail } from "../../../lib/event-email";
 import { recordDailyEvent } from "../../../lib/event-rollup";
 import { mailGroup, sendFirebaseEmail } from "../../../lib/firebase-mail";
@@ -27,6 +28,7 @@ function headlines(name: EventName, identity: FirebaseIdentity, props: Record<st
   const playerMilestones = "playerMilestones" in spec ? spec.playerMilestones : [1];
   if (spec.email === "milestones" && counts.player !== undefined && playerMilestones.includes(counts.player)) {
     if (name === "sign_up") out.push(`New sign-up: ${who(identity)}`);
+    else if (name === "game_error" && !fromGame(props)) out.push(`Error report that didn't come from the game (${who(identity)}, ${ordinal(counts.player)}): ${String(props.message ?? "no message").slice(0, 80)}`);
     else if (name === "game_error") out.push(`Game error for ${who(identity)} (${ordinal(counts.player)}): ${String(props.message ?? "unknown").slice(0, 80)}`);
     else if (counts.player === 1) out.push(`First ${COUNTER_LABELS[spec.player!]} for ${who(identity)}`);
     else out.push(`${who(identity)} reached their ${ordinal(counts.player)} ${COUNTER_LABELS[spec.player!]}`);
@@ -43,6 +45,8 @@ export function createEventHandler(deps: {
   reportError: typeof console.error;
   /** The day's rollup; feedback_sent is rolled up by /api/feedback, which every report passes through. */
   rollup?: typeof recordDailyEvent;
+  /** Tests explain an error without fetching the release's source maps. */
+  explainError?: (props: Record<string, string | number | boolean>) => ReturnType<typeof errorSummary>;
 }) {
   return async function handleEvent(request: Request) {
     const origin = request.headers.get("origin");
@@ -77,9 +81,10 @@ export function createEventHandler(deps: {
     if (lines.length && to.length) {
       const h = request.headers;
       try {
+        const summary = name === "game_error" ? await (deps.explainError ?? errorSummary)(props) : undefined;
         await deps.sendEmail({
           to, idToken: bearerToken(request),
-          ...eventEmail({ name, headline: lines.join(" · "), user: { uid: identity.uid, name: identity.name }, props, counts, context: {
+          ...eventEmail({ name, headline: lines.join(" · "), user: { uid: identity.uid, name: identity.name }, props, counts, summary, context: {
             at: new Date().toISOString(), country: h.get("x-vercel-ip-country") ?? "", region: decode(h.get("x-vercel-ip-country-region")),
             userAgent: h.get("user-agent") ?? "", referer: h.get("referer") ?? "",
           } }),

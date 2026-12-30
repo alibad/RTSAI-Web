@@ -69,15 +69,16 @@ test("the email is visual and scannable: big numbers, bar charts, errors, links;
   assert.deepEqual(model.modes.map((r) => [r.label, r.value, r.second]), [["Skirmish", 50, 30], ["Campaign", 15, 10], ["Multiplayer", 5, 0]]);
   assert.deepEqual(model.factions.map((r) => r.label), ["Russia", "America", "Iran"]);
   assert.equal(model.avgMinutes, 15);
-  for (const piece of ["RTS AI · WEEKLY", "Week of 5 Oct", "5–11 Oct 2026", "MATCHES BY MODE", "MATCHES BY FACTION", "HOW MATCHES ENDED", "GAME ERRORS",
-    "ALL TIME", "1,500", "Player accounts", "88", "https://rtsai.net", "analytics.google.com/analytics/web/#/p549381181/reports", "bgcolor=\"#d9a93c\"", "Russia", "average match 15.0 min"]) {
+  for (const piece of ["Weekly report", "42 players, 118 matches", "Week of 5 Oct", "5–11 Oct 2026", "Matches by mode", "Matches by faction", "How matches ended", "Game errors",
+    "All time", "1,500", "Player accounts", "88", "https://rtsai.net", "analytics.google.com/analytics/web/#/p549381181/reports", "bgcolor=\"#ef5b3f\"", "Russia", "Average match 15.0 min"]) {
     assert.ok(html.includes(piece), `html has ${piece}`);
   }
   assert.ok(html.includes("WebGL &lt;context&gt; lost &amp; &quot;gone&quot;"), "error messages are escaped");
   assert.ok(!html.includes("<context>"));
-  assert.ok(!/<script|<img|<style/i.test(html), "no scripts, images or style blocks: inline only");
+  assert.ok(!/<script/i.test(html), "no scripts");
+  assert.equal((html.match(/<img/g) ?? []).length, 1, "the logo is the only picture, so charts show with pictures off");
   assert.ok(html.length < 60_000, `under Gmail's clipping limit (${html.length} bytes)`);
-  for (const piece of ["Active players", "42", "+5% vs 40 last week", "Skirmish", "█", "50 started · 30 finished", "4×", "GA4 reports: https://analytics.google.com"]) {
+  for (const piece of ["Active players", "42", "+5% vs 40", "Skirmish: 50 · 30", "Started · finished", "4×", "GA4 reports: https://analytics.google.com"]) {
     assert.ok(text.includes(piece), `text has ${piece}`);
   }
   assert.ok(!model.endingsMissing);

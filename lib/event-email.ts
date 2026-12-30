@@ -3,6 +3,9 @@
  * Only what the team needs: the player's display name and account ID (the Firebase console has the rest), and a
  * coarse location (region and country, never the city). The player's email address is never in these emails.
  */
+import { BRAND } from "./email/brand";
+import { renderEmail, type Fact } from "./email/email-kit";
+import type { ErrorSummary } from "./error-email";
 import { EVENTS, type EventName, type Severity } from "./event-registry";
 
 export type EventContext = {
@@ -13,7 +16,8 @@ export type EventContext = {
   referer: string;
 };
 
-const esc = (value: string) => value.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+/** Names for event details that would read badly, or twice, under their own key. */
+const DETAIL_LABELS: Record<string, string> = { where: "Part of the game", gpu: "Graphics" };
 
 /** "Chrome on Windows" from a user agent, without a parsing library. */
 export function describeDevice(userAgent: string) {
@@ -30,31 +34,36 @@ export function eventEmail(input: {
   props: Record<string, string | number | boolean>;
   counts: { player?: number; global?: number };
   context: EventContext;
+  /** A game error's own story, shown above the facts (lib/error-email.ts). */
+  summary?: ErrorSummary;
 }) {
   const spec = EVENTS[input.name];
   const severity: Severity = spec.severity;
-  const dot = severity === "critical" ? "🔴" : severity === "notable" ? "🟡" : "🟢";
+  const dot = input.summary?.fromGame === false ? "⚪" : severity === "critical" ? "🔴" : severity === "notable" ? "🟡" : "🟢";
   const where = [input.context.region, input.context.country].filter(Boolean).join(", ");
-  const rows: [string, string][] = [
-    ["Event", `${spec.label} (${input.name})`],
-    ["Player", input.user.name || "No display name"],
-    ...(input.counts.player !== undefined ? [["Player total", String(input.counts.player)] as [string, string]] : []),
-    ...(input.counts.global !== undefined ? [["Overall total", input.counts.global.toLocaleString("en-US")] as [string, string]] : []),
-    ["Where", where || "—"],
-    ["Device", describeDevice(input.context.userAgent)],
-    ["From page", input.context.referer || "—"],
-    ["When (UTC)", input.context.at.replace("T", " ").slice(0, 19)],
-    ...Object.entries(input.props).map(([k, v]) => [k.replace(/_/g, " "), String(v)] as [string, string]),
-    ["Account ID", input.user.uid],
+  const facts: Fact[] = [
+    ...(input.counts.player !== undefined ? [{ label: "Player total", value: input.counts.player }] : []),
+    ...(input.counts.global !== undefined ? [{ label: "Overall total", value: input.counts.global.toLocaleString("en-US") }] : []),
+    { label: "Where", value: where || "Unknown" },
+    { label: "From page", value: input.context.referer || "Unknown" },
+    { label: "When (UTC)", value: input.context.at.replace("T", " ").slice(0, 19) },
+    ...Object.entries(input.props).filter(([k]) => !input.summary?.told.includes(k)).map(([k, v]) => ({ label: DETAIL_LABELS[k] ?? k[0].toUpperCase() + k.slice(1).replace(/_/g, " "), value: String(v) })),
+    { label: "Account ID", value: input.user.uid },
   ];
-  const html = `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#0f130e;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:20px 12px;"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e4e7df;">
-<tr><td style="padding:16px 18px;background:#1b2316;color:#f0d68c;font-size:12px;letter-spacing:.14em;font-weight:700;">RTS AI · EVENT LOG</td></tr>
-<tr><td style="padding:16px 18px 6px;font-size:18px;font-weight:700;color:#151a12;">${dot} ${esc(input.headline)}</td></tr>
-<tr><td style="padding:4px 8px 14px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows.map(([k, v]) =>
-    `<tr><td style="padding:6px 10px;color:#6d7566;font-size:13px;white-space:nowrap;vertical-align:top;">${esc(k)}</td><td style="padding:6px 10px;color:#151a12;font-size:13px;word-break:break-word;">${esc(v)}</td></tr>`).join("")}</table></td></tr>
-</table></td></tr></table></body></html>`;
-  const text = `${dot} ${input.headline}\n\n${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n`;
-  return { subject: `${dot} ${input.headline}${where ? ` · ${where}` : ""}`.slice(0, 190), html, text };
+  // A game error's title is what broke; the rest of its story follows as facts.
+  const told = input.summary?.fromGame, story = input.summary?.rows ?? [], place = story.find((row) => row.label === "Where in the code")?.lines[0];
+  return renderEmail(BRAND, {
+    subject: `${dot} ${input.headline}${where ? ` · ${where}` : ""}`,
+    preview: story.length ? story.slice(1, 4).map((row) => row.lines[0].text).join(" · ") : facts.slice(0, 4).map((fact) => `${fact.label}: ${fact.value}`).join(" · "),
+    kind: told === false ? "Not from the game" : spec.label,
+    tone: told === false ? "plain" : severity === "critical" ? "bad" : "good",
+    title: told ? story[0].lines[0].text : input.headline,
+    lead: [input.user.name || "A player", where, describeDevice(input.context.userAgent), told ? story[0].lines[1]?.text : ""].filter(Boolean).join(" · "),
+    blocks: story.length ? [{ type: "facts", rows: story.slice(told ? 1 : 0).map(({ label, lines }) => ({
+      label, value: lines[0].text, url: lines[0].url, note: lines.slice(1).map((line) => line.text).join("\n") || undefined,
+    })) }] : [],
+    action: place?.url ? { label: "Open the code", url: place.url } : undefined,
+    details: facts,
+    why: "Sent to the RTS AI team when something worth knowing happens in the game.",
+  });
 }
