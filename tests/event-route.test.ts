@@ -99,7 +99,7 @@ test("every multiplayer match start is emailed with its shape", async () => {
 test("game errors: the first three per player, then only milestones", async () => {
   let n = 0;
   const h = harness(() => ({ player: ++n }));
-  for (let i = 0; i < 5; i++) await h.post({ name: "game_error", props: { message: "Synchronization mismatch at frame 812" } });
+  for (let i = 0; i < 5; i++) await h.post({ name: "game_error", props: { where: "multiplayer", message: "Synchronization mismatch at frame 812" } });
   assert.equal(h.sent.length, 3);
   assert.match(h.sent[2].subject, /Game error for Ali \(3rd\): Synchronization mismatch/);
 });

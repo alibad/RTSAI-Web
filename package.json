@@ -43,6 +43,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^0.131.0",
     "@base-ui/react": "^1.8.0",
+    "@jridgewell/trace-mapping": "^0.3.31",
     "@vercel/blob": "^2.9.0",
     "@vercel/functions": "^3.13.0",
     "class-variance-authority": "^0.7.1",
@@ -66,6 +67,7 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.54.2",
     "@eslint/js": "9.39.4",
+    "@jridgewell/gen-mapping": "^0.3.13",
     "@next/eslint-plugin-next": "16.2.6",
     "@tailwindcss/postcss": "^4.3.3",
     "@tailwindcss/vite": "^4.3.3",
