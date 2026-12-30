@@ -1,3 +1,5 @@
+import { BRAND } from "./email/brand";
+import { renderEmail } from "./email/email-kit";
 export const feedbackCategories = [
   "Bug",
   "Feature Request",
@@ -455,9 +457,7 @@ export function createFeedbackEmail(input: {
   identity: { uid: string; email: string | null; name: string | null; anonymous?: boolean };
 }) {
   const { receipt, issueNumber, issueUrl, receivedAt, viewerUrl, submission, identity } = input;
-  const safeDescription = escapeHtml(submission.description).replace(/\n/g, "<br />");
-  const safeTitle = escapeHtml(submission.title);
-  const sender = escapeHtml(identity.anonymous ? "Signed-out visitor" : identity.name || identity.email || "Signed-in player");
+  const sender = identity.anonymous ? "Signed-out visitor" : identity.name || identity.email || "Signed-in player";
   const elements = submission.captures.filter((capture) => capture.elementInfo && capture.position);
   const captures = elements.length
     ? elements.map((capture) => `${capture.elementInfo} @ ${capture.position!.x},${capture.position!.y}`).join("\n")
@@ -467,16 +467,31 @@ export function createFeedbackEmail(input: {
   const diagnostics = Object.keys(submission.diagnostics).length
     ? JSON.stringify(submission.diagnostics, null, 2)
     : "Not included";
-  const context = submission.context.map((entry) => `\n${entry.label}: ${entry.value}`).join("");
-  const details = `Source: ${submission.source === "game" ? "Browser game" : "Website"}${context}\nCategory: ${submission.category}\nRating: ${submission.rating ?? "Not provided"}\nPage: ${submission.pagePath || "/"}\nUser: ${identity.anonymous ? "Signed-out visitor" : identity.name || identity.email || "Signed-in player"}\nFirebase UID: ${identity.uid}\nReceipt: ${receipt}\n\nSelected elements:\n${captures}\n\nFiles:\n${files}\n\nDiagnostics:\n${diagnostics}`;
-  const fileLinks = stored.length && viewerUrl
-    ? `<p style="margin:24px 0 0;font-size:14px;line-height:1.8"><a href="${escapeHtml(viewerUrl)}" style="color:#ef5b3f;font-weight:700">Open ${stored.length === 1 ? "the attached file" : `the ${stored.length} attached files`}</a> <span style="color:#b5b5aa">(${stored.map((item) => escapeHtml(item.label)).join(" · ")})</span></p>`
-    : "";
-  const issueAction = issueNumber && issueUrl
-    ? `<p style="margin:28px 0 0"><a href="${escapeHtml(issueUrl)}" style="display:inline-block;padding:13px 18px;background:#ef5b3f;color:#fff;text-decoration:none;font-weight:700">Open private issue #${issueNumber}</a></p>`
-    : `<p style="margin:28px 0 0;color:#b5b5aa;font-size:13px">Queued through Firebase mail. Delivery and GitHub issue synchronization are not confirmed.</p>`;
-  const html = `<!doctype html><html><body style="margin:0;background:#111411;color:#f0eee6;font-family:Arial,sans-serif"><div style="max-width:680px;margin:0 auto;padding:40px 24px"><p style="margin:0 0 8px;color:#ef5b3f;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">RTS AI feedback · ${escapeHtml(submission.category)}</p><h1 style="margin:0 0 10px;font-size:30px;line-height:1.15">${safeTitle}</h1><p style="margin:0 0 26px;color:#b5b5aa;font-size:13px">${sender} · ${escapeHtml(receivedAt)} · ${escapeHtml(receipt)}</p><div style="padding:22px;background:#f0eee6;color:#111411;border-left:4px solid #ef5b3f;font-size:16px;line-height:1.6">${safeDescription}</div>${fileLinks}<pre style="margin:24px 0 0;padding:18px;overflow:auto;background:#090b09;color:#d5d7cf;border:1px solid #343a34;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap">${escapeHtml(details)}</pre>${issueAction}</div></body></html>`;
-  const issueLine = issueUrl ? `\nPrivate issue: ${issueUrl}` : "\nPrivate issue: pending synchronization";
-  const text = `RTS AI feedback: ${submission.title}\n\n${submission.description}\n\n${details}${issueLine}`;
+  const { html, text } = renderEmail(BRAND, {
+    subject: submission.title,
+    preview: submission.description,
+    kind: submission.category === "Bug" ? "Bug report" : "Player feedback",
+    tone: submission.category === "Bug" ? "bad" : "plain",
+    title: submission.title,
+    lead: [sender, submission.source === "game" ? "from the browser game" : "from the website", submission.rating ? `rated it ${submission.rating}/5` : ""].filter(Boolean).join(" · "),
+    blocks: [
+      { type: "quote", text: submission.description },
+      ...(submission.context.length ? [{ type: "facts" as const, rows: submission.context }] : []),
+      ...(issueUrl ? [] : [{ type: "note" as const, tone: "warn" as const, text: "Private issue: pending synchronization. Queued through Firebase mail; delivery is not confirmed." }]),
+    ],
+    action: issueNumber && issueUrl ? { label: `Open private issue #${issueNumber}`, url: issueUrl } : undefined,
+    links: stored.length && viewerUrl ? [{ label: `Open ${stored.length === 1 ? "the attached file" : `the ${stored.length} attached files`}`, url: viewerUrl }] : undefined,
+    details: [
+      { label: "Category", value: submission.category },
+      { label: "Page", value: submission.pagePath || "/" },
+      { label: "Received", value: receivedAt },
+      { label: "Receipt", value: receipt },
+      { label: "Firebase UID", value: identity.uid },
+      { label: "Selected elements", value: captures },
+      { label: "Files", value: files },
+      { label: "Diagnostics", value: diagnostics },
+    ],
+    why: "Sent to the RTS AI team when a player sends feedback.",
+  });
   return { html, text };
 }

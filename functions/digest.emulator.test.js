@@ -99,7 +99,7 @@ test("events roll up into the Doha day, and the digest reaches the team group", 
     const preview = await fetch(`${functions}/sendDigestNow?preview=1`);
     assert.equal(preview.status, 200, await preview.clone().text());
     const html = await preview.text();
-    assert.match(html, /RTS AI · WEEKLY/); assert.match(html, /1,234/); assert.match(html, /Synchronization mismatch/);
+    assert.match(html, /Weekly report/); assert.match(html, /1,234/); assert.match(html, /Synchronization mismatch/);
     assert.match(decodeURIComponent(preview.headers.get("x-digest-subject")), /^RTS AI week of \d+ \w+: \d+ players?, \d+ match(es)?/);
     if (process.env.DIGEST_PREVIEW_OUT) await writeFile(process.env.DIGEST_PREVIEW_OUT, html);
 

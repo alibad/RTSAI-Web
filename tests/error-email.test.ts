@@ -34,11 +34,12 @@ test("a game error's email leads with what broke, where, and what the player was
     screen: "match", kind: "skirmish", map: "twin-fords", faction: "saudi", minutes: 4.2, mode: "isometric", gpu: "hardware", version };
   const mail = eventEmail({ name: "game_error", headline: "Game error for Ali (1st)", user: { uid: "u1", name: "Ali" }, props, counts: { player: 1 }, summary: await errorSummary(props, resolve),
     context: { at: "2026-12-30T18:10:07Z", country: "SA", region: "01", userAgent: "", referer: "" } });
-  assert.match(mail.text, /What broke: Cannot read properties of undefined \(reading 'faction'\)\n {2}TypeError\n/);
+  assert.match(mail.text, /^Cannot read properties of undefined \(reading 'faction'\)\n\nAli · .*TypeError\n/, 'the title is what broke');
+  assert.match(mail.text, /Open the code: https:\/\/github\.com\S+#L120\n/);
   assert.match(mail.text, /Where in the code: web\/src\/net\/peer\.ts:120 \(receive\) https:\/\/github\.com\S+#L120\n/, "our own code comes before a library's");
   assert.match(mail.text, /Player was: Playing a skirmish on twin-fords as saudi, 4\.2 min in\./);
   assert.match(mail.text, /Player saw: No error screen/);
-  assert.match(mail.text, /gpu: hardware/);
+  assert.match(mail.text, /Graphics: hardware/);
   assert.doesNotMatch(mail.text, /index-a1\.js:325:511/);
   assert.match(mail.html, /reading &#39;faction&#39;/);
 });
