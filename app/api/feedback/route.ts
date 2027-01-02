@@ -17,20 +17,8 @@ import { waitUntil } from "@vercel/functions";
 // app/components/feedback/report-files.ts) and the request only names them; the issue links the team-only viewer.
 const maxBodyBytes = 64_000;
 
-/**
- * Signed-out visitors send with a Firebase anonymous account (owner, 25 Dec 2026: no sign-in for feedback on the
- * website). Against spam: Firebase limits new anonymous accounts per address, the rules keep a report's files to 30
- * minutes and 10 MiB each, and each anonymous account may send a few reports in a short time (per server instance).
- */
-const GUEST_LIMIT = 3, GUEST_WINDOW_MS = 10 * 60_000;
-const guestSends = new Map<string, number[]>();
-export function guestAllowed(uid: string, now = Date.now()) {
-  const recent = (guestSends.get(uid) ?? []).filter((t) => now - t < GUEST_WINDOW_MS);
-  if (guestSends.size > 5_000) guestSends.clear();
-  if (recent.length >= GUEST_LIMIT) { guestSends.set(uid, recent); return false; }
-  guestSends.set(uid, [...recent, now]);
-  return true;
-}
+// Signed-out visitors send with a Firebase anonymous account (owner, 25 Dec 2026: no sign-in for feedback on the
+// website). There is no limit on how many reports anyone sends (owner, 2 Jan 2027: let the feedback come in).
 
 export function createFeedbackHandler(dependencies: {
   verifyIdentity: typeof verifyFirebaseIdentity;
@@ -55,7 +43,6 @@ return async function handleFeedback(request: Request) {
 
   const identity = await dependencies.verifyIdentity(request);
   if (!identity) return Response.json({ error: "Sign in required" }, { status: 401 });
-  if (identity.anonymous && !guestAllowed(identity.uid)) return Response.json({ error: "Too many reports in a short time. Please try again in a few minutes." }, { status: 429 });
 
   let input: unknown;
   try {

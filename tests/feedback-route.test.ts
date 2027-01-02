@@ -97,7 +97,7 @@ test("delivered feedback, from the site or the game, counts in its day's rollup;
   assert.equal(failing.status, 200, "a failed rollup never fails the report");
 });
 
-test("a signed-out visitor's anonymous account may send a few reports, then waits", async () => {
+test("a signed-out visitor's anonymous account may send any number of reports in a row", async () => {
   const handle = createFeedbackHandler({
     verifyIdentity: async () => ({ uid: "guest-uid", email: null, name: null, anonymous: true }),
     issueConfigured: () => true,
@@ -106,7 +106,5 @@ test("a signed-out visitor's anonymous account may send a few reports, then wait
     sendEmail: async () => "unused",
     reportError: () => undefined,
   });
-  for (let i = 0; i < 3; i++) assert.equal((await handle(request())).status, 200);
-  const limited = await handle(request());
-  assert.equal(limited.status, 429);
+  for (let i = 0; i < 25; i++) assert.equal((await handle(request())).status, 200);
 });
